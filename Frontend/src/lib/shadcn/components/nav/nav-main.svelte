@@ -1,28 +1,18 @@
 <script lang="ts">
-	import * as Collapsible from "$lib/shadcn/components/ui/collapsible/index.js";
-	import * as Sidebar from "$lib/shadcn/components/ui/sidebar/index.js";
+	import * as Collapsible from "$lib/shadcn/components/ui/collapsible";
+	import * as Sidebar from "$lib/shadcn/components/ui/sidebar";
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
+	import type {SidebarItem} from "$lib/types/sidebar";
 
-	let {
-		items,
-	}: {
-		items: {
-			title: string;
-			url: string;
-			// This should be `Component` after @lucide/svelte updates types
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			icon: any;
-			isActive?: boolean;
-			items?: {
-				title: string;
-				url: string;
-			}[];
-		}[];
-	} = $props();
+	type Props = {
+		items: SidebarItem[]
+	}
+	
+	let { items }: Props = $props();
 </script>
 
 <Sidebar.Group>
-	<Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>Pages</Sidebar.GroupLabel>
 	<Sidebar.Menu>
 		{#each items as mainItem (mainItem.title)}
 			<Collapsible.Root open={mainItem.isActive}>
@@ -36,7 +26,7 @@
 								</a>
 							{/snippet}
 						</Sidebar.MenuButton>
-						{#if mainItem.items?.length}
+						{#if mainItem.children?.length}
 							<Collapsible.Trigger>
 								{#snippet child({ props })}
 									<Sidebar.MenuAction
@@ -50,9 +40,10 @@
 							</Collapsible.Trigger>
 							<Collapsible.Content>
 								<Sidebar.MenuSub>
-									{#each mainItem.items as subItem (subItem.title)}
+									{#each mainItem.children as subItem (subItem.title)}
 										<Sidebar.MenuSubItem>
 											<Sidebar.MenuSubButton href={subItem.url}>
+												<subItem.icon />
 												<span>{subItem.title}</span>
 											</Sidebar.MenuSubButton>
 										</Sidebar.MenuSubItem>

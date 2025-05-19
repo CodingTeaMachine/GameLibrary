@@ -1,4 +1,22 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from hu!"
+	"app_title": "Game Library",
+	"pages": {
+		"home": "Főoldal",
+		"library": "Könyvtár",
+		"library_subpages": {
+			"all": "Mind"
+		},
+		"support": "Segítség",
+		"feedback": "Visszajelzés",
+		"account": "Profil",
+		"logout": "Kijelentkezés"
+	},
+	"brands": {
+		"steam": "Steam"
+	},
+	"languages": {
+		"en": "Angol",
+		"hu": "Magyar"
+	}
 }

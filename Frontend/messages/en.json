@@ -1,4 +1,22 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from en!"
+	"app_title": "Game Library",
+	"pages": {
+		"home": "Home",
+		"library": "Library",
+		"library_subpages": {
+			"all": "All"
+		},
+		"support": "Support",
+		"feedback": "Feedback",
+		"account": "Account",
+		"logout": "Log out"
+	},
+	"brands": {
+		"steam": "Steam"
+	},
+	"languages": {
+		"en": "English",
+		"hu": "Hungarian"
+	}
 }

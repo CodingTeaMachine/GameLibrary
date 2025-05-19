@@ -1,29 +1,33 @@
 <script lang="ts">
-	import '../app.css';
-    import {ModeWatcher} from "mode-watcher";
-    import AppSidebar from "$lib/shadcn/components/app-sidebar.svelte";
-    import {Separator} from "$lib/shadcn/components/ui/separator";
+    import { locales, localizeHref } from "$lib/paraglide/runtime";
+    import { page } from "$app/state";
+    
+    import '../app.css';
+    import { ModeWatcher } from "mode-watcher";
+    import AppSidebar from "$lib/shadcn/components/nav/app-sidebar.svelte";
+    import { Separator } from "$lib/shadcn/components/ui/separator";
     import * as Breadcrumb from "$lib/shadcn/components/ui/breadcrumb";
     import * as Sidebar from "$lib/shadcn/components/ui/sidebar";
-	
-	let { children } = $props();
+    
+    let {children} = $props();
 </script>
 
 
 <ModeWatcher/>
+
 <Sidebar.Provider>
-    <AppSidebar />
+    <AppSidebar/>
     <Sidebar.Inset>
         <header class="flex h-16 shrink-0 items-center gap-2">
             <div class="flex items-center gap-2 px-4">
-                <Sidebar.Trigger class="-ml-1" />
-                <Separator orientation="vertical" class="mr-2 data-[orientation=vertical]:h-4" />
+                <Sidebar.Trigger class="-ml-1"/>
+                <Separator orientation="vertical" class="mr-2 data-[orientation=vertical]:h-4"/>
                 <Breadcrumb.Root>
                     <Breadcrumb.List>
                         <Breadcrumb.Item class="hidden md:block">
                             <Breadcrumb.Link href="#">Building Your Application</Breadcrumb.Link>
                         </Breadcrumb.Item>
-                        <Breadcrumb.Separator class="hidden md:block" />
+                        <Breadcrumb.Separator class="hidden md:block"/>
                         <Breadcrumb.Item>
                             <Breadcrumb.Page>Data Fetching</Breadcrumb.Page>
                         </Breadcrumb.Item>
@@ -36,5 +40,12 @@
         </div>
     </Sidebar.Inset>
 </Sidebar.Provider>
+
+<!--Generate all the localized pages on the server for faster load times-->
+<div class="hidden">
+    {#each locales as locale}
+        <a href="{localizeHref(page.url.pathname, {locale})}">{locale}</a>
+    {/each}
+</div>
 
 
