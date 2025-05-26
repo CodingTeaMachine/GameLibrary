@@ -13,18 +13,18 @@
 
     const mainNav: SidebarItem[] = [
         {
-            title: m["pages.home"](),
+            title: m["page_titles.home"](),
             url: Routes.Home,
             icon: HouseIcon,
             isActive: true
         },
         {
-            title: m["pages.library"](),
+            title: m["page_titles.library"](),
             url: Routes.LibraryAll,
             icon: LibraryBigIcon,
             children: [
                 {
-                    title: m["pages.library_subpages.all"](),
+                    title: m["page_titles.library_subpages.all"](),
                     url: Routes.LibraryAll,
                     icon: BoolAIcon,
                 },
@@ -39,12 +39,12 @@
     
     const secondaryNav: SidebarItem[] = [
         {
-            title: m["pages.support"](),
+            title: m["page_titles.support"](),
             url: Routes.Support,
             icon: LifeBuoyIcon,
         },
         {
-            title: m["pages.feedback"](),
+            title: m["page_titles.feedback"](),
             url: Routes.Feedback,
             icon: SendIcon,
         },
@@ -84,9 +84,14 @@
     </Sidebar.Header>
     <Sidebar.Content>
         <NavMain items={mainNav}/>
+        
         <NavSecondary items={secondaryNav} class="mt-auto"/>
-        <ThemeSwitcher/>
-        <LanguageSwitcher/>
+        
+        <div class="grid grid-cols-2 gap-3">
+            <ThemeSwitcher/>
+            <LanguageSwitcher/>
+        </div>
+        
     </Sidebar.Content>
     <Sidebar.Footer>
         <NavUser user={userData}/>

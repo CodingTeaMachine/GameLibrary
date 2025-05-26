@@ -1,16 +1,23 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"app_title": "Game Library",
-	"pages": {
+	"page_titles": {
 		"home": "Főoldal",
 		"library": "Könyvtár",
 		"library_subpages": {
-			"all": "Mind"
+			"all": "Mind",
+			"steam": "Steam"
 		},
 		"support": "Segítség",
 		"feedback": "Visszajelzés",
 		"account": "Profil",
-		"logout": "Kijelentkezés"
+		"login": "Bejelentkezés",
+		"register": "Regisztráció",
+		"logout": "Kijelentkezés",
+		"forgot_password": "Elfelejtett jelszó",
+		"privacy_policy": "Adatvédelmi tájékoztató",
+		"terms_of_service": "Felhasználási feltételek",
+		"unknown": "Ismeretlen"
 	},
 	"brands": {
 		"steam": "Steam"
@@ -18,5 +25,35 @@
 	"languages": {
 		"en": "Angol",
 		"hu": "Magyar"
+	},
+	"pages": {
+		"login": {
+			"welcome_back": "Üdv újra itt!",
+			"forgot_password": "Elfelejtetted a jelszavad?",
+			"dont_have_an_account": "Még nincs fiókód?",
+			"terms_and_service": "A bejelentkezésre kattitva, hozzá járulsz a <a href=\"{terms_link}\">Felhasználási feltételekhez</a> és a <a href=\"{privacy_link}\">Adatvédelmi tájékoztatóhoz<a>."
+		},
+		"register": {
+			"welcome": "Üdv!",
+			"already_have_an_account": "Van már fiókja?"
+		}
+	},
+	"common": {
+		"phrases": {
+			"login": "Bejelentkezés",
+			"register": "Regisztráció"
+		},
+		"inputs": {
+			"email": "Email",
+			"password": "Jelszó",
+			"password_re": "Jelszó megerősítése",
+			"first_name": "Keresztnév",
+			"last_name": "Vezetéknév"
+		},
+		"placeholders": {
+			"email": "janos.kovacs@email.hu",
+			"first_name": "János",
+			"last_name": "Kovács"
+		}
 	}
 }

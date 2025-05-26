@@ -1,15 +1,21 @@
 <script lang="ts">
+    import { ModeWatcher } from "mode-watcher";
+    
     import { locales, localizeHref } from "$lib/paraglide/runtime";
     import { page } from "$app/state";
     
     import '../app.css';
-    import { ModeWatcher } from "mode-watcher";
+    
     import AppSidebar from "$lib/shadcn/components/nav/app-sidebar.svelte";
     import { Separator } from "$lib/shadcn/components/ui/separator";
     import * as Breadcrumb from "$lib/shadcn/components/ui/breadcrumb";
     import * as Sidebar from "$lib/shadcn/components/ui/sidebar";
+    import { getBreadcrumbParts } from "$lib/utils/breadcrumb";
     
     let {children} = $props();
+    
+    const breadcrumbParts = $derived.by(() => getBreadcrumbParts(page.url.pathname));
+    
 </script>
 
 
@@ -17,20 +23,21 @@
 
 <Sidebar.Provider>
     <AppSidebar/>
-    <Sidebar.Inset>
+    <Sidebar.Inset>terms-of-service
         <header class="flex h-16 shrink-0 items-center gap-2">
             <div class="flex items-center gap-2 px-4">
                 <Sidebar.Trigger class="-ml-1"/>
                 <Separator orientation="vertical" class="mr-2 data-[orientation=vertical]:h-4"/>
                 <Breadcrumb.Root>
                     <Breadcrumb.List>
-                        <Breadcrumb.Item class="hidden md:block">
-                            <Breadcrumb.Link href="#">Building Your Application</Breadcrumb.Link>
-                        </Breadcrumb.Item>
-                        <Breadcrumb.Separator class="hidden md:block"/>
-                        <Breadcrumb.Item>
-                            <Breadcrumb.Page>Data Fetching</Breadcrumb.Page>
-                        </Breadcrumb.Item>
+                        {#each breadcrumbParts as breadcrumb, index}
+                            <Breadcrumb.Item class="hidden md:block">
+                                <Breadcrumb.Link href={breadcrumb.link}>{breadcrumb.label}</Breadcrumb.Link>
+                            </Breadcrumb.Item>
+                            {#if breadcrumbParts.length - 1 > index}
+                                <Breadcrumb.Separator class="hidden md:block"/>
+                            {/if}
+                        {/each}
                     </Breadcrumb.List>
                 </Breadcrumb.Root>
             </div>
