@@ -35,7 +35,8 @@
 		},
 		"register": {
 			"welcome": "Üdv!",
-			"already_have_an_account": "Van már fiókja?"
+			"already_have_an_account": "Van már fiókja?",
+			"successful_registration": "Sikeres regisztráció!"
 		}
 	},
 	"common": {
@@ -54,6 +55,17 @@
 			"email": "janos.kovacs@email.hu",
 			"first_name": "János",
 			"last_name": "Kovács"
+		}
+	},
+	"validation": {
+		"success": "Siker",
+		"error": "Hiba",
+		"password_re_doesnt_match": "A két megadott jelszónak egyeznie kell",
+		"password": {
+			"uppercase": "A jelszónak tartalmaznia kell legalább egy nagybetűt",
+			"lowercase": "A jelszónak tartalmaznia kell legalább egy kisbetűt",
+			"numeric": "A jelszónak tartalmaznia kell legalább egy számjegyet",
+			"special": "A jelszónak tartalmaznia kell legalább egy speciális karaktert"
 		}
 	}
 }
