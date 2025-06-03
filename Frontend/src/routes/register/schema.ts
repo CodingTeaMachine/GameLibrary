@@ -1,22 +1,36 @@
 import { z } from "zod";
 import { m } from '$lib/paraglide/messages';
 
-import formConstants from "$lib/constants/forms";
+import { formConstants } from "$lib/constants/forms";
+import { clearIfEmpty, passwordValidation } from "$lib/utils/zodHelpers";
 
-
-const passwordValidation = z.string()
-    .min(formConstants.MIN_PASSWORD_LENGTH)
-    .regex(/[A-Z]/, m['validation.password.uppercase']())
-    .regex(/[a-z]/, m['validation.password.lowercase']())
-    .regex(/[0-9]/, m['validation.password.numeric']())
-    .regex(/[^A-Za-z0-9]/, m['validation.password.special']());
 
 export const registerSchema = z.object({
-    firstName: z.string(),
-    lastName: z.string(),
-    email: z.string().email(),
-    password: z.string().min(formConstants.MIN_PASSWORD_LENGTH),
-    passwordRe: passwordValidation,
+    username: z
+        .string()
+        .max(formConstants.MAX_TEXT_LENGTH),
+    
+    firstName: z
+        .string()
+        .max(formConstants.MAX_TEXT_LENGTH)
+        .transform(clearIfEmpty)
+        .optional(),
+    
+    lastName: z
+        .string()
+        .max(formConstants.MAX_TEXT_LENGTH)
+        .transform(clearIfEmpty)
+        .optional(),
+    
+    email: z
+        .string()
+        .max(formConstants.MAX_TEXT_LENGTH
+        ).email(),
+    
+    password: passwordValidation,
+    
+    passwordRe: z.string(),
+    
 }).refine(data => data.password === data.passwordRe, {
     message: m['validation.password_re_doesnt_match'](),
     path: ["passwordRe"]

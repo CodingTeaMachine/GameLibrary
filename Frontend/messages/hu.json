@@ -49,7 +49,8 @@
 			"password": "Jelszó",
 			"password_re": "Jelszó megerősítése",
 			"first_name": "Keresztnév",
-			"last_name": "Vezetéknév"
+			"last_name": "Vezetéknév",
+			"username": "Felhasználónév"
 		},
 		"placeholders": {
 			"email": "janos.kovacs@email.hu",

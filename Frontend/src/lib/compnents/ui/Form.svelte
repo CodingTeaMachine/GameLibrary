@@ -6,13 +6,14 @@
 </script>
 
 <script lang="ts" generics="T extends Record<string, unknown>, X extends ZodEffects<any>">
-	import { superForm } from 'sveltekit-superforms';
+	import SuperDebug, { superForm } from 'sveltekit-superforms';
 	import { zodClient } from "sveltekit-superforms/adapters";
 	
 	import type { SuperValidated } from 'sveltekit-superforms';
 	import type { Snippet } from 'svelte';
 	
 	type Props = {
+		class?: string,
 		data: SuperValidated<T>,
         dataType?: 'form' | 'json',
         invalidateAll?: boolean,
@@ -30,23 +31,17 @@
 	const {
 		data, 
         dataType = 'form', 
-        invalidateAll = true, 
+        invalidateAll = false, 
         schema = null,
         content,
         ...restProps
 	}: Props = $props();
-
-    const superformConfig = {
+	
+	const superform = superForm(data, {
 		dataType,
-		invalidateAll,
-    }
-	
-	if(schema !== null) {
-	    //@ts-ignore
-		superformConfig.validators = zodClient(schema);
-    }
-	
-	export const superform = superForm(data, superformConfig);
+        invalidateAll,
+        validators: schema ? zodClient(schema) : undefined
+    });
 
 	const { form, message: superformMessage, delayed, errors, allErrors, enhance } = superform;
     
@@ -56,3 +51,5 @@
 <form method="POST" use:enhance {...restProps}>
     {@render content({superform, form, message, errors, allErrors, delayed})}
 </form>
+
+<SuperDebug data={form}/>

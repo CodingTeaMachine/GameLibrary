@@ -32,63 +32,70 @@
 					<CardTitle class="text-xl">{m["pages.register.welcome"]()}</CardTitle>
 				</CardHeader>
 				<CardContent>
+
+					{#if form?.success}
+						<Alert class="mb-3" label={m['validation.success']() + '!'} variant="constructive">{m['pages.register.successful_registration']()}</Alert>
+					{/if}
 					
-					<Form data={data.form} schema={registerSchema}>
+					<Form data={data.form} schema={registerSchema} class="grid gap-6 mb-4">
 						{#snippet content({superform})}
-							{#if form?.success}
-								<Alert class="mb-3" label={m['validation.success']() + '!'} variant="constructive">{m['pages.register.successful_registration']()}</Alert>
-							{/if}
-
-							<div class="grid gap-6 mb-4">
-								<TextInput
-										type="text"
-										{superform}
-										field="firstName"
-										label={m['common.inputs.first_name']()}
-										placeholder={m['common.placeholders.first_name']()}
-								/>
-
-								<TextInput
-										type="text"
-										{superform}
-										field="lastName"
-										label={m['common.inputs.last_name']()}
-										placeholder={m['common.placeholders.last_name']()}
-								/>
-
-								<TextInput
-										type="email"
-										{superform}
-										field="email"
-										label={m['common.inputs.email']()}
-										placeholder={m['common.placeholders.email']()}
-								/>
-
-								<TextInput
-										type="password"
-										{superform}
-										field="password"
-										label={m['common.inputs.password']()}
-								/>
-
-								<TextInput
-										type="password"
-										{superform}
-										field="passwordRe"
-										label={m['common.inputs.password_re']()}
-								/>
-
-								<Button type="submit" class="w-full">{m['common.phrases.register']()}</Button>
-							</div>
-
-							<div class="text-center text-sm">
-								{m['pages.register.already_have_an_account']()}
-								<a href={Routes.Login} class="underline underline-offset-4"> {m['common.phrases.login']()} </a>
-							</div>
+							<TextInput
+								type="text"
+								{superform}
+								field="username"
+								label={m['common.inputs.username']()}
+								required
+							/>
+							
+							<TextInput
+								type="text"
+								{superform}
+								field="firstName"
+								label={m['common.inputs.first_name']()}
+								placeholder={m['common.placeholders.first_name']()}
+							/>
+					
+							<TextInput
+								type="text"
+								{superform}
+								field="lastName"
+								label={m['common.inputs.last_name']()}
+								placeholder={m['common.placeholders.last_name']()}
+							/>
+					
+							<TextInput
+								type="email"
+								{superform}
+								field="email"
+								label={m['common.inputs.email']()}
+								placeholder={m['common.placeholders.email']()}
+								required
+							/>
+					
+							<TextInput
+								type="password"
+								{superform}
+								field="password"
+								label={m['common.inputs.password']()}
+								required
+							/>
+					
+							<TextInput
+								type="password"
+								{superform}
+								field="passwordRe"
+								label={m['common.inputs.password_re']()}
+								required
+							/>
+					
+							<Button type="submit" class="w-full">{m['common.phrases.register']()}</Button>
 						{/snippet}
-
-						
 					</Form>
+
+					<div class="text-center text-sm">
+						{m['pages.register.already_have_an_account']()}
+						<a href={Routes.Login} class="underline underline-offset-4"> {m['common.phrases.login']()} </a>
+					</div>
 				</CardContent>
 			</Card>
 			<div class="text-muted-foreground *:[a]:hover:text-primary *:[a]:underline *:[a]:underline-offset-4 text-balance text-center text-xs">

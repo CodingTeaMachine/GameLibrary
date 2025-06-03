@@ -49,7 +49,8 @@
 			"password": "Password",
 			"password_re": "Confirm password",
 			"first_name": "First name",
-			"last_name": "Last name"
+			"last_name": "Last name",
+			"username": "Username"
 		},
 		"placeholders": {
 			"email": "me@example.com",
