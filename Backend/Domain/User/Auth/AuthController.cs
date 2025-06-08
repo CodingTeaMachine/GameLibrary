@@ -1,7 +1,7 @@
-using Backend.Domain.User.Dto;
+using Backend.Domain.User.Auth.Dto;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Backend.Domain.User;
+namespace Backend.Domain.User.Auth;
 
 [ApiController]
 [Route("api/[controller]")]

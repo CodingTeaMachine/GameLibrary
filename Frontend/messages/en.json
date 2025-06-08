@@ -56,6 +56,9 @@
 			"email": "me@example.com",
 			"first_name": "John",
 			"last_name": "Doe"
+		},
+		"error_messages": {
+			"unknown_error": "An unknonwn error occured"
 		}
 	},
 	"validation": {

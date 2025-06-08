@@ -35,10 +35,14 @@
 
 					{#if form?.success}
 						<Alert class="mb-3" label={m['validation.success']() + '!'} variant="constructive">{m['pages.register.successful_registration']()}</Alert>
+					{:else if form?.message}
+						<Alert class="mb-3" label={m['validation.error']() + '!'} variant="destructive">{form?.message}</Alert>
 					{/if}
-					
+		
 					<Form data={data.form} schema={registerSchema} class="grid gap-6 mb-4">
+
 						{#snippet content({superform})}
+						
 							<TextInput
 								type="text"
 								{superform}

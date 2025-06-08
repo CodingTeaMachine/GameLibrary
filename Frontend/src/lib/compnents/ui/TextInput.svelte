@@ -31,6 +31,10 @@
 
 
 	const { value, errors, constraints } = formFieldProxy(superform, field);
+	constraints.update(state => {
+		const newState = {...state, pattern: undefined};
+		return newState;
+	});
 </script>
 
 <div class="flex flex-col gap-3">

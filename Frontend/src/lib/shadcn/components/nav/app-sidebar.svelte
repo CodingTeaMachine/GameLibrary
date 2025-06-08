@@ -6,7 +6,7 @@
     import BoolAIcon from "@lucide/svelte/icons/book-a";
     import SteamIcon from "$lib/resources/icons/SteamIcon.svelte";
 
-    import type { SidebarItem, UserData } from "$lib/types/sidebar";
+    import type { SidebarItem } from "$lib/types/sidebar";
 
     import { m } from '$lib/paraglide/messages'
     import { Routes } from "$lib/routes";
@@ -16,12 +16,14 @@
             title: m["page_titles.home"](),
             url: Routes.Home,
             icon: HouseIcon,
-            isActive: true
+            isActive: true,
+            protected: false,
         },
         {
             title: m["page_titles.library"](),
             url: Routes.LibraryAll,
             icon: LibraryBigIcon,
+            protected: true,
             children: [
                 {
                     title: m["page_titles.library_subpages.all"](),
@@ -42,32 +44,44 @@
             title: m["page_titles.support"](),
             url: Routes.Support,
             icon: LifeBuoyIcon,
+            protected: false,
         },
         {
             title: m["page_titles.feedback"](),
             url: Routes.Feedback,
             icon: SendIcon,
+            protected: false,
         },
     ]
-    
-    const userData: UserData = {
-        name: "Mark Dekany",
-        email: "codingteamachine@gmail.com",
-        avatar: "",
-    }
+
 </script>
 
 <script lang="ts">
+    import { type ComponentProps } from "svelte";
+
+    import { auth, type GetUserResponse } from "$lib/stores/authStore";
+
+    import * as Sidebar from "$lib/shadcn/components/ui/sidebar";
+    import ThemeSwitcher from "$lib/compnents/ThemeSwitcher.svelte";
+    import LanguageSwitcher from "$lib/compnents/LanguageSwitcher.svelte";
+    
     import NavAppbar from "./nav-appbar.svelte";
     import NavMain from "./nav-main.svelte";
     import NavSecondary from "./nav-secondary.svelte";
     import NavUser from "./nav-user.svelte";
-    import * as Sidebar from "$lib/shadcn/components/ui/sidebar";
-    import type { ComponentProps } from "svelte";
-    import ThemeSwitcher from "$lib/compnents/ThemeSwitcher.svelte";
-    import LanguageSwitcher from "$lib/compnents/LanguageSwitcher.svelte";
+    import { Button } from "$lib/shadcn/components/ui/button";
+
 
     let {ref = $bindable(null), ...restProps}: ComponentProps<typeof Sidebar.Root> = $props();
+
+    let user = $state<GetUserResponse|null>(null);
+
+    auth.subscribe(async (state) => {
+        if(state.isAuthenticated){
+            user = await auth.getUser();
+        }
+    });
+
 </script>
 
 <Sidebar.Root bind:ref variant="inset" {...restProps}>
@@ -94,6 +108,10 @@
         
     </Sidebar.Content>
     <Sidebar.Footer>
-        <NavUser user={userData}/>
+        {#if $auth.isAuthenticated && user !== null}
+            <NavUser {user}/>
+        {:else}
+            <Button href={Routes.Login}>{m['common.phrases.login']()}</Button>
+        {/if}
     </Sidebar.Footer>
 </Sidebar.Root>

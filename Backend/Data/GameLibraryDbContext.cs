@@ -1,4 +1,5 @@
 using Backend.Domain.User;
+using Backend.Domain.User.Detail;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;

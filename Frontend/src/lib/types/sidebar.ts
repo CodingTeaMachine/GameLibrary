@@ -5,10 +5,5 @@ export type SidebarItem = {
     icon: any;
     isActive?: boolean;
     children?: Omit<SidebarItem, "children">[];
-}
-
-export type UserData = {
-    name: string,
-    email: string,
-    avatar: string,
+    protected?: boolean
 }

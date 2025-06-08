@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Backend.Domain.User.Dto;
+namespace Backend.Domain.User.Auth.Dto;
 
 public class RegistrationDto
 {

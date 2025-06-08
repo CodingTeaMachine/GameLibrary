@@ -1,0 +1,15 @@
+using Backend.Domain.User.Detail;
+using Microsoft.AspNetCore.Identity;
+
+namespace Backend.Domain.User.Session.Dto;
+
+public class SessionGetUserResponse
+{
+    public required string UserId { get; set; }
+    public string? FirstName { get; set; }
+    public string? LastName { get; set; }
+    public required string UserName { get; set; }
+    public required string Email { get; set; }
+    public string? Avatar { get; set; }
+    
+}

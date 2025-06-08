@@ -1,6 +1,6 @@
-using Backend.Domain.User.Dto;
+using Backend.Domain.User.Auth.Dto;
 
-namespace Backend.Domain.User;
+namespace Backend.Domain.User.Auth;
 
 public interface IAuthService
 {

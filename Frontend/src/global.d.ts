@@ -3,8 +3,8 @@ declare namespace NodeJS {
 		VITE_PORT: number;
 		VITE_APP_URL: string;
 
-		BE_PROTOCOLL: string;
-		BE_HOST: string;
-		BE_PORT: number;
+		VITE_BE_PROTOCOLL: string;
+		VITE_BE_HOST: string;
+		VITE_BE_PORT: number;
 	}
 }

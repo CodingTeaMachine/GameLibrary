@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v4";
 import { m } from '$lib/paraglide/messages';
 
 import { formConstants } from "$lib/constants/forms";
@@ -23,9 +23,8 @@ export const registerSchema = z.object({
         .optional(),
     
     email: z
-        .string()
-        .max(formConstants.MAX_TEXT_LENGTH
-        ).email(),
+        .email()
+        .max(formConstants.MAX_TEXT_LENGTH),
     
     password: passwordValidation,
     

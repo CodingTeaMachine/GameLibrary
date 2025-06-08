@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { auth } from '$lib/stores/authStore';
 	import * as Sidebar from "$lib/shadcn/components/ui/sidebar/index.js";
+    import type { SidebarItem } from "$lib/types/sidebar";
 	import type { Component, ComponentProps } from "svelte";
 
 	let {
@@ -7,12 +9,26 @@
 		items,
 		...restProps
 	}: {
-		items: {
-			title: string;
-			url: string;
-			icon: Component;
-		}[];
+		items: SidebarItem[];
 	} & ComponentProps<typeof Sidebar.Group> = $props();
+
+	const displayedItems = $state<typeof items>([]);
+
+	function getFilteredItems(isAuthenticated: boolean) {
+		return  items.filter(item => {
+			if(item.protected && !isAuthenticated)
+				return false;
+
+			return true;
+		})
+	}
+
+	auth.subscribe(newState => {
+		const filteredItems = getFilteredItems(newState.isAuthenticated);
+		
+		displayedItems.length = 0;
+		filteredItems.forEach(item => displayedItems.push(item));
+	})
 </script>
 
 <Sidebar.Group bind:ref {...restProps}>

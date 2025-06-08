@@ -56,6 +56,9 @@
 			"email": "janos.kovacs@email.hu",
 			"first_name": "János",
 			"last_name": "Kovács"
+		},
+		"error_messages": {
+			"unknown_error": "Ismeretnlen hiba történt"
 		}
 	},
 	"validation": {
