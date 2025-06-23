@@ -14,5 +14,6 @@
 	"tabWidth": 4,
 	"semi": true,
 	"singleQuote": false,
-	"arrowParens": "avoid"
+	"arrowParens": "avoid",
+	"printWidth": 140
 }

@@ -33,10 +33,15 @@
 	) {
 		if (!form.valid) return;
 
-		let result;
-
 		try {
-			result = await auth.login(form.data.email, form.data.password);
+			const result = await auth.login(form.data.email, form.data.password);
+
+			if(result.success === true) {
+				goto(Routes.Home);
+			} else {
+				setError(form, result.error ?? "");
+			}
+
 		} catch (error) {
 			let message = m["common.error_messages.unknown_error"]();
 
@@ -48,9 +53,6 @@
 
 			setMessage(form, message);
 		}
-
-		if (result?.success) goto(Routes.Home);
-		else setError(form, result?.error ?? "");
 	}
 </script>
 

@@ -1,5 +1,4 @@
-using Backend.Domain.User.Detail;
-using Microsoft.AspNetCore.Identity;
+using Backend.Domain.LibraryProviders;
 
 namespace Backend.Domain.User.Session.Dto;
 
@@ -11,5 +10,5 @@ public class SessionGetUserResponse
     public required string UserName { get; set; }
     public required string Email { get; set; }
     public string? Avatar { get; set; }
-    
+    public List<LibraryProviderResponseDTO> ConnectedLibraryProviders { get; set; } = [];
 }

@@ -22,6 +22,46 @@ namespace Backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ApplicationUserLibraryProvider", b =>
+                {
+                    b.Property<int>("ConnectedLibraryProvidersId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UsersId")
+                        .HasColumnType("text");
+
+                    b.HasKey("ConnectedLibraryProvidersId", "UsersId");
+
+                    b.HasIndex("UsersId");
+
+                    b.ToTable("ApplicationUserLibraryProvider");
+                });
+
+            modelBuilder.Entity("Backend.Domain.LibraryProviders.LibraryProvider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LibraryProviders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Steam"
+                        });
+                });
+
             modelBuilder.Entity("Backend.Domain.User.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -284,6 +324,21 @@ namespace Backend.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("ApplicationUserLibraryProvider", b =>
+                {
+                    b.HasOne("Backend.Domain.LibraryProviders.LibraryProvider", null)
+                        .WithMany()
+                        .HasForeignKey("ConnectedLibraryProvidersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Backend.Domain.User.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Backend.Domain.User.ApplicationUser", b =>

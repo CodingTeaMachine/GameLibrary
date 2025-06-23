@@ -1,3 +1,5 @@
+using Backend.Domain.LibraryProviders;
+using Backend.Domain.User.ApplicationUser;
 using Backend.Domain.User.Auth;
 using Backend.Domain.User.Detail;
 using Backend.Domain.User.Session;
@@ -12,6 +14,8 @@ public static class ServiceRegistration
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ISessionService, SessionService>();
         services.AddScoped<IUserDetailService, UserDetailService>();
+        
+        services.AddScoped<ILibraryProviderService, LibraryProviderService>();
 
     }
     

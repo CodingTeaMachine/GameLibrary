@@ -1,5 +1,4 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
-import dotenv from 'dotenv';
 import { get } from 'svelte/store';
 
 import { auth, COOKIE_REFRESH_TOKEN } from '$lib/stores/authStore';

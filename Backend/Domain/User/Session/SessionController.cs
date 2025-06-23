@@ -1,3 +1,5 @@
+using Backend.Data.Converters;
+using Backend.Domain.LibraryProviders;
 using Backend.Domain.User.Detail;
 using Backend.Domain.User.Session.Dto;
 using Microsoft.AspNetCore.Authorization;
@@ -7,24 +9,41 @@ namespace Backend.Domain.User.Session;
 
 [ApiController]
 [Route("api/[controller]")]
-public class SessionController(ISessionService sessionService, IUserDetailService userDetailService) : ControllerBase
+public class SessionController(
+    ISessionService sessionService,
+    ILogger<SessionController> logger
+    ) : ControllerBase
 {
-
+    
     [HttpGet("User")]
     [Authorize]
     [ProducesResponseType(typeof(SessionGetUserResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public async Task<IActionResult> GetUser()
+    public async Task<IActionResult> GetUser(
+        [FromServices] IUserDetailService userDetailService,
+        [FromServices] ILibraryProviderService libraryProviderService
+        )
     {
         var user = await sessionService.GetCurrentUserAsync();
-        
-        if(user == null)
+
+        if (user == null)
+        {
+            logger.LogWarning("User is not logged in");
             return Unauthorized();
+        }
 
         var userDetail = await userDetailService.GetAsync(user.Id);
 
         if (userDetail == null)
+        {
+            logger.LogWarning("User detail is not found for user: {UserId}", user.Id);   
             return Unauthorized();
+        }
+        
+        var connectedLibraryProviders = libraryProviderService
+            .GetAllForUser(user.Id)
+            .Select(LibraryProviderToDtoConverter.Convert)
+            .ToList();
         
         var response = new SessionGetUserResponse
         {
@@ -33,7 +52,8 @@ public class SessionController(ISessionService sessionService, IUserDetailServic
             LastName = userDetail.LastName,
             UserName = userDetail.UserName,
             Email = user.Email!,
-            Avatar = null //TODO: Add avatar support
+            Avatar = null, //TODO: Add avatar support,
+            ConnectedLibraryProviders = connectedLibraryProviders
         };
         
         return Ok(response);

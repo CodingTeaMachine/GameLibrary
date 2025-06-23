@@ -15,7 +15,7 @@ public class InvalidatedRefreshToken
     [MaxLength(256)]
     public required string UserId { get; set; }
     
-    public ApplicationUser User { get; set; } = null!;
+    public ApplicationUser.ApplicationUser User { get; set; } = null!;
     
     [Required]
     public required DateTime InvalidatedAt { get; set; }

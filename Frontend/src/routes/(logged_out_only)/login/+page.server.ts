@@ -22,34 +22,3 @@ export const load: PageServerLoad = async (event) => {
 
     return { form };
 };
-
-// export const actions = {
-//     default: async ({ request }) => {
-//         const form = await superValidate(request, zod4(loginSchema));
-        
-//         if (!form.valid)
-//             return fail(StatusCodes.BAD_REQUEST, { form });
-        
-//         let result;
-
-//          try {
-
-//             result = await auth.login(form.data.email, form.data.password);
-
-//         } catch (error) {
-            
-//             let message = m['common.error_messages.unknown_error']();
-
-//             if(axios.isAxiosError<ApiError>(error)){
-//                 message = error.response?.data.details.join('\n') ?? m['common.error_messages.unknown_error']();
-//             }
-           
-//             return fail(StatusCodes.BAD_REQUEST, { form, message });
-//         }
-
-//          if(result.success)
-//                 redirect(StatusCodes.FOUND, Routes.Home);
-//             else
-//                 fail(400, {form, message: result.error});
-//     }
-// } satisfies Actions;

@@ -7,11 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Backend.Domain.User.Session;
 
 public class SessionService(
-    UserManager<ApplicationUser> userManager,
+    UserManager<ApplicationUser.ApplicationUser> userManager,
     IHttpContextAccessor httpContextAccessor,
     GameLibraryDbContext dbContext) : ISessionService
 {
-    public async Task<ApplicationUser?> GetCurrentUserAsync()
+    public async Task<ApplicationUser.ApplicationUser?> GetCurrentUserAsync()
     {
         var user = httpContextAccessor.HttpContext?.User;
 

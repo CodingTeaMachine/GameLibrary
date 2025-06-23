@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Backend.Domain.User.Auth;
 
 public class AuthService(
-    UserManager<ApplicationUser> userManager, 
+    UserManager<ApplicationUser.ApplicationUser> userManager, 
     IUserDetailService userDetailService,
     GameLibraryDbContext dbContext
     ) : IAuthService
@@ -20,7 +20,7 @@ public class AuthService(
         var transaction = await dbContext.Database.BeginTransactionAsync();
         
         //Username is used for logging in, so for doing email logins, UserName is set to email
-        var user = new ApplicationUser {UserName = dto.Email, Email = dto.Email};
+        var user = new ApplicationUser.ApplicationUser {UserName = dto.Email, Email = dto.Email};
         var result = await userManager.CreateAsync(user, dto.Password);
         if (!result.Succeeded)
         {

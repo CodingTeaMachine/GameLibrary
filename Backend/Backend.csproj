@@ -26,6 +26,7 @@
     
     <ItemGroup>
         <Folder Include="./Logs"/>
+        <Folder Include="Domain\LibraryProviders\Steam\" />
         <Folder Include="Logs\" />
     </ItemGroup>
 

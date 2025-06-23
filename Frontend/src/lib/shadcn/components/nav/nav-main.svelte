@@ -1,33 +1,65 @@
 <script lang="ts">
-	import { auth } from '$lib/stores/authStore';
+	import { Routes } from "$lib/routes";
+	import { auth } from "$lib/stores/authStore";
 	import * as Collapsible from "$lib/shadcn/components/ui/collapsible";
 	import * as Sidebar from "$lib/shadcn/components/ui/sidebar";
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
-	import type {SidebarItem} from "$lib/types/sidebar";
+	import type { SidebarItem } from "$lib/types/sidebar";
+	import type { LoggedInUser } from "$lib/types/Authentication";
+	import { isNullOrUndefined } from "$lib/utils/misc";
 
 	type Props = {
-		items: SidebarItem[]
-	}
-	
+		items: SidebarItem[];
+	};
+
 	let { items }: Props = $props();
 
 	const displayedItems = $state<typeof items>([]);
 
 	function getFilteredItems(isAuthenticated: boolean) {
-		return  items.filter(item => {
-			if(item.protected && !isAuthenticated)
+		return items.filter(item => {
+			if (item.protected && !isAuthenticated) {
 				return false;
+			}
 
 			return true;
-		})
+		});
+	}
+
+	function getFilteredLibraryLinks(libraryLinksChildren: SidebarItem[], user: LoggedInUser): SidebarItem[] {
+		const filteredChildLinks =  libraryLinksChildren.filter(childItem => {
+			if (isNullOrUndefined(childItem.meta?.LibraryProviderName)) {
+				return true;
+			}
+
+			return user!.ConnectedLibraryProviders.some(lp => lp.Name === childItem.meta!.LibraryProviderName);
+		});
+
+		// If only 1 item is present in the list that means no providers are present, only the "All link" return an empty array
+		if(filteredChildLinks.length === 1){
+			return [];
+		} else {
+			return filteredChildLinks;
+		}
 	}
 
 	auth.subscribe(newState => {
 		const filteredItems = getFilteredItems(newState.isAuthenticated);
-		
+
+		if (newState.isAuthenticated) {
+
+			//Filter library links based on user's library providers
+			const libraryLink = filteredItems.find(item => item.url === Routes.LibraryAll);
+
+			if (libraryLink !== undefined) {
+				libraryLink.children = getFilteredLibraryLinks(libraryLink.children!, newState.userSession!);
+			}
+		}
+
+		// Clear and fill the displayedItems with filtered sidebar links
 		displayedItems.length = 0;
 		filteredItems.forEach(item => displayedItems.push(item));
-	})
+	});
 </script>
 
 <Sidebar.Group>
@@ -48,10 +80,7 @@
 						{#if mainItem.children?.length}
 							<Collapsible.Trigger>
 								{#snippet child({ props })}
-									<Sidebar.MenuAction
-										{...props}
-										class="data-[state=open]:rotate-90"
-									>
+									<Sidebar.MenuAction {...props} class="data-[state=open]:rotate-90">
 										<ChevronRightIcon />
 										<span class="sr-only">Toggle</span>
 									</Sidebar.MenuAction>

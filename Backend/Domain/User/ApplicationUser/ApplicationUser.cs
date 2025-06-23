@@ -1,9 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using Backend.Domain.LibraryProviders;
 using Backend.Domain.User.Detail;
 using Backend.Domain.User.Session;
 using Microsoft.AspNetCore.Identity;
 
-namespace Backend.Domain.User;
+namespace Backend.Domain.User.ApplicationUser;
 
 public class ApplicationUser : IdentityUser
 {
@@ -12,5 +13,7 @@ public class ApplicationUser : IdentityUser
 
     public UserDetail? UserDetail { get; set; }
 
-    public List<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; } = [];
+    public ICollection<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; } = [];
+    
+    public ICollection<LibraryProvider> ConnectedLibraryProviders { get; set; } = [];
 }

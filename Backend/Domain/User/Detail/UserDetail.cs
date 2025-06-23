@@ -21,5 +21,5 @@ public class UserDetail
 
     [MaxLength(256)]
     public required string UserId { get; set; }
-    public ApplicationUser User { get; set; } = null!;
+    public ApplicationUser.ApplicationUser User { get; set; } = null!;
 }

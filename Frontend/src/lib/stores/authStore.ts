@@ -5,6 +5,7 @@ import {getCookie, setCookie, deleteCookie} from '$lib/utils/cookie';
 import { browser } from '$app/environment';
 import { http, type ApiError } from '$lib/api/http';
 import type { AxiosError } from 'axios';
+import type { LoggedInUser } from '$lib/types/Authentication';
 
 type LoginResponse = {
     tokenType: string|null,
@@ -18,15 +19,7 @@ type AuthStoreData = {
     refreshToken: string|null;
     isAuthenticated: boolean;
     isRefreshing: boolean;
-}
-
-export type GetUserResponse = {
-    userId: string,
-    firstName: string|null,
-    lastName: string|null,
-    userName: string,
-    email: string,
-    avatar?: string,
+    userSession: LoggedInUser|null;
 }
 
 export const COOKIE_ACCESS_TOKEN = 'access_token';
@@ -40,7 +33,8 @@ function createAuthStore() {
         accessToken: null,
         refreshToken: null,
         isAuthenticated: false,
-        isRefreshing: false
+        isRefreshing: false,
+        userSession: null,
     });
 
     const refreshAccessToken = async (refreshToken: string|null) => {
@@ -112,6 +106,15 @@ function createAuthStore() {
         });
     };
 
+    const getUser = async (accessToken: string): Promise<LoggedInUser|null> => {
+        try {
+            const user = await http.get('api/Session/User', {headers: {Authorization: `Bearer ${accessToken}`}});
+            return user.data;
+        } catch(error) {
+            return null;
+        }
+    };
+
     return {
         subscribe,
         login: async (email: string, password: string) => {
@@ -122,13 +125,13 @@ function createAuthStore() {
                     accessToken: response.data.accessToken,
                     refreshToken: response.data.refreshToken,
                     isAuthenticated: true,
-                    isRefreshing: false
+                    isRefreshing: false,
+                    userSession: await getUser(response.data.accessToken)
                 };
                 
                 set(authData);
                 
                 // Store in cookies
-                console.log(response.data.expiresIn);
                 setCookies(authData.accessToken, authData.refreshToken, response.data.expiresIn, REFRESH_TOKEN_EXP);
                 
                 return { success: true };
@@ -160,22 +163,14 @@ function createAuthStore() {
                 accessToken: null,
                 refreshToken: null,
                 isAuthenticated: false,
-                isRefreshing: false
+                isRefreshing: false,
+                userSession: null,
             });
             
             if (browser) {
                 removeCookies();
             }
         },
-        getUser: async (): Promise<GetUserResponse|null> => {
-            try {
-                const user = await http.get('api/Session/User');
-                return user.data;
-            } catch(error) {
-                return null;
-            }
-        },
-        
         initialize: async () => {
             if (browser) {
                 const accessToken = getCookie(COOKIE_ACCESS_TOKEN);
@@ -191,7 +186,8 @@ function createAuthStore() {
                             accessToken,
                             refreshToken,
                             isAuthenticated: true,
-                            isRefreshing: false
+                            isRefreshing: false,
+                            userSession: await getUser(accessToken)
                         });
                     } catch (error) {
                         console.error('Failed to parse stored auth data:', error);

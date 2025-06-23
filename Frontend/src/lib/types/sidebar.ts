@@ -5,5 +5,6 @@ export type SidebarItem = {
     icon: any;
     isActive?: boolean;
     children?: Omit<SidebarItem, "children">[];
-    protected?: boolean
+    protected?: boolean,
+    meta?: Record<string, unknown>
 }

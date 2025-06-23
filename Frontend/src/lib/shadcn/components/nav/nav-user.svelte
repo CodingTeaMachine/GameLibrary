@@ -7,10 +7,11 @@
 	
 	import { useSidebar } from "$lib/shadcn/components/ui/sidebar/index.js";
 	import { m } from "$lib/paraglide/messages";
-    import { auth, type GetUserResponse } from "$lib/stores/authStore";
+    import { auth, } from "$lib/stores/authStore";
+	import type { LoggedInUser } from "$lib/types/Authentication";
 
 	type Props = {
-		user: GetUserResponse
+		user: LoggedInUser
 	}
 	
 	let { user }: Props = $props();
@@ -18,27 +19,27 @@
 	const sidebar = useSidebar();
 
 	const displayName = $derived.by(() => {
-		if(user.firstName || user.lastName)
-			return `${user.firstName} ${user.lastName}`.trim();
+		if(user.FirstName || user.LastName)
+			return `${user.FirstName} ${user.LastName}`.trim();
 
-		return user.userName;
+		return user.UserName;
 	});
 	
 	const fallbackAvatar = $derived.by(() => {
-		const { firstName, lastName, userName } = user;
+		const { FirstName, LastName, UserName } = user;
 
-		if (firstName && lastName)
-			return firstName[0] + lastName[0];
+		if (FirstName && LastName)
+			return FirstName[0] + LastName[0];
 
-		if (firstName)
-			return firstName[0];
+		if (FirstName)
+			return FirstName[0];
 
-		if (lastName)
-			return lastName[0];
+		if (LastName)
+			return LastName[0];
 
-		const initials = userName
+		const initials = UserName
 			.split(" ")
-			.map(seg => seg[0])
+			.map((seg: string) => seg[0])
 			.filter(Boolean);
 
 		return initials.length >= 2
@@ -63,12 +64,12 @@
 						class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
 					>
 						<Avatar.Root class="size-8 rounded-lg">
-							<Avatar.Image src={user.avatar} alt={displayName} />
+							<Avatar.Image src={user.Avatar} alt={displayName} />
 							<Avatar.Fallback class="rounded-lg">{fallbackAvatar}</Avatar.Fallback>
 						</Avatar.Root>
 						<div class="grid flex-1 text-left text-sm leading-tight">
 							<span class="truncate font-medium">{displayName}</span>
-							<span class="truncate text-xs">{user.email}</span>
+							<span class="truncate text-xs">{user.Email}</span>
 						</div>
 						<ChevronsUpDownIcon class="ml-auto size-4" />
 					</Sidebar.MenuButton>
@@ -83,12 +84,12 @@
 				<DropdownMenu.Label class="p-0 font-normal">
 					<div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
 						<Avatar.Root class="size-8 rounded-lg">
-							<Avatar.Image src={user.avatar} alt={displayName} />
+							<Avatar.Image src={user.Avatar} alt={displayName} />
 							<Avatar.Fallback class="rounded-lg">{fallbackAvatar}</Avatar.Fallback>
 						</Avatar.Root>
 						<div class="grid flex-1 text-left text-sm leading-tight">
 							<span class="truncate font-medium">{displayName}</span>
-							<span class="truncate text-xs">{user.email}</span>
+							<span class="truncate text-xs">{user.Email}</span>
 						</div>
 					</div>
 				</DropdownMenu.Label>

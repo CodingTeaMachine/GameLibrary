@@ -9,6 +9,7 @@ export enum Routes {
     Logout = '/logout',
     
     //Library
+    Library = "/library",
     LibraryAll = '/library/all',
     LibrarySteam = '/library/steam',
     

@@ -22,7 +22,7 @@ export default ts.config(
 		},
 		rules: {
 			"no-undef": "off",
-			"nono-const-assign": "error",
+			"nono-const-assign": "error"
 		},
 	},
 	{
