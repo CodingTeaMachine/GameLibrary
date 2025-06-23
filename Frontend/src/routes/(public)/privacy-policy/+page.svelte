@@ -1,4 +1,4 @@
-<script lang="ts">../../privacy-policy/$types.js
+<script lang="ts">
     let {data} = $props();
 </script>
 

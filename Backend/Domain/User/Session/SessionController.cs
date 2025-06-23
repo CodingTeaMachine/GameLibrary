@@ -39,4 +39,18 @@ public class SessionController(ISessionService sessionService, IUserDetailServic
         return Ok(response);
     }
     
+    /// <summary>
+    /// Puts the refresh token in the database, so it cannot be used again.
+    /// </summary>
+    /// <returns></returns>
+    [HttpPost("Logout")]
+    [Authorize]
+    public async Task<IActionResult> Logout(LogoutRequest request)
+    {
+        await sessionService.InvalidateRefreshTokenAsync(request.RefreshToken);
+        
+        return Ok();
+    }
+    
+    
 }

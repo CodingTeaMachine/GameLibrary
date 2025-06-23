@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Backend.Domain.User.Auth;
 
 public class AuthService(
-    UserManager<IdentityUser> userManager, 
+    UserManager<ApplicationUser> userManager, 
     IUserDetailService userDetailService,
     GameLibraryDbContext dbContext
     ) : IAuthService
@@ -20,7 +20,7 @@ public class AuthService(
         var transaction = await dbContext.Database.BeginTransactionAsync();
         
         //Username is used for logging in, so for doing email logins, UserName is set to email
-        var user = new IdentityUser {UserName = dto.Email, Email = dto.Email};
+        var user = new ApplicationUser {UserName = dto.Email, Email = dto.Email};
         var result = await userManager.CreateAsync(user, dto.Password);
         if (!result.Succeeded)
         {
@@ -28,7 +28,7 @@ public class AuthService(
             throw new ApiException(message: "Error creating user", details: result.Errors.Select(error => error.Description).ToList());
         }
 
-        var userDetail = new CreateUserDetailDto
+        var userDetailToCreate = new CreateUserDetailDto
         {
             UserId = user.Id,
             FirstName = dto.FirstName,
@@ -38,7 +38,11 @@ public class AuthService(
 
         try
         {
-            await userDetailService.CreateAsync(userDetail);
+            var userDetail = await userDetailService.CreateAsync(userDetailToCreate);
+            
+            user.UserDetailId = userDetail.Id;
+            
+            await dbContext.SaveChangesAsync();
             await transaction.CommitAsync();
         }
         catch (DbUpdateException e)

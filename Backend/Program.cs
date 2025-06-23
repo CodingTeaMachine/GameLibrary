@@ -1,16 +1,20 @@
 using System.Net;
 using System.Text;
 using Backend.Data;
+using Backend.Domain.User;
 using Backend.Domain.User.Auth;
 using Backend.Domain.User.Detail;
 using Backend.Domain.User.Session;
 using Backend.Exceptions.HttpError;
+using Backend.SetupHelpers;
 using DotNetEnv;
+using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using Serilog;
 
 Env.Load();
 
@@ -21,7 +25,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<GameLibraryDbContext>(options =>
     options.UseNpgsql(ConnectionBuilder.GetConnectionString()));
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = null;
+    });
 
 builder.Services.AddCors(options =>
 {
@@ -49,7 +57,7 @@ builder.Services.AddOpenApi(options =>
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthorization();
 
-builder.Services.AddIdentityApiEndpoints<IdentityUser>()
+builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
     .AddEntityFrameworkStores<GameLibraryDbContext>()
     .AddDefaultTokenProviders();
 
@@ -74,9 +82,7 @@ builder.Services.AddAuthorization();
 
 // START Register services
 
-builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<ISessionService, SessionService>();
-builder.Services.AddScoped<IUserDetailService, UserDetailService>();
+builder.Services.ConfigureServices();
 
 // END Register services
 
@@ -107,11 +113,36 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 
 // START Logging
 
-builder.Services.AddHttpLogging();
+builder.Services.AddHttpLogging(logging =>
+{
+    logging.LoggingFields = HttpLoggingFields.All;
+    
+    logging.MediaTypeOptions.AddText("application/json");
+    
+    // Request logging
+    logging.RequestHeaders.Add("Authorization");
+    logging.RequestBodyLogLimit = 4096;
+    
+    // Response logging
+    logging.ResponseHeaders.Add("Content-Type");
+    logging.ResponseBodyLogLimit = 4096;
+});
+
+builder.Host.UseSerilog((context, configuration) =>
+{
+    configuration
+        .ReadFrom.Configuration(context.Configuration);
+});
 
 // END Logging
 
 var app = builder.Build();
+
+// START Logging
+
+app.UseHttpLogging();
+
+// END Logging
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -130,9 +161,14 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/refresh"), appBuilder =>
+{
+    appBuilder.UseMiddleware<CheckRefreshTokenInvalidatedMiddleware>();
+});
+
 // END Middleware
 
-app.MapIdentityApi<IdentityUser>();
+app.MapIdentityApi<ApplicationUser>();
 
 app.UseHttpsRedirection();
 app.MapControllers();
@@ -144,10 +180,6 @@ app.UseAuthorization();
 
 app.UseCors("FrontendPolicy");
 
-// START Logging
 
-app.UseHttpLogging();
-
-// END Logging
 
 app.Run();

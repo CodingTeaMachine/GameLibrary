@@ -1,0 +1,18 @@
+using Backend.Domain.User.Auth;
+using Backend.Domain.User.Detail;
+using Backend.Domain.User.Session;
+
+namespace Backend.SetupHelpers;
+
+public static class ServiceRegistration
+{
+
+    public static void ConfigureServices(this IServiceCollection services)
+    {
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<ISessionService, SessionService>();
+        services.AddScoped<IUserDetailService, UserDetailService>();
+
+    }
+    
+}

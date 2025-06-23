@@ -73,7 +73,7 @@ function createAuthStore() {
                 const newState = { ...state, isRefreshing: true };
                 
                 http
-                    .post<LoginResponse>('refresh', { refreshToken })
+                    .post<LoginResponse>('refresh', { refreshToken }, {headers: {Authorization: `Bearer ${refreshToken}`}})
                     .then(response => {
                         const updatedAuthData = {
                             ...state,
@@ -146,15 +146,15 @@ function createAuthStore() {
             
             // Optionally call logout endpoint to invalidate tokens on server
             // TODO: Implement logout endpoint
-            // try {
-            //     if (currentState.refreshToken) {
-            //         await http.post('logout', {
-            //             refreshToken: currentState.refreshToken
-            //         });
-            //     }
-            // } catch (error) {
-            //     console.warn('Logout endpoint failed:', error);
-            // }
+            try {
+                if (currentState.refreshToken) {
+                    await http.post('api/Session/Logout', {
+                        refreshToken: currentState.refreshToken
+                    });
+                }
+            } catch (error) {
+                console.warn('Logout endpoint failed:', error);
+            }
             
             set({
                 accessToken: null,

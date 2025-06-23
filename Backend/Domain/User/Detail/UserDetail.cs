@@ -5,9 +5,7 @@ namespace Backend.Domain.User.Detail;
 
 public class UserDetail
 {
-    [Key]
-    [MaxLength(256)]
-    public required string UserId { get; set; }
+    public int Id { get; set; }
     
     [MaxLength(256)]
     public string? FirstName { get; set; }
@@ -21,5 +19,7 @@ public class UserDetail
     
     public DateTime RegisteredAt { get; set; }
 
-    public IdentityUser User { get; set; } = null!;
+    [MaxLength(256)]
+    public required string UserId { get; set; }
+    public ApplicationUser User { get; set; } = null!;
 }

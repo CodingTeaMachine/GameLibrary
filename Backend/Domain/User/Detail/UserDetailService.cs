@@ -11,7 +11,7 @@ public class UserDetailService(GameLibraryDbContext dbContext) : IUserDetailServ
     /// </summary>
     /// <param name="dto"></param>
     /// <exception cref="DbUpdateException"></exception>
-    public async Task CreateAsync(CreateUserDetailDto dto)
+    public async Task<UserDetail> CreateAsync(CreateUserDetailDto dto)
     {
         var userDetail = new UserDetail
         {
@@ -19,11 +19,13 @@ public class UserDetailService(GameLibraryDbContext dbContext) : IUserDetailServ
             FirstName = dto.FirstName,
             LastName = dto.LastName,
             UserName = dto.UserName,
-            RegisteredAt = DateTime.Now,
+            RegisteredAt = DateTime.UtcNow,
         };
 
         await dbContext.UserDetails.AddAsync(userDetail);
         await dbContext.SaveChangesAsync();
+
+        return userDetail;
     }
 
     public Task<UserDetail?> GetAsync(string userId)
