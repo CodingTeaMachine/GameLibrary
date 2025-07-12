@@ -35,15 +35,7 @@
 					url: Routes.LibrarySteam,
 					icon: SteamIcon,
 					meta: {
-						LibraryProviderName: "Kasd",
-					},
-				},
-				{
-					title: "Epic",
-					url: Routes.LibrarySteam,
-					icon: SteamIcon,
-					meta: {
-						LibraryProviderName: "Epic",
+						LibraryProviderName: "Steam",
 					},
 				},
 			],

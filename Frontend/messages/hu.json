@@ -37,6 +37,10 @@
 			"welcome": "Üdv!",
 			"already_have_an_account": "Van már fiókja?",
 			"successful_registration": "Sikeres regisztráció!"
+		},
+		"library": {
+			"no-libraries-connected": "Még egyetlen könyvtár sincs csatlakoztatva!",
+			"available-library-providers": "Elérhető könyvtár szolgáltatók"
 		}
 	},
 	"common": {

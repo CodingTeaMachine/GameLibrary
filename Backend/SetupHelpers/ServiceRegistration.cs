@@ -1,4 +1,6 @@
+using Backend.Data;
 using Backend.Domain.LibraryProviders;
+using Backend.Domain.LibraryProviders.Logins;
 using Backend.Domain.User.ApplicationUser;
 using Backend.Domain.User.Auth;
 using Backend.Domain.User.Detail;
@@ -16,6 +18,9 @@ public static class ServiceRegistration
         services.AddScoped<IUserDetailService, UserDetailService>();
         
         services.AddScoped<ILibraryProviderService, LibraryProviderService>();
+        services.AddScoped<ILibraryProviderLoginService, LibraryProviderLoginService>();
+        
+        services.AddScoped(typeof(GenericRepository<>));
 
     }
     

@@ -37,6 +37,10 @@
 			"welcome": "Welcome!",
 			"already_have_an_account": "Already have an account?",
 			"successful_registration": "Successful registration!"
+		},
+		"library": {
+			"no-libraries-connected": "You don't have any of libraries connected yet!",
+			"available-library-providers": "Available library providers"
 		}
 	},
 	"common": {
@@ -72,5 +76,4 @@
 			"special": "Password must contain at least one special character"
 		}
 	}
-	
 }

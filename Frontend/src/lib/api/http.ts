@@ -39,7 +39,7 @@ http.interceptors.request.use(config => {
 http.interceptors.response.use(
 	response => response,
 	async (error: AxiosError) => {
-
+		console.log({error});
 		const originalRequest = error.config!;
 
 		if(error.response?.status === StatusCodes.UNAUTHORIZED && !originalRequest._retry) {

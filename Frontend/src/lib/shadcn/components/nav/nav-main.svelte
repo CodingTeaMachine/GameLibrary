@@ -49,11 +49,13 @@
 		if (newState.isAuthenticated) {
 
 			//Filter library links based on user's library providers
-			const libraryLink = filteredItems.find(item => item.url === Routes.LibraryAll);
+			const libraryLink = filteredItems.find(item => item.url === Routes.Library);
 
 			if (libraryLink !== undefined) {
 				libraryLink.children = getFilteredLibraryLinks(libraryLink.children!, newState.userSession!);
+				
 			}
+
 		}
 
 		// Clear and fill the displayedItems with filtered sidebar links

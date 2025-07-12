@@ -2,15 +2,10 @@ using Backend.Data;
 
 namespace Backend.Domain.LibraryProviders;
 
-public class LibraryProviderService(GameLibraryDbContext dbContext) : ILibraryProviderService
+public class LibraryProviderService(GenericRepository<LibraryProvider> repository) : ILibraryProviderService
 {
-    public List<LibraryProvider> GetAllForUser(string userId)
+    public Task<List<LibraryProvider>> ListAsync()
     {
-        var libraryProviders = dbContext
-            .Users
-            .Where(u => u.Id == userId)
-            .SelectMany(u => u.ConnectedLibraryProviders);
-
-        return libraryProviders.ToList();
+        return repository.ListAsync();
     }
 }
