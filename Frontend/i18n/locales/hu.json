@@ -1,0 +1,91 @@
+{
+	"app_title": "Game Library",
+	"brands": {
+		"steam": "Steam"
+	},
+	"common": {
+		"error_messages": {
+			"unknown_error": "Ismeretnlen hiba történt"
+		},
+		"inputs": {
+			"email": "Email",
+			"first_name": "Keresztnév",
+			"last_name": "Vezetéknév",
+			"password": "Jelszó",
+			"password_re": "Jelszó megerősítése",
+			"username": "Felhasználónév"
+		},
+		"phrases": {
+			"login": "Bejelentkezés",
+			"register": "Regisztráció"
+		},
+		"placeholders": {
+			"email": "{'janos.kovacs@email.hu'}",
+			"first_name": "János",
+			"last_name": "Kovács",
+			"password": "Jelszó",
+			"username": "Felhasználó név"
+		}
+	},
+	"languages": {
+		"en": "Angol",
+		"hu": "Magyar"
+	},
+	"page_titles": {
+		"account": "Profil",
+		"feedback": "Visszajelzés",
+		"forgot_password": "Elfelejtett jelszó",
+		"home": "Főoldal",
+		"library": "Könyvtár",
+		"library_subpages": {
+			"all": "Mind",
+			"steam": "Steam"
+		},
+		"login": "Bejelentkezés",
+		"logout": "Kijelentkezés",
+		"privacy_policy": "Adatvédelmi tájékoztató",
+		"register": "Regisztráció",
+		"support": "Segítség",
+		"terms_of_service": "Felhasználási feltételek",
+		"unknown": "Ismeretlen"
+	},
+	"pages": {
+		"library": {
+			"available-library-providers": "Elérhető könyvtár szolgáltatók",
+			"no-libraries-connected": "Még egyetlen könyvtár sincs csatlakoztatva!"
+		},
+		"login": {
+			"dont_have_an_account": "Még nincs fiókód?",
+			"forgot_password": "Elfelejtetted a jelszavad?",
+			"successful_login": "Sikeres bejelentkezés!",
+			"terms_and_service": "A bejelentkezésre kattitva, hozzá járulsz a <a href=\"{terms_link}\">Felhasználási feltételekhez</a> és a <a href=\"{privacy_link}\">Adatvédelmi tájékoztatóhoz<a>.",
+			"welcome_back": "Üdv újra itt!"
+		},
+		"register": {
+			"already_have_an_account": "Van már fiókja?",
+			"successful_registration": "Sikeres regisztráció!",
+			"welcome": "Üdv!"
+		}
+	},
+	"utilities": {
+		"pages": "Oldalak",
+		"toggle-sidebar": "Oldalsáv be-/kikapcsolása"
+	},
+	"validation": {
+		"error": "Hiba",
+		"password": {
+			"lowercase": "A jelszónak tartalmaznia kell legalább egy kisbetűt",
+			"numeric": "A jelszónak tartalmaznia kell legalább egy számjegyet",
+			"special": "A jelszónak tartalmaznia kell legalább egy speciális karaktert",
+			"uppercase": "A jelszónak tartalmaznia kell legalább egy nagybetűt"
+		},
+		"password_re_doesnt_match": "A két megadott jelszónak egyeznie kell",
+		"required": "Kötelező",
+		"success": "Siker",
+		"too_big": "A(z) {field} legfeljebb {min} karakter hosszú lehet",
+		"too_small": "A(z) {field} legalább {min} karakter hosszúnak kell lennie"
+	},
+	"errors": {
+		"unknown_error": "Ismeretlen hiba történt"
+	}
+}

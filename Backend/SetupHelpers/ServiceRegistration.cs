@@ -10,18 +10,15 @@ namespace Backend.SetupHelpers;
 
 public static class ServiceRegistration
 {
-
     public static void ConfigureServices(this IServiceCollection services)
     {
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<ISessionService, SessionService>();
         services.AddScoped<IUserDetailService, UserDetailService>();
-        
+
         services.AddScoped<ILibraryProviderService, LibraryProviderService>();
         services.AddScoped<ILibraryProviderLoginService, LibraryProviderLoginService>();
-        
-        services.AddScoped(typeof(GenericRepository<>));
 
+        services.AddScoped(typeof(GenericRepository<>));
     }
-    
 }

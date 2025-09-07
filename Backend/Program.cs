@@ -25,10 +25,7 @@ builder.Services.AddDbContext<GameLibraryDbContext>(options =>
     options.UseNpgsql(ConnectionBuilder.GetConnectionString()));
 
 builder.Services.AddControllers()
-    .AddJsonOptions(options =>
-    {
-        options.JsonSerializerOptions.PropertyNamingPolicy = null;
-    });
+    .AddJsonOptions(options => { options.JsonSerializerOptions.PropertyNamingPolicy = null; });
 
 builder.Services.AddCors(options =>
 {
@@ -115,13 +112,13 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
 builder.Services.AddHttpLogging(logging =>
 {
     logging.LoggingFields = HttpLoggingFields.All;
-    
+
     logging.MediaTypeOptions.AddText("application/json");
-    
+
     // Request logging
     logging.RequestHeaders.Add("Authorization");
     logging.RequestBodyLogLimit = 4096;
-    
+
     // Response logging
     logging.ResponseHeaders.Add("Content-Type");
     logging.ResponseBodyLogLimit = 4096;
@@ -160,10 +157,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-app.UseWhen(context => context.Request.Path.StartsWithSegments("/refresh"), appBuilder =>
-{
-    appBuilder.UseMiddleware<CheckRefreshTokenInvalidatedMiddleware>();
-});
+app.UseWhen(context => context.Request.Path.StartsWithSegments("/refresh"),
+    appBuilder => { appBuilder.UseMiddleware<CheckRefreshTokenInvalidatedMiddleware>(); });
 
 // END Middleware
 
@@ -180,5 +175,4 @@ app.UseAuthorization();
 app.UseCors("FrontendPolicy");
 
 
-
-app.Run();
+await app.RunAsync();

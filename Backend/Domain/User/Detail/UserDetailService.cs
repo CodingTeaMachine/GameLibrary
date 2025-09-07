@@ -33,4 +33,3 @@ public class UserDetailService(GameLibraryDbContext dbContext) : IUserDetailServ
         return dbContext.UserDetails.FirstOrDefaultAsync(ud => ud.UserId == userId);
     }
 }
-

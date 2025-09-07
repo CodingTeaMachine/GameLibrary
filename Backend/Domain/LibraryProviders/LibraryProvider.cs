@@ -10,7 +10,7 @@ public class LibraryProvider : ISoftDelete
     public int Id { get; set; }
 
     [MaxLength(255)] [Required] public required string Name { get; set; }
-    
+
     public ICollection<LibraryProviderLogin> LibraryProviderLogins { get; set; } = [];
     public DateTime? DeletedAt { get; set; }
     public bool IsDeleted { get; set; }

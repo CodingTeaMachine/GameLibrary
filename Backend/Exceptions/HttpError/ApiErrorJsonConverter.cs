@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace Backend.Exceptions.HttpError;
 
-public class ApiErrorJsonConverter: JsonConverter<ApiError>
+public class ApiErrorJsonConverter : JsonConverter<ApiError>
 {
     public override ApiError Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {

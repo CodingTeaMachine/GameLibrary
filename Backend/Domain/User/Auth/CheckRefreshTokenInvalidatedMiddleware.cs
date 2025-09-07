@@ -6,7 +6,9 @@ public class CheckRefreshTokenInvalidatedMiddleware(RequestDelegate next)
 {
     public async Task Invoke(HttpContext context, ISessionService sessionService)
     {
-        var isTokenInvalidated = await sessionService.ValidateRefreshTokenAsync(context.Request.Headers["Authorization"].ToString().Replace("Bearer ", ""));
+        var isTokenInvalidated =
+            await sessionService.ValidateRefreshTokenAsync(context.Request.Headers["Authorization"].ToString()
+                .Replace("Bearer ", ""));
 
         if (isTokenInvalidated)
         {
@@ -14,7 +16,7 @@ public class CheckRefreshTokenInvalidatedMiddleware(RequestDelegate next)
             await context.Response.WriteAsync("Unauthorized");
             return;
         }
-        
+
         await next(context);
     }
 }

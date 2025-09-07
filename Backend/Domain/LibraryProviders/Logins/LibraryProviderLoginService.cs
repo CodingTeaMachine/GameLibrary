@@ -2,7 +2,8 @@ using Backend.Data;
 
 namespace Backend.Domain.LibraryProviders.Logins;
 
-public class LibraryProviderLoginService(GenericRepository<LibraryProviderLogin> repository) : ILibraryProviderLoginService
+public class LibraryProviderLoginService(GenericRepository<LibraryProviderLogin> repository)
+    : ILibraryProviderLoginService
 {
     public async Task<LibraryProviderLogin> CreateAsync(LibraryProviderLogin libraryProviderLogin)
     {
@@ -10,7 +11,7 @@ public class LibraryProviderLoginService(GenericRepository<LibraryProviderLogin>
 
         return result.Entity;
     }
-    
+
     public async Task<List<LibraryProvider>> GetLoginProvidersForUser(string userId)
     {
         return (await repository.ListAsync(filter: u => u.UserId == userId))

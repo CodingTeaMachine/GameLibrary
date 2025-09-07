@@ -10,8 +10,9 @@ namespace Backend.Domain.User.ApplicationUser;
 
 public class ApplicationUser : IdentityUser, ISoftDelete
 {
-    [MaxLength(256)] 
+    [MaxLength(256)]
     public int? UserDetailId { get; set; }
+
     public UserDetail? UserDetail { get; set; }
     public ICollection<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; } = [];
     public ICollection<LibraryProviderLogin> LibraryProviderLogins { get; set; } = [];

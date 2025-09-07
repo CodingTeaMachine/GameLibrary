@@ -13,9 +13,8 @@ namespace Backend.Domain.User.Session;
 public class SessionController(
     ISessionService sessionService,
     ILogger<SessionController> logger
-    ) : ControllerBase
+) : ControllerBase
 {
-    
     [HttpGet("User")]
     [Authorize]
     [ProducesResponseType(typeof(SessionGetUserResponse), StatusCodes.Status200OK)]
@@ -23,7 +22,7 @@ public class SessionController(
     public async Task<IActionResult> GetUser(
         [FromServices] IUserDetailService userDetailService,
         [FromServices] ILibraryProviderLoginService libraryProviderLoginService
-        )
+    )
     {
         var user = await sessionService.GetCurrentUserAsync();
 
@@ -37,15 +36,15 @@ public class SessionController(
 
         if (userDetail == null)
         {
-            logger.LogWarning("User detail is not found for user: {UserId}", user.Id);   
+            logger.LogWarning("User detail is not found for user: {UserId}", user.Id);
             return Unauthorized();
         }
-        
-        var connectedLibraryProviders = 
+
+        var connectedLibraryProviders =
             (await libraryProviderLoginService.GetLoginProvidersForUser(user.Id))
             .Select(LibraryProviderToDtoConverter.Convert)
             .ToList();
-        
+
         var response = new SessionGetUserResponse
         {
             UserId = user.Id,
@@ -56,10 +55,10 @@ public class SessionController(
             Avatar = null, //TODO: Add avatar support,
             ConnectedLibraryProviders = connectedLibraryProviders
         };
-        
+
         return Ok(response);
     }
-    
+
     /// <summary>
     /// Puts the refresh token in the database, so it cannot be used again.
     /// </summary>
@@ -69,9 +68,7 @@ public class SessionController(
     public async Task<IActionResult> Logout(LogoutRequest request)
     {
         await sessionService.InvalidateRefreshTokenAsync(request.RefreshToken);
-        
+
         return Ok();
     }
-    
-    
 }

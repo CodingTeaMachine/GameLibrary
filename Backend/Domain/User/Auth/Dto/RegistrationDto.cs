@@ -15,7 +15,7 @@ public class RegistrationDto
 
     [Required]
     public required string LastName { get; set; }
-    
+
     [Required]
     public required string Username { get; set; }
 }

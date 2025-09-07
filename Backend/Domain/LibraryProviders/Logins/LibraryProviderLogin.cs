@@ -14,13 +14,13 @@ public class LibraryProviderLogin : ISoftDelete
 
     [MaxLength(1024)]
     public string? RefreshToken { get; set; }
-    
+
     public DateTime CreatedAt { get; set; }
 
     public DateTime? ExpiresAt { get; set; }
 
     public DateTime? DeletedAt { get; set; }
-    
+
     public bool IsDeleted { get; set; }
 
     [MaxLength(256)]

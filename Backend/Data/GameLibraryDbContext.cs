@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Backend.Data;
 
-public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options) : IdentityDbContext<ApplicationUser>(options)
+public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options)
+    : IdentityDbContext<ApplicationUser>(options)
 {
-    
     public DbSet<UserDetail> UserDetails { get; set; }
     public DbSet<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; }
     public DbSet<LibraryProvider> LibraryProviders { get; set; }
@@ -21,7 +21,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-        
+
         // UserDetail - ApplicationUser
         builder.Entity<UserDetail>()
             .HasOne(ud => ud.User)
@@ -33,13 +33,13 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
             .HasOne(u => u.UserDetail)
             .WithOne(u => u.User)
             .HasForeignKey<ApplicationUser>(u => u.UserDetailId);
-        
+
         // InvalidatedRefreshToken -> ApplicationUser
         builder.Entity<InvalidatedRefreshToken>()
             .HasOne(irt => irt.User)
             .WithMany(u => u.InvalidatedRefreshTokens)
             .HasForeignKey(irt => irt.UserId);
-        
+
 
         // LibraryProviderLogin -> ApplicationUser
         builder.Entity<LibraryProviderLogin>()
@@ -52,11 +52,11 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
             .HasOne(lpl => lpl.LibraryProvider)
             .WithMany(lp => lp.LibraryProviderLogins)
             .HasForeignKey(lpl => lpl.LibraryProviderId);
-        
+
         // LibraryProvider data
         builder.Entity<LibraryProvider>()
             .HasData(LibraryProviderSeeder.LibraryProviderSeed);
-        
+
         // LibraryProviderLogin IsDeleted default value
         builder.Entity<LibraryProviderLogin>()
             .Property(lpl => lpl.IsDeleted)

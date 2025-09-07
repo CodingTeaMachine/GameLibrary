@@ -15,7 +15,7 @@ public class ExceptionHandlingMiddleware(RequestDelegate next)
             //TODO: Logging
 
             ApiError error;
-            
+
             if (ex is ApiException apiException)
             {
                 error = new ApiError
@@ -35,13 +35,11 @@ public class ExceptionHandlingMiddleware(RequestDelegate next)
                     Message = ex.Message
                 };
             }
-            
-            context.Response.StatusCode = (int) error.Status;
+
+            context.Response.StatusCode = (int)error.Status;
             context.Response.ContentType = "application/json";
 
             await context.Response.WriteAsJsonAsync(error);
-          
         }
     }
-        
 }
