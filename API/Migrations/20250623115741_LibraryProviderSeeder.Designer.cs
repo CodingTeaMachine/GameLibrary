@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(GameLibraryDbContext))]
-    [Migration("20250609080329_MadeUserDetailOptional")]
-    partial class MadeUserDetailOptional
+    [Migration("20250623115741_LibraryProviderSeeder")]
+    partial class LibraryProviderSeeder
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,47 @@ namespace Backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Backend.Domain.User.ApplicationUser", b =>
+            modelBuilder.Entity("ApplicationUserLibraryProvider", b =>
+                {
+                    b.Property<int>("ConnectedLibraryProvidersId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UsersId")
+                        .HasColumnType("text");
+
+                    b.HasKey("ConnectedLibraryProvidersId", "UsersId");
+
+                    b.HasIndex("UsersId");
+
+                    b.ToTable("ApplicationUserLibraryProvider");
+                });
+
+            modelBuilder.Entity("API.Domain.LibraryProviders.LibraryProvider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LibraryProviders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Steam"
+                        });
+                });
+
+            modelBuilder.Entity("API.Domain.User.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("text");
@@ -96,7 +136,7 @@ namespace Backend.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.Detail.UserDetail", b =>
+            modelBuilder.Entity("API.Domain.User.Detail.UserDetail", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -130,7 +170,7 @@ namespace Backend.Migrations
                     b.ToTable("UserDetails");
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.Session.InvalidatedRefreshToken", b =>
+            modelBuilder.Entity("API.Domain.User.Session.InvalidatedRefreshToken", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -143,8 +183,7 @@ namespace Backend.Migrations
 
                     b.Property<string>("RefreshToken")
                         .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
+                        .HasColumnType("text");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -290,18 +329,33 @@ namespace Backend.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.ApplicationUser", b =>
+            modelBuilder.Entity("ApplicationUserLibraryProvider", b =>
                 {
-                    b.HasOne("Backend.Domain.User.Detail.UserDetail", "UserDetail")
+                    b.HasOne("API.Domain.LibraryProviders.LibraryProvider", null)
+                        .WithMany()
+                        .HasForeignKey("ConnectedLibraryProvidersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("API.Domain.User.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UsersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("API.Domain.User.ApplicationUser", b =>
+                {
+                    b.HasOne("API.Domain.User.Detail.UserDetail", "UserDetail")
                         .WithOne("User")
-                        .HasForeignKey("Backend.Domain.User.ApplicationUser", "UserDetailId");
+                        .HasForeignKey("API.Domain.User.ApplicationUser", "UserDetailId");
 
                     b.Navigation("UserDetail");
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.Session.InvalidatedRefreshToken", b =>
+            modelBuilder.Entity("API.Domain.User.Session.InvalidatedRefreshToken", b =>
                 {
-                    b.HasOne("Backend.Domain.User.ApplicationUser", "User")
+                    b.HasOne("API.Domain.User.ApplicationUser", "User")
                         .WithMany("InvalidatedRefreshTokens")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -321,7 +375,7 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("Backend.Domain.User.ApplicationUser", null)
+                    b.HasOne("API.Domain.User.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -330,7 +384,7 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("Backend.Domain.User.ApplicationUser", null)
+                    b.HasOne("API.Domain.User.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -345,7 +399,7 @@ namespace Backend.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Backend.Domain.User.ApplicationUser", null)
+                    b.HasOne("API.Domain.User.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -354,19 +408,19 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("Backend.Domain.User.ApplicationUser", null)
+                    b.HasOne("API.Domain.User.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.ApplicationUser", b =>
+            modelBuilder.Entity("API.Domain.User.ApplicationUser", b =>
                 {
                     b.Navigation("InvalidatedRefreshTokens");
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.Detail.UserDetail", b =>
+            modelBuilder.Entity("API.Domain.User.Detail.UserDetail", b =>
                 {
                     b.Navigation("User")
                         .IsRequired();

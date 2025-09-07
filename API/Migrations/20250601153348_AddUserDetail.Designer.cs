@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Backend.Migrations
 {
     [DbContext(typeof(GameLibraryDbContext))]
-    [Migration("20250604140802_Add_UserName_Col_To_User_Detail_Table")]
-    partial class Add_UserName_Col_To_User_Detail_Table
+    [Migration("20250601153348_AddUserDetail")]
+    partial class AddUserDetail
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace Backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Backend.Domain.User.UserDetail", b =>
+            modelBuilder.Entity("API.Domain.User.UserDetail", b =>
                 {
                     b.Property<string>("UserId")
                         .HasMaxLength(256)
@@ -43,11 +43,6 @@ namespace Backend.Migrations
 
                     b.Property<DateTime>("RegisteredAt")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
 
                     b.HasKey("UserId");
 
@@ -250,11 +245,11 @@ namespace Backend.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Backend.Domain.User.UserDetail", b =>
+            modelBuilder.Entity("API.Domain.User.UserDetail", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
                         .WithOne()
-                        .HasForeignKey("Backend.Domain.User.UserDetail", "UserId")
+                        .HasForeignKey("API.Domain.User.UserDetail", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
