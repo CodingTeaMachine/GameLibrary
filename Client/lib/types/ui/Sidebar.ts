@@ -1,14 +1,16 @@
 import { type LucideIcon } from 'lucide-vue-next'
 
-export type SidebarItem = {
+export type SidebarItem<MetaType extends object = {}> = {
 	title: string;
 	url: string;
 	icon: LucideIcon | string;
 	isActive?: boolean;
-	children?: Omit<SidebarItem, "children">[];
+	children?: SidebarChildItem[];
 	protected?: boolean,
-	meta?: Record<string, unknown>
+	meta?: MetaType
 }
+
+export type SidebarChildItem<MetaType extends object = {}> = Omit<SidebarItem<MetaType>, "children">;
 
 export type LocaleDisplayProperty = {
 	title: string,

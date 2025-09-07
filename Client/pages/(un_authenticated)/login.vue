@@ -4,38 +4,44 @@ import { toTypedSchema } from "@vee-validate/zod";
 import { toast } from "vue-sonner";
 
 import { Routes } from "~/lib/Routes";
-import registerSchema from "~/server/utils/schemas/auth/RegisterSchema";
+
+import loginSchema from "~/server/utils/schemas/auth/LoginSchema";
 
 import { Button } from "~/components/ui/button";
 import { Toaster } from "~/components/ui/sonner";
 import { Card, CardContent, CardHeader, CardTitle, } from "~/components/ui/card";
+
 import FormTextInput from "~/components/custom/form-input/FormTextInput.vue";
 
 import ApplicationIcon from "~/assets/icons/ApplicationIcon.vue";
 import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
+import { useUserStore } from "~/stores/UserStore";
+
+definePageMeta({
+	middleware: 'guest'
+})
+
+const userStore = useUserStore();
 
 const { $i18n } = useNuxtApp();
 
-const formSchema = toTypedSchema(registerSchema);
-const form = useForm({ validationSchema: formSchema });
+const fromSchema = toTypedSchema(loginSchema);
+const form = useForm({ validationSchema: fromSchema });
 const errorHandler = useGenericErrorHandler(form);
 
-
-const registerUser = form.handleSubmit(async (registerForm) => {
+const loginUser = form.handleSubmit(async (loginForm) => {
 	try {
-		await $fetch<void>("/api/auth/register", {
-			method: "POST",
-			body: registerForm,
+		await userStore.login(loginForm);
+		
+		toast.success($i18n.t("validation.success"), {
+			description: $i18n.t("pages.login.successful_login")
 		});
 
-		toast.success(
-			$i18n.t("validation.success"),
-			{ description: $i18n.t("pages.register.successful_registration") }
-		);
-		
 		form.resetForm();
-	} catch (error) {
-		errorHandler.handleError(error);
+		
+		setTimeout(async () => 	await navigateTo(Routes.Home), 2000);
+	} catch (e) {
+		errorHandler.handleError(e);
 	}
 });
 
@@ -44,7 +50,6 @@ const registerUser = form.handleSubmit(async (registerForm) => {
 <template>
 
 	<Toaster/>
-
 
 	<div class="flex min-h-full flex-col items-center justify-center gap-6 p-6 md:p-10">
 		<div class="flex w-full max-w-sm flex-col gap-6 -mt-4">
@@ -58,37 +63,12 @@ const registerUser = form.handleSubmit(async (registerForm) => {
 				<Card>
 					<CardHeader class="text-center">
 						<CardTitle class="text-xl">
-							{{ $i18n.t("pages.register.welcome") }}
+							{{ $i18n.t("pages.login.welcome_back") }}
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<form @submit.prevent="registerUser">
+						<form @submit.prevent="loginUser">
 							<div class="grid gap-6 mb-3">
-
-								<FormTextInput
-									name="username"
-									type="text"
-									:validate-on-blur="!form.isFieldDirty"
-									:label="$i18n.t('common.inputs.username')"
-									:placeholder="$i18n.t('common.placeholders.username')"
-									required
-								/>
-
-								<FormTextInput
-									name="firstName"
-									type="text"
-									:validate-on-blur="!form.isFieldDirty"
-									:label="$i18n.t('common.inputs.first_name')"
-									:placeholder="$i18n.t('common.placeholders.first_name')"
-								/>
-
-								<FormTextInput
-									name="lastName"
-									type="text"
-									:validate-on-blur="!form.isFieldDirty"
-									:label="$i18n.t('common.inputs.last_name')"
-									:placeholder="$i18n.t('common.placeholders.last_name')"
-								/>
 
 								<FormTextInput
 									name="email"
@@ -106,24 +86,22 @@ const registerUser = form.handleSubmit(async (registerForm) => {
 									:label="$i18n.t('common.inputs.password')"
 									:placeholder="$i18n.t('common.placeholders.password')"
 									required
-								/>
+								>
+									<template #label-end>
+										<NuxtLink :to="Routes.ForgotPassword"
+												  class="ml-auto text-sm underline-offset-4 hover:underline">
+											{{ $i18n.t("page_titles.forgot_password") }} ?
+										</NuxtLink>
+									</template>
+								</FormTextInput>
 
-								<FormTextInput
-									name="passwordRe"
-									type="password"
-									:validate-on-blur="!form.isFieldDirty"
-									:label="$i18n.t('common.inputs.password_re')"
-									:placeholder="$i18n.t('common.placeholders.password')"
-									required
-								/>
-
-								<Button type="submit" class="w-full">{{ $i18n.t("common.phrases.register") }}</Button>
+								<Button type="submit" class="w-full">{{ $i18n.t("common.phrases.login") }}</Button>
 							</div>
 
 							<div class="text-center text-sm">
-								{{ $i18n.t("pages.register.already_have_an_account") }}
+								{{ $i18n.t("pages.login.dont_have_an_account") }}
 								<NuxtLink :to="Routes.Register" class="underline underline-offset-4">
-									{{ $i18n.t("common.phrases.login") }}
+									{{ $i18n.t("common.phrases.register") }}
 								</NuxtLink>
 							</div>
 

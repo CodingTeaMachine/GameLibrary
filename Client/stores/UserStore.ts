@@ -5,6 +5,7 @@ import { CookieNames } from "~/lib/constants/CookieNames";
 
 export const useUserStore = defineStore('user', () => {
 	const userSession = ref<UserSession | null>(null);
+	const isLoadingUserData = ref(true);
 	const isUserDataFetched = computed(() => userSession.value !== null);
 	
 	async function login(loginData: LoginData) {
@@ -24,30 +25,29 @@ export const useUserStore = defineStore('user', () => {
 		userSession.value = null;
 	}
 
-	async function fetchUser(force = false): Promise<UserSession | null> {
+	async function fetchUser(force = false): Promise<void> {
 		if (isUserDataFetched.value && !force) {
-			return userSession.value;
+			return;
 		}
-
 		
 		const accessToken = useCookie(CookieNames.AccessToken);
 
 		if(accessToken.value === null) {
-			return null;
+			return;
 		}
 
 		try {
 			userSession.value = await api<UserSession>("/api/auth/user", { method: "GET" });
-			return userSession.value;
 		} catch (err) {
 			userSession.value = null;
-			return null;
+		} finally {
 		}
 	}
 
 	return {
 		userSession,
 		isUserDataFetched,
+		isLoadingUserData,
 		fetchUser,
 		login,
 		refresh,

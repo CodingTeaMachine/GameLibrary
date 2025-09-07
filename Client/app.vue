@@ -21,21 +21,6 @@ const { $i18n } = useNuxtApp();
 setTranslator($i18n.t);
 setupZodValidationLocaleClient($i18n.t);
 
-onMounted(async () => {
-	const accessToken = useCookie(CookieNames.AccessToken);
-	
-
-	if (accessToken.value === undefined) {
-		await userStore.refresh();
-	}
-
-	if (userStore.isUserDataFetched === false) {
-		await userStore.fetchUser();
-	}
-	
-});
-
-
 </script>
 
 <template>
@@ -52,8 +37,10 @@ onMounted(async () => {
 			</header>
 
 			<div class="min-h-[calc(100svh-5rem)]">
+
 				<NuxtPage/>
 			</div>
 		</SidebarInset>
 	</SidebarProvider>
+
 </template>

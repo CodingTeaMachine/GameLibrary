@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import { ChevronRightIcon, HouseIcon, LibraryBigIcon, BookAIcon } from 'lucide-vue-next'
-import {
-	Collapsible,
-	CollapsibleContent,
-	CollapsibleTrigger,
-} from '@/components/ui/collapsible'
+import { BookAIcon, ChevronRightIcon, HouseIcon, LibraryBigIcon } from "lucide-vue-next";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger, } from "@/components/ui/collapsible";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -15,11 +11,15 @@ import {
 	SidebarMenuSub,
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
-} from '@/components/ui/sidebar'
-import type { SidebarItem } from "~/lib/types/ui/Sidebar";
+} from "@/components/ui/sidebar";
+import type { SidebarChildItem, SidebarItem } from "~/lib/types/ui/Sidebar";
 import { Routes } from "~/lib/Routes";
+import { LibraryProvider } from "~/lib/constants/LibraryProvider";
+import type { SidebarLibraryProviderMeta } from "~/lib/types/Library";
 
 const { $i18n } = useNuxtApp();
+
+const userStore = useUserStore();
 
 const pages = computed<SidebarItem[]>(() => ([
 	{
@@ -40,18 +40,27 @@ const pages = computed<SidebarItem[]>(() => ([
 				url: Routes.LibraryAll,
 				icon: BookAIcon,
 			},
-			{
-				title: $i18n.t("brands.steam"),
-				url: Routes.LibrarySteam,
-				icon: "fa6-brands-steam-symbol",
-				meta: {
-					LibraryProviderName: "Steam",
-				},
-			},
+			...libraryProviderList.value,
 		],
 	},
 ]));
 
+
+const libraryProviders: SidebarChildItem<SidebarLibraryProviderMeta>[] = [
+	{
+		title: $i18n.t("brands.steam"),
+		url: Routes.LibrarySteam,
+		icon: "fa6-brands-steam-symbol",
+		meta: {
+			LibraryProviderName: LibraryProvider.Steam
+		},
+	}
+];
+
+const libraryProviderList = computed(() => {
+	const connectedLibraryProviderNames = userStore.userSession?.ConnectedLibraryProviders.map(connectedLibraryProvider => connectedLibraryProvider.name) ?? [];
+	return libraryProviders.filter(libraryProvider => connectedLibraryProviderNames.includes(libraryProvider.meta!.LibraryProviderName));
+});
 
 </script>
 
@@ -60,7 +69,7 @@ const pages = computed<SidebarItem[]>(() => ([
 		<SidebarGroupLabel>{{ $i18n.t("utilities.pages") }}</SidebarGroupLabel>
 		<SidebarMenu>
 			<Collapsible v-for="page in pages" :key="page.title" as-child :default-open="page.isActive">
-				<SidebarMenuItem>
+				<SidebarMenuItem v-if="page.protected === false || (page.protected === true && userStore.isUserDataFetched === true)">
 					<SidebarMenuButton as-child :tooltip="page.title">
 						<NuxtLink :href="page.url">
 							<Icon v-if="typeof page.icon === 'string'" :name="page.icon"/>
