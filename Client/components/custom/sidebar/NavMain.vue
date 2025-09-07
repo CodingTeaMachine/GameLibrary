@@ -12,10 +12,9 @@ import {
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import type { SidebarChildItem, SidebarItem } from "~/lib/types/ui/Sidebar";
+import type { SidebarItem } from "~/lib/types/ui/Sidebar";
 import { Routes } from "~/lib/Routes";
-import { LibraryProvider } from "~/lib/constants/LibraryProvider";
-import type { SidebarLibraryProviderMeta } from "~/lib/types/Library";
+import { libraryProviders } from "~/lib/constants/pages/Library/LibraryProviders";
 
 const { $i18n } = useNuxtApp();
 
@@ -23,20 +22,20 @@ const userStore = useUserStore();
 
 const pages = computed<SidebarItem[]>(() => ([
 	{
-		title: $i18n.t("page_titles.home"),
+		title: "page_titles.home",
 		url: Routes.Home,
 		icon: HouseIcon,
 		isActive: true,
 		protected: false
 	},
 	{
-		title: $i18n.t("page_titles.library"),
+		title: "page_titles.library",
 		url: Routes.Library,
 		icon: LibraryBigIcon,
 		protected: true,
 		children: [
 			{
-				title: $i18n.t("page_titles.library_subpages.all"),
+				title: "page_titles.library_subpages.all",
 				url: Routes.LibraryAll,
 				icon: BookAIcon,
 			},
@@ -44,18 +43,6 @@ const pages = computed<SidebarItem[]>(() => ([
 		],
 	},
 ]));
-
-
-const libraryProviders: SidebarChildItem<SidebarLibraryProviderMeta>[] = [
-	{
-		title: $i18n.t("brands.steam"),
-		url: Routes.LibrarySteam,
-		icon: "fa6-brands-steam-symbol",
-		meta: {
-			LibraryProviderName: LibraryProvider.Steam
-		},
-	}
-];
 
 const libraryProviderList = computed(() => {
 	const connectedLibraryProviderNames = userStore.userSession?.ConnectedLibraryProviders.map(connectedLibraryProvider => connectedLibraryProvider.name) ?? [];
@@ -74,7 +61,7 @@ const libraryProviderList = computed(() => {
 						<NuxtLink :href="page.url">
 							<Icon v-if="typeof page.icon === 'string'" :name="page.icon"/>
 							<component v-else :is="page.icon"/>
-							<span>{{ page.title }}</span>
+							<span>{{ $i18n.t(page.title) }}</span>
 						</NuxtLink>
 					</SidebarMenuButton>
 					<template v-if="page.children?.length">
@@ -91,7 +78,7 @@ const libraryProviderList = computed(() => {
 										<NuxtLink :href="subPage.url">
 											<Icon v-if="typeof subPage.icon === 'string'" :name="subPage.icon"/>
 											<component v-else :is="page.icon"/>
-											<span>{{ subPage.title }}</span>
+											<span>{{ $i18n.t(subPage.title) }}</span>
 										</NuxtLink>
 									</SidebarMenuSubButton>
 								</SidebarMenuSubItem>

@@ -51,8 +51,8 @@
 	},
 	"pages": {
 		"library": {
-			"available-library-providers": "Available library providers",
-			"no-libraries-connected": "You don't have any of libraries connected yet!"
+			"no-libraries-connected": "You don't have any of libraries connected yet!",
+			"connect-your-library": "Connect one of your libraries to browse your games!"
 		},
 		"login": {
 			"dont_have_an_account": "Don't have an account?",

@@ -51,8 +51,8 @@
 	},
 	"pages": {
 		"library": {
-			"available-library-providers": "Elérhető könyvtár szolgáltatók",
-			"no-libraries-connected": "Még egyetlen könyvtár sincs csatlakoztatva!"
+			"no-libraries-connected": "Még egyetlen könyvtár sincs csatlakoztatva!",
+			"connect-your-library": "Csatlakoztasd az egyik könyvtárad a játékaid böngészéséhez!"
 		},
 		"login": {
 			"dont_have_an_account": "Még nincs fiókód?",
