@@ -4,9 +4,9 @@ namespace Backend.Data.Converters;
 
 public static class LibraryProviderToDtoConverter
 {
-    public static LibraryProviderResponseDTO Convert(LibraryProvider libraryProvider)
+    public static LibraryProviderResponseDto Convert(LibraryProvider libraryProvider)
     {
-        return new LibraryProviderResponseDTO
+        return new LibraryProviderResponseDto
         {
             Id = libraryProvider.Id,
             Name = libraryProvider.Name
