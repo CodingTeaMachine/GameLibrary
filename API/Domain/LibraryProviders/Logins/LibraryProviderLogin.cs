@@ -5,24 +5,20 @@ using Backend.Domain.User.ApplicationUser;
 
 namespace Backend.Domain.LibraryProviders.Logins;
 
-public class LibraryProviderLogin : ISoftDelete
+public class LibraryProviderLogin : IDbRecord, ISoftDelete
 {
     public int Id { get; set; }
+    
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     [MaxLength(1024)]
-    public string? AccessToken { get; set; }
-
-    [MaxLength(1024)]
-    public string? RefreshToken { get; set; }
-
-    public DateTime CreatedAt { get; set; }
-
-    public DateTime? ExpiresAt { get; set; }
+    [Required]
+    public required string Token { get; set; }
 
     public DateTime? DeletedAt { get; set; }
-
+    
     public bool IsDeleted { get; set; }
-
+    
     [MaxLength(256)]
     public required string UserId { get; set; }
 

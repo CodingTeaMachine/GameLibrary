@@ -1,6 +1,6 @@
 namespace Backend.Data;
 
-public class ConnectionBuilder
+public static class ConnectionBuilder
 {
     public static string GetConnectionString()
     {

@@ -1,3 +1,3 @@
 export enum LibraryProvider {
-	Steam = "steam",
+	Steam = 1,
 }

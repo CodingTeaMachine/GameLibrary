@@ -1,4 +1,6 @@
 using Backend.Domain.LibraryProviders.Logins.Dto;
+using Backend.Domain.User.Session;
+using Backend.Exceptions.HttpError;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,23 +10,25 @@ namespace Backend.Domain.LibraryProviders.Logins;
 [Route("api/[controller]")]
 public class LibraryProviderLoginController : ControllerBase
 {
-    [HttpPost("Login")]
+    [HttpPost("SetLogin")]
     [Authorize]
-    public async Task<IActionResult> Login(
+    public async Task<IActionResult> SetLogin(
         [FromBody] LibraryProviderLoginRequest request,
-        [FromServices] ILibraryProviderLoginService service
-    )
+        [FromServices] ILibraryProviderLoginService service,
+        [FromServices] ISessionService sessionService,
+        ILogger<LibraryProviderLoginController> logger)
     {
+        var user = await sessionService.GetCurrentUserAsync();
+        
         var login = new LibraryProviderLogin
         {
-            UserId = request.UserId,
+            UserId = user!.Id,
             LibraryProviderId = request.LibraryProviderId,
-            ExpiresAt = request.ExpiresAt,
-            AccessToken = request.AccessToken,
-            RefreshToken = request.RefreshToken,
-            CreatedAt = DateTime.UtcNow,
+            Token = request.Token
         };
-
+        
+        logger.LogInformation("Saving library provider login");
+        
         await service.CreateAsync(login);
 
         return Ok();

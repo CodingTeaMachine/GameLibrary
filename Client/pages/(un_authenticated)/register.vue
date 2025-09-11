@@ -126,7 +126,7 @@ const registerUser = form.handleSubmit(async (registerForm) => {
 
 							<div class="text-center text-sm">
 								{{ $i18n.t("pages.register.already_have_an_account") }}
-								<NuxtLink :to="Routes.Register" class="underline underline-offset-4">
+								<NuxtLink :to="Routes.Login" class="underline underline-offset-4">
 									{{ $i18n.t("common.phrases.login") }}
 								</NuxtLink>
 							</div>

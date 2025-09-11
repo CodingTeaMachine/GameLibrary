@@ -6,5 +6,5 @@ export type LibraryProvider = {
 }
 
 export type SidebarLibraryProviderMeta = {
-	LibraryProviderName: LibraryProviderEnum
+	LibraryProviderId: LibraryProviderEnum
 }

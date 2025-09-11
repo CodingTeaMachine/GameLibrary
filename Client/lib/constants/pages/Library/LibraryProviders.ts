@@ -10,7 +10,7 @@ export const libraryProviders: SidebarChildItem<SidebarLibraryProviderMeta>[] = 
 		url: Routes.LibrarySteam,
 		icon: "fa6-brands-steam-symbol",
 		meta: {
-			LibraryProviderName: LibraryProvider.Steam
+			LibraryProviderId: LibraryProvider.Steam
 		},
 	}
 ];

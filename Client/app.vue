@@ -11,10 +11,6 @@ import Breadcrumbs from "~/components/custom/breadcrumbs/Breadcrumbs.vue";
 import { setupZodValidationLocaleClient } from "~/lib/ZodHelpers";
 import { setTranslator } from "~/server/utils/I18n";
 import "vue-sonner/style.css";
-import { CookieNames } from "~/lib/constants/CookieNames";
-import { useUserStore } from "~/stores/UserStore";
-
-const userStore = useUserStore();
 
 const { $i18n } = useNuxtApp();
 
@@ -37,7 +33,6 @@ setupZodValidationLocaleClient($i18n.t);
 			</header>
 
 			<div class="min-h-[calc(100svh-5rem)]">
-
 				<NuxtPage/>
 			</div>
 		</SidebarInset>

@@ -1,7 +1,6 @@
 using System.Net;
 using System.Text;
 using Backend.Data;
-using Backend.Domain.User;
 using Backend.Domain.User.ApplicationUser;
 using Backend.Domain.User.Auth;
 using Backend.Exceptions.HttpError;
@@ -50,6 +49,7 @@ builder.Services.AddOpenApi(options =>
 
 // START Identity
 
+builder.Services.AddHttpClient();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddAuthorization();
 

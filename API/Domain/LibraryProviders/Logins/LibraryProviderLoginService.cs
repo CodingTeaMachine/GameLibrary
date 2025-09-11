@@ -2,20 +2,14 @@ using Backend.Data;
 
 namespace Backend.Domain.LibraryProviders.Logins;
 
-public class LibraryProviderLoginService(GenericRepository<LibraryProviderLogin> repository)
+public class LibraryProviderLoginService(GameLibraryDbContext context, GenericRepository<LibraryProviderLogin> repository, ILogger<LibraryProviderLoginService> logger)
     : ILibraryProviderLoginService
 {
-    public async Task<LibraryProviderLogin> CreateAsync(LibraryProviderLogin libraryProviderLogin)
+    public async Task CreateAsync(LibraryProviderLogin libraryProviderLogin)
     {
+        logger.LogInformation("Saving library provider login for user: {UserId}", libraryProviderLogin.UserId);
         var result = await repository.InsertAsync(libraryProviderLogin);
-
-        return result.Entity;
-    }
-
-    public async Task<List<LibraryProvider>> GetLoginProvidersForUser(string userId)
-    {
-        return (await repository.ListAsync(filter: u => u.UserId == userId))
-            .Select(lpl => lpl.LibraryProvider)
-            .ToList();
+        await context.SaveChangesAsync();
+        logger.LogInformation("Saved library provider login for user: {UserId} with id: {CreatedProviderLogin}", libraryProviderLogin.UserId, result.Entity.Id);
     }
 }

@@ -1,6 +1,7 @@
 using Backend.Data.Converters;
 using Backend.Domain.LibraryProviders;
 using Backend.Domain.LibraryProviders.Logins;
+using Backend.Domain.User.ApplicationUser;
 using Backend.Domain.User.Detail;
 using Backend.Domain.User.Session.Dto;
 using Microsoft.AspNetCore.Authorization;
@@ -21,7 +22,7 @@ public class SessionController(
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> GetUser(
         [FromServices] IUserDetailService userDetailService,
-        [FromServices] ILibraryProviderLoginService libraryProviderLoginService
+        [FromServices] IApplicationUserService applicationUserService
     )
     {
         var user = await sessionService.GetCurrentUserAsync();
@@ -41,7 +42,7 @@ public class SessionController(
         }
 
         var connectedLibraryProviders =
-            (await libraryProviderLoginService.GetLoginProvidersForUser(user.Id))
+            (await applicationUserService.GetConnectedLibraryProviders(user.Id))
             .Select(LibraryProviderToDtoConverter.Convert)
             .ToList();
 

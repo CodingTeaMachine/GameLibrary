@@ -81,9 +81,9 @@ public sealed class GenericRepository<TEntity>(GameLibraryDbContext context) whe
         return _dbSet.FindAsync(id);
     }
 
-    public ValueTask<EntityEntry<TEntity>> InsertAsync(TEntity entity)
+    public async Task<EntityEntry<TEntity>> InsertAsync(TEntity entity)
     {
-        return _dbSet.AddAsync(entity);
+        return await _dbSet.AddAsync(entity);
     }
 
     public Task InsertManyAsync(IEnumerable<TEntity> entities)

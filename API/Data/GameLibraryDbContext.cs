@@ -61,5 +61,11 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
         builder.Entity<LibraryProviderLogin>()
             .Property(lpl => lpl.IsDeleted)
             .HasDefaultValue(false);
+        
+        // LibraryProviderLogin CreatedAt default value
+        builder.Entity<LibraryProviderLogin>()
+            .Property(lpl => lpl.CreatedAt)
+            .HasDefaultValue(DateTime.UtcNow);
+
     }
 }

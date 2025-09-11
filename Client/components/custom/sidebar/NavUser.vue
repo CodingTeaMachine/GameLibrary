@@ -3,13 +3,13 @@ import {
 	ChevronsUpDownIcon,
 	LogOutIcon,
 	BadgeCheckIcon,
-} from 'lucide-vue-next'
+} from "lucide-vue-next";
 
 import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
-} from '@/components/ui/avatar'
+} from "@/components/ui/avatar";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -17,29 +17,29 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from "@/components/ui/dropdown-menu";
 import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from '@/components/ui/sidebar'
+} from "@/components/ui/sidebar";
 import { Routes } from "~/lib/Routes";
 import type { UserSession } from "~/lib/types/auth/UserSession";
 import { useUserStore } from "~/stores/UserStore";
 
-const { isMobile } = useSidebar()
+const { isMobile } = useSidebar();
 const { $i18n } = useNuxtApp();
 
 const userStore = useUserStore();
-const user = ref<UserSession|null>(userStore.userSession);
+const user = ref<UserSession | null>(userStore.userSession);
 
 const displayName = computed<string>(() => {
-	
-	if(user.value === null){
+
+	if (user.value === null) {
 		return "";
 	}
-	
+
 	if (user.value.FirstName || user.value.LastName)
 		return `${ user.value.FirstName } ${ user.value.LastName }`.trim();
 
@@ -47,11 +47,11 @@ const displayName = computed<string>(() => {
 });
 
 const fallbackAvatar = computed<string>(() => {
-	
-	if(user.value === null){
-		return "?"
+
+	if (user.value === null) {
+		return "?";
 	}
-	
+
 	const { FirstName, LastName, UserName } = user.value;
 
 	if (FirstName && LastName) {
@@ -116,7 +116,7 @@ async function logout() {
 						<div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
 
 							<Avatar class="h-8 w-8 rounded-lg">
-								<AvatarImage v-if="user?.Avatar"  :src="user.Avatar" :alt="displayName"/>
+								<AvatarImage v-if="user?.Avatar" :src="user.Avatar" :alt="displayName"/>
 								<AvatarFallback class="rounded-lg">{{ fallbackAvatar }}</AvatarFallback>
 							</Avatar>
 
@@ -148,4 +148,5 @@ async function logout() {
 			</DropdownMenu>
 		</SidebarMenuItem>
 	</SidebarMenu>
+
 </template>

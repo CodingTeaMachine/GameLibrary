@@ -45,8 +45,8 @@ const pages = computed<SidebarItem[]>(() => ([
 ]));
 
 const libraryProviderList = computed(() => {
-	const connectedLibraryProviderNames = userStore.userSession?.ConnectedLibraryProviders.map(connectedLibraryProvider => connectedLibraryProvider.name) ?? [];
-	return libraryProviders.filter(libraryProvider => connectedLibraryProviderNames.includes(libraryProvider.meta!.LibraryProviderName));
+	const connectedLibraryProviderIds = userStore.userSession?.ConnectedLibraryProviders.map(connectedLibraryProvider => connectedLibraryProvider.id) ?? [];
+	return libraryProviders.filter(libraryProvider => connectedLibraryProviderIds.includes(libraryProvider.meta!.LibraryProviderId));
 });
 
 </script>
