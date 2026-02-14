@@ -29,6 +29,8 @@
     <ItemGroup>
         <Folder Include="./Logs"/>
         <Folder Include="Domain\LibraryProviderConnection\" />
+        <Folder Include="Domain\LibraryProvider\Providers\LP_Steam\" />
+        <Folder Include="Domain\Library\" />
         <Folder Include="Domain\User\Auth\Models\" />
         <Folder Include="Logs\"/>
         <Folder Include="Migrations\" />
@@ -40,7 +42,4 @@
     </ItemGroup>
 
     <!--Registered library providers-->
-    <ItemGroup>
-      <ProjectReference Include="..\LP_Steam\LP_Steam.csproj" />
-    </ItemGroup>
 </Project>

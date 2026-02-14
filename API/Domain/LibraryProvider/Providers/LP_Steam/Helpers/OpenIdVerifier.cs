@@ -1,7 +1,4 @@
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
-
-namespace LP_Steam.Helpers;
+namespace API.Domain.LibraryProvider.Providers.LP_Steam.Helpers;
 
 public class OpenIdVerifier(IHttpClientFactory httpClientFactory, IConfiguration configuration)
 {

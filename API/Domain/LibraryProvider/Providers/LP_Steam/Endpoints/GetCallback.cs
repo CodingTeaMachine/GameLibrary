@@ -1,13 +1,9 @@
+using API.Domain.LibraryProvider.Providers.LP_Steam.Helpers;
+using API.Domain.LibraryProvider.Providers.LP_Steam.Services;
 using ApiCommon;
-using LP_Steam.Helpers;
-using LP_Steam.Services;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.Logging;
 
-namespace LP_Steam.Endpoints;
+namespace API.Domain.LibraryProvider.Providers.LP_Steam.Endpoints;
 
 public class GetCallback : IEndpoint
 {

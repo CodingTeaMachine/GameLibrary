@@ -1,6 +1,4 @@
-using Microsoft.AspNetCore.Http;
-
-namespace LP_Steam.Services;
+namespace API.Domain.LibraryProvider.Providers.LP_Steam.Services;
 
 public interface ISteamService
 {

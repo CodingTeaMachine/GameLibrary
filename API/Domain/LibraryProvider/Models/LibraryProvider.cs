@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using API.Data.DatabaseConstraints;
+using API.Data.BaseDbEntities;
 
 namespace API.Domain.LibraryProvider.Models;
 

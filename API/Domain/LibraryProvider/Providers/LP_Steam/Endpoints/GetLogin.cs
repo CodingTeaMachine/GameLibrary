@@ -1,12 +1,9 @@
+using API.Domain.LibraryProvider.Providers.LP_Steam.Services;
 using ApiCommon;
-using LP_Steam.Services;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Routing;
 
-namespace LP_Steam.Endpoints;
+namespace API.Domain.LibraryProvider.Providers.LP_Steam.Endpoints;
 
 public sealed class GetLogin : IEndpoint
 {

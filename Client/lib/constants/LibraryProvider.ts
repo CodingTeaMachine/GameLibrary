@@ -1,6 +1,6 @@
 export enum LibraryProvider {
-	all = 0,
-	steam = 1,
+	All = 0,
+	Steam = 1,
 }
 
-export type LibraryProviderId = keyof typeof LibraryProvider;
+export type LibraryProviderName = Lowercase<keyof typeof LibraryProvider>;

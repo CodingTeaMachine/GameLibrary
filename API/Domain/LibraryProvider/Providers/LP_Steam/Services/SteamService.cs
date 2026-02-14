@@ -1,8 +1,6 @@
 using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
 
-namespace LP_Steam.Services;
+namespace API.Domain.LibraryProvider.Providers.LP_Steam.Services;
 
 public class SteamService(IConfiguration configuration) : ISteamService
 {

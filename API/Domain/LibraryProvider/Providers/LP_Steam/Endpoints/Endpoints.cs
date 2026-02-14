@@ -1,9 +1,7 @@
 using ApiCommon;
 using Common.Attributes;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Routing;
 
-namespace LP_Steam.Endpoints;
+namespace API.Domain.LibraryProvider.Providers.LP_Steam.Endpoints;
 
 [Autoloaded]
 public class Endpoints : IEndpointProvider
@@ -14,6 +12,7 @@ public class Endpoints : IEndpointProvider
 
 		endpoints.MapPublicGroup()
 			.MapEndpoint<GetLogin>()
-			.MapEndpoint<GetCallback>();
+			.MapEndpoint<GetCallback>()
+			.MapEndpoint<PostList>();
 	}
 }

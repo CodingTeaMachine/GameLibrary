@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using API.Data.DatabaseConstraints;
+using API.Data.BaseDbEntities;
 using API.Domain.User.ApplicationUser;
 using API.Domain.User.ApplicationUser.Models;
 

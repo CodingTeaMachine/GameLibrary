@@ -1,4 +1,4 @@
-namespace API.Data.DatabaseConstraints;
+namespace API.Data.BaseDbEntities;
 
 public interface IDbRecord
 {

@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using API.Data.DatabaseConstraints;
+using API.Data.BaseDbEntities;
 using API.Domain.User.Detail;
 using API.Domain.User.Detail.Models;
 using API.Domain.User.Session;

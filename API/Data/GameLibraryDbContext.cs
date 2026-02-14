@@ -1,5 +1,6 @@
-using API.Data.DatabaseConstraints;
+using API.Data.BaseDbEntities;
 using API.Data.Seeders;
+using API.Domain.Library.Models.Game.Models;
 using API.Domain.LibraryProvider.Models;
 using API.Domain.LibraryProviderConnection.Models;
 using API.Domain.User.ApplicationUser.Models;
@@ -17,6 +18,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
     public DbSet<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; }
     public DbSet<LibraryProvider> LibraryProviders { get; set; }
     public DbSet<LibraryProviderConnection> LibraryProviderLogins { get; set; }
+    public DbSet<Game> Games { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
