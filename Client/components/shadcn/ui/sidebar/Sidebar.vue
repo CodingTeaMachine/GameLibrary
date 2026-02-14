@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { SidebarProps } from '.'
 import { cn } from '@/lib/Utils'
-import { Sheet, SheetContent } from '@/components/ui/sheet'
-import SheetDescription from '@/components/ui/sheet/SheetDescription.vue'
-import SheetHeader from '@/components/ui/sheet/SheetHeader.vue'
-import SheetTitle from '@/components/ui/sheet/SheetTitle.vue'
+import { Sheet, SheetContent } from '@/components/shadcn/ui/sheet'
+import SheetDescription from '@/components/shadcn/ui/sheet/SheetDescription.vue'
+import SheetHeader from '@/components/shadcn/ui/sheet/SheetHeader.vue'
+import SheetTitle from '@/components/shadcn/ui/sheet/SheetTitle.vue'
 import { SIDEBAR_WIDTH_MOBILE, useSidebar } from './utils'
 
 defineOptions({

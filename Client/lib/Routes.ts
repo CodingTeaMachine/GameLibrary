@@ -1,5 +1,3 @@
-import { Breadcrumb } from "~/components/ui/breadcrumb";
-
 export enum Routes {
 	//General
 	Home = '/',
@@ -80,7 +78,3 @@ export const RouteNames = Object.freeze({
 	}
 });
 
-export type Breadcrumb = {
-	translationKey: string,
-	link: string,
-}

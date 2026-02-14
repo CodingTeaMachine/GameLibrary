@@ -6,9 +6,9 @@ import { toast } from "vue-sonner";
 import { Routes } from "~/lib/Routes";
 import registerSchema from "~/server/utils/schemas/auth/RegisterSchema";
 
-import { Button } from "~/components/ui/button";
-import { Toaster } from "~/components/ui/sonner";
-import { Card, CardContent, CardHeader, CardTitle, } from "~/components/ui/card";
+import { Button } from "~/components/shadcn/ui/button";
+import { Toaster } from "~/components/shadcn/ui/sonner";
+import { Card, CardContent, CardHeader, CardTitle, } from "~/components/shadcn/ui/card";
 import FormTextInput from "~/components/custom/form-input/FormTextInput.vue";
 
 import ApplicationIcon from "~/assets/icons/ApplicationIcon.vue";

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
-import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
-import { Button } from "~/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/shadcn/ui/card";
+import { Button } from "~/components/shadcn/ui/button";
 import { libraryProviders } from "~/lib/constants/pages/Library/LibraryProviders";
 import { LibraryProvider } from "~/lib/constants/LibraryProvider";
 import { useSteam } from "~/composables/useSteam";

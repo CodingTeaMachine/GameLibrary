@@ -24,44 +24,27 @@ public sealed class GetUser : IEndpoint
 	);
 	
 	private static async Task<Results<Ok<Output>, UnauthorizedHttpResult>> HandleAsync(
-		[FromServices] IUserDetailService userDetailService,
-		[FromServices] IApplicationUserService applicationUserService,
-		[FromServices] ISessionService sessionService,
-		[FromServices] ILogger logger
+		[FromServices] IGetUserService getUserService
 	)
 	{
-		var user = await sessionService.GetCurrentUserAsync();
-
-		if (user == null)
+		try
 		{
-			logger.LogWarning("User is not logged in");
+			var getServiceResponse = await getUserService.Handle();
+
+			return TypedResults.Ok(new Output
+			(
+				UserId: getServiceResponse.UserId,
+				FirstName: getServiceResponse.FirstName,
+				LastName: getServiceResponse.LastName,
+				UserName: getServiceResponse.UserName,
+				Email: getServiceResponse.Email,
+				Avatar: getServiceResponse.Avatar,
+				ConnectedLibraryProviders: getServiceResponse.ConnectedLibraryProviders
+			));
+		}
+		catch (UnauthorizedAccessException e)
+		{
 			return TypedResults.Unauthorized();
 		}
-
-		var userDetail = await userDetailService.GetAsync(user.Id);
-
-		if (userDetail == null)
-		{
-			logger.LogWarning("User detail is not found for user: {UserId}", user.Id);
-			return TypedResults.Unauthorized();
-		}
-
-		var connectedLibraryProviders =
-			(await applicationUserService.GetConnectedLibraryProviders(user.Id))
-			.Select(LibraryProviderToDtoConverter.Convert)
-			.ToList();
-
-		var response = new Output
-		(
-			UserId: user.Id,
-			FirstName: userDetail.FirstName,
-			LastName: userDetail.LastName,
-			UserName: userDetail.UserName,
-			Email: user.Email!,
-			Avatar: null, //TODO: Add avatar support,
-			ConnectedLibraryProviders: connectedLibraryProviders
-		);
-
-		return TypedResults.Ok(response);
 	}
 }

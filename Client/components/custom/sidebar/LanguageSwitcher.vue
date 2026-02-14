@@ -5,8 +5,8 @@ import {
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger
-} from "~/components/ui/dropdown-menu";
-import { buttonVariants } from "~/components/ui/button";
+} from "~/components/shadcn/ui/dropdown-menu";
+import { buttonVariants } from "~/components/shadcn/ui/button";
 
 const { $i18n } = useNuxtApp();
 const { locale: currentLocale, locales, setLocale } = useI18n();

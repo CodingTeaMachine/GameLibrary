@@ -7,7 +7,7 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
-} from '@/components/ui/sidebar'
+} from '@/components/shadcn/ui/sidebar'
 import type { SidebarItem } from "~/lib/types/ui/Sidebar";
 import { Routes } from "~/lib/Routes";
 

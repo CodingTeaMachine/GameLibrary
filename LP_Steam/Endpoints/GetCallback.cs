@@ -15,7 +15,7 @@ public class GetCallback : IEndpoint
 	
 	private static async Task<IResult> HandleAsync(
 		HttpContext httpContent,
-		[FromServices] ILogger logger,
+		[FromServices] ILogger<GetCallback> logger,
 		[FromServices] OpenIdVerifier openIdVerifier, 
 		[FromServices] ISteamService steamService,
 		[FromQuery] string returnUrl = "/"

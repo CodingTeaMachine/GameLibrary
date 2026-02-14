@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/Utils'
-import { Input } from '@/components/ui/input'
+import { Input } from '@/components/shadcn/ui/input'
 
 const props = defineProps<{
   class?: HTMLAttributes['class']

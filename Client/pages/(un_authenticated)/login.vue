@@ -7,9 +7,9 @@ import { Routes } from "~/lib/Routes";
 
 import loginSchema from "~/server/utils/schemas/auth/LoginSchema";
 
-import { Button } from "~/components/ui/button";
-import { Toaster } from "~/components/ui/sonner";
-import { Card, CardContent, CardHeader, CardTitle, } from "~/components/ui/card";
+import { Button } from "~/components/shadcn/ui/button";
+import { Toaster } from "~/components/shadcn/ui/sonner";
+import { Card, CardContent, CardHeader, CardTitle, } from "~/components/shadcn/ui/card";
 
 import FormTextInput from "~/components/custom/form-input/FormTextInput.vue";
 

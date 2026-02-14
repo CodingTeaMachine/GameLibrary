@@ -25,16 +25,13 @@
         <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0"/>
         <PackageReference Include="Serilog.Sinks.File" Version="7.0.0"/>
     </ItemGroup>
-
-    <ItemGroup>
-        <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    </ItemGroup>
     
     <ItemGroup>
         <Folder Include="./Logs"/>
         <Folder Include="Domain\LibraryProviderConnection\" />
         <Folder Include="Domain\User\Auth\Models\" />
         <Folder Include="Logs\"/>
+        <Folder Include="Migrations\" />
     </ItemGroup>
 
     <ItemGroup>

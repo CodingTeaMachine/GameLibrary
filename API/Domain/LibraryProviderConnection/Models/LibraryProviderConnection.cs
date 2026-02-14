@@ -6,19 +6,11 @@ using API.Domain.User.ApplicationUser.Models;
 
 namespace API.Domain.LibraryProviderConnection.Models;
 
-public class LibraryProviderConnection : IDbRecord, ISoftDelete
+public class LibraryProviderConnection : BaseEntity
 {
-    public int Id { get; set; }
-    
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
     [MaxLength(1024)]
     [Required]
     public required string Token { get; set; }
-
-    public DateTime? DeletedAt { get; set; }
-    
-    public bool IsDeleted { get; set; }
     
     [MaxLength(256)]
     public required string UserId { get; set; }

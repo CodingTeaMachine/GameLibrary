@@ -3,7 +3,7 @@ import { isAxiosError, type AxiosError } from "axios";
 import { createHttp } from "~/server/utils/http";
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 
-import { type UserSession } from "~/lib/types/auth/UserSession";
+import { type UserSession } from "~/lib/domain/user/types/UserSession";
 
 export default defineEventHandler(async (event): Promise<UserSession> => {
 	const refreshToken = getCookie(event, "refreshToken");
@@ -17,7 +17,7 @@ export default defineEventHandler(async (event): Promise<UserSession> => {
 
 	try {
 		const http = createHttp(event);
-		const response = await http.get<UserSession>("api/Session/User");
+		const response = await http.get<UserSession>("api/session/user");
 		return response.data;
 	} catch (error) {
 		if (isAxiosError(error)) {

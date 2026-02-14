@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SidebarMenuButton } from "~/components/ui/sidebar/index.js";
+import { SidebarMenuButton } from "~/components/shadcn/ui/sidebar/index.js";
 import ApplicationIcon from "assets/icons/ApplicationIcon.vue";
 
 const { $i18n } = useNuxtApp();

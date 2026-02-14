@@ -20,7 +20,7 @@ public sealed class PostConnect : IEndpoint
 		[FromBody] Input request,
 		[FromServices] ILibraryProviderLoginService service,
 		[FromServices] ISessionService sessionService,
-		[FromServices] ILogger logger
+		[FromServices] ILogger<PostConnect> logger
 	)
 	{
 		var user = await sessionService.GetCurrentUserAsync();

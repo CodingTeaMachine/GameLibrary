@@ -127,10 +127,14 @@ builder.Services.AddHttpLogging(logging =>
     logging.ResponseBodyLogLimit = 4096;
 });
 
-builder.Host.UseSerilog((context, configuration) =>
+var logger = new LoggerConfiguration().ReadFrom.Configuration(builder.Configuration).CreateLogger();
+Log.Logger = logger;
+
+builder.Host.UseSerilog();
+
+builder.Services.ConfigureHttpJsonOptions(options =>
 {
-    configuration
-        .ReadFrom.Configuration(context.Configuration);
+    options.SerializerOptions.PropertyNamingPolicy = null;
 });
 
 // END Logging

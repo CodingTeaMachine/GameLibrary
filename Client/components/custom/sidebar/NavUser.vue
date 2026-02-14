@@ -9,7 +9,7 @@ import {
 	Avatar,
 	AvatarFallback,
 	AvatarImage,
-} from "@/components/ui/avatar";
+} from "@/components/shadcn/ui/avatar";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -17,15 +17,15 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/shadcn/ui/dropdown-menu";
 import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from "@/components/ui/sidebar";
+} from "@/components/shadcn/ui/sidebar";
 import { Routes } from "~/lib/Routes";
-import type { UserSession } from "~/lib/types/auth/UserSession";
+import type { UserSession } from "~/lib/domain/user/types/UserSession";
 import { useUserStore } from "~/stores/UserStore";
 
 const { isMobile } = useSidebar();

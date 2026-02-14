@@ -1,5 +1,5 @@
-import type { UserSession } from "~/lib/types/auth/UserSession";
-import type { LoginData } from "~/lib/types/auth/Login";
+import type { UserSession } from "~/lib/domain/user/types/UserSession";
+import type { LoginData } from "~/lib/domain/user/types/Login";
 import { api } from "~/lib/Api";
 import { CookieNames } from "~/lib/constants/CookieNames";
 
@@ -14,7 +14,7 @@ export const useUserStore = defineStore('user', () => {
 		await fetchUser();
 	}
 
-	async function refresh() {
+	async function refresh(): Promise<void> {
 		// using "api" here would result in infinite endpoint calling
 		await $fetch("/api/auth/refresh", { method: "GET" });
 	}
@@ -40,7 +40,6 @@ export const useUserStore = defineStore('user', () => {
 			userSession.value = await api<UserSession>("/api/auth/user", { method: "GET" });
 		} catch (err) {
 			userSession.value = null;
-		} finally {
 		}
 	}
 

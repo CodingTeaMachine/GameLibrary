@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "~/components/ui/form";
+import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "~/components/shadcn/ui/form";
+import { Input } from "~/components/shadcn/ui/input";
 import type { TextInputProps } from "~/components/custom/input/Types";
 import RequiredStar from "~/components/custom/input/RequiredStar.vue";
-import { Input } from "~/components/ui/input";
 
 type Props = {
 	name: string;

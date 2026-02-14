@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import AppSidebar from "@/components/custom/sidebar/AppSidebar.vue";
 
-import { Separator } from "@/components/ui/separator";
+import { Separator } from "@/components/shadcn/ui/separator";
 import {
 	SidebarInset,
 	SidebarProvider,
 	SidebarTrigger,
-} from "@/components/ui/sidebar";
+} from "@/components/shadcn/ui/sidebar";
 import Breadcrumbs from "~/components/custom/breadcrumbs/Breadcrumbs.vue";
 import { setupZodValidationLocaleClient } from "~/lib/ZodHelpers";
 import { setTranslator } from "~/server/utils/I18n";

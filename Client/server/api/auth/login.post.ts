@@ -7,7 +7,7 @@ import loginSchema from "~/server/utils/schemas/auth/LoginSchema";
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 import { formatZodIssuesToFormError } from "~/lib/ZodHelpers";
 
-import { type TokenResponse } from "~/lib/types/auth/Login";
+import { type TokenResponse } from "~/lib/domain/user/types/Login";
 import { CookieNames } from "~/lib/constants/CookieNames";
 
 

@@ -1,4 +1,4 @@
-import type { ConnectedLibraryProvider } from "~/lib/types/pages/library/ConnectedLibraryProvider";
+import type { ConnectedLibraryProvider } from "~/lib/domain/libraryProvider/types/ConnectedLibraryProvider";
 
 export type UserSession = {
 	UserId: string

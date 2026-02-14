@@ -10,13 +10,13 @@ export default defineEventHandler(async (event): Promise<void> => {
 	if(steamId == null) {
 		throw createError({
 			statusCode: 400,
-			statusMessage: "An error accured during login.",
+			statusMessage: "An error occured during login.",
 		})
 	}
 	
 	try {
 		const http = createHttp(event);
-		await http.post<void>(`api/LibraryProviderLogin/SetLogin`, {
+		await http.post<void>(`api/library-provider-connections/connect`, {
 			LibraryProviderId: LibraryProvider.Steam,
 			Token: steamId,
 		});

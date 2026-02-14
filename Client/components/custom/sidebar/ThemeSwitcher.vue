@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SunIcon, MoonIcon } from "lucide-vue-next";
 
-import { Button } from "~/components/ui/button";
+import { Button } from "~/components/shadcn/ui/button";
 
 const colorMode = useColorMode();
 

@@ -6,9 +6,10 @@ import {
 	BreadcrumbLink,
 	BreadcrumbList,
 	BreadcrumbSeparator
-} from "~/components/ui/breadcrumb";
+} from "~/components/shadcn/ui/breadcrumb";
 
-import { RouteNames, type Breadcrumb as BreadcrumbType } from "~/lib/Routes";
+import { RouteNames} from "~/lib/Routes";
+import {type Breadcrumb as BreadcrumbType} from '~/lib/types/ui/Breadcrumb'
 
 const { $i18n } = useNuxtApp();
 

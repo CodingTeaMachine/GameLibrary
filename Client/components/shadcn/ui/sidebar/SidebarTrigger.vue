@@ -2,7 +2,7 @@
 import { type HTMLAttributes } from 'vue'
 import { PanelLeft } from 'lucide-vue-next'
 import { cn } from '@/lib/Utils'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/shadcn/ui/button'
 import { useSidebar } from './utils'
 
 const props = defineProps<{

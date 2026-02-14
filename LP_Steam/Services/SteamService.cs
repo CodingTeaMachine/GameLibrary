@@ -17,7 +17,7 @@ public class SteamService(IConfiguration configuration) : ISteamService
             { "openid.mode", "checkid_setup" },
             { "openid.claimed_id", "http://specs.openid.net/auth/2.0/identifier_select" },
             { "openid.identity", "http://specs.openid.net/auth/2.0/identifier_select" },
-            { "openid.return_to", $"{realm}/api/LibraryProvider/Steam/Callback?returnUrl={Uri.EscapeDataString(returnUrl)}" },
+            { "openid.return_to", $"{realm}/api/library-provider/steam/callback?returnUrl={Uri.EscapeDataString(returnUrl)}" },
             { "openid.realm", realm }
         };
         

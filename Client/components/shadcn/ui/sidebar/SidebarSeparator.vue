@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/Utils'
-import { Separator } from '@/components/ui/separator'
+import { Separator } from '@/components/shadcn/ui/separator'
 
 const props = defineProps<{
   class?: HTMLAttributes['class']

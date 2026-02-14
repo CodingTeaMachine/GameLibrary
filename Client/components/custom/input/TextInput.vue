@@ -2,8 +2,8 @@
 import type { HTMLAttributes } from 'vue';
 import { useVModel } from '@vueuse/core'
 
-import { Input } from "~/components/ui/input";
-import { Label } from "~/components/ui/label";
+import { Input } from "~/components/shadcn/ui/input";
+import { Label } from "~/components/shadcn/ui/label";
 import RequiredStar from "~/components/custom/input/RequiredStar.vue";
 import type { TextInputProps } from "~/components/custom/input/Types";
 

@@ -1,3 +1,4 @@
+using API.Data.DatabaseConstraints;
 using API.Data.Seeders;
 using API.Domain.LibraryProvider.Models;
 using API.Domain.LibraryProviderConnection.Models;
@@ -52,19 +53,40 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
             .WithMany(lp => lp.LibraryProviderConnections)
             .HasForeignKey(lpl => lpl.LibraryProviderId);
 
+        builder.Entity<LibraryProvider>()
+            .Property(lb => lb.CreatedAt)
+            .HasDefaultValueSql("CURRENT_TIMESTAMP");
+        
+        builder.Entity<LibraryProvider>()
+            .Property(lb => lb.UpdatedAt)
+            .HasDefaultValueSql("CURRENT_TIMESTAMP");
+        
         // LibraryProvider data
         builder.Entity<LibraryProvider>()
             .HasData(LibraryProviderSeeder.LibraryProviderSeed);
+    }
 
-        // LibraryProviderConnection IsDeleted default value
-        builder.Entity<LibraryProviderConnection>()
-            .Property(lpl => lpl.IsDeleted)
-            .HasDefaultValue(false);
-        
-        // LibraryProviderConnection CreatedAt default value
-        builder.Entity<LibraryProviderConnection>()
-            .Property(lpl => lpl.CreatedAt)
-            .HasDefaultValue(DateTime.UtcNow);
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
+    {
+        AddTimestamps();
+        return base.SaveChangesAsync(cancellationToken);
+    }
 
+    private void AddTimestamps()
+    {
+        var entries = ChangeTracker.Entries()
+            .Where(e => e.Entity is BaseEntity && e.State is EntityState.Added or EntityState.Modified);
+
+        foreach (var entry in entries)
+        {
+            var entity = (BaseEntity)entry.Entity;
+            
+            if (entry.State == EntityState.Added) 
+                entity.CreatedAt = DateTime.UtcNow;
+            
+            entity.UpdatedAt = DateTime.UtcNow;
+            entity.IsDeleted = false;
+            entity.DeletedAt = null;
+        }
     }
 }

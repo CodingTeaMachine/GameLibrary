@@ -10,11 +10,11 @@ import {
 	SidebarMenu,
 	SidebarMenuItem,
 	type SidebarProps,
-} from '@/components/ui/sidebar'
+} from '@/components/shadcn/ui/sidebar'
 import ThemeSwitcher from "~/components/custom/sidebar/ThemeSwitcher.vue";
 import LanguageSwitcher from "~/components/custom/sidebar/LanguageSwitcher.vue";
 import { Routes } from "~/lib/Routes";
-import { Button } from "~/components/ui/button";
+import { Button } from "~/components/shadcn/ui/button";
 import SidebarAppBadge from "~/components/custom/sidebar/SidebarAppBadge.vue";
 import { useUserStore } from "~/stores/UserStore";
 

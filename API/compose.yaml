@@ -2,7 +2,6 @@
     postgres-db:
         image: postgres
         container_name: postgres-db
-        restart: always
         environment:
             POSTGRES_USER: ${DB_USER}
             POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -10,7 +9,7 @@
         ports:
             - "${DB_PORT}:5432"
         volumes:
-            - postgres_data:/var/lib/postgresql/data
+            - postgres_data:/var/lib/postgresql
 
 volumes:
     postgres_data:

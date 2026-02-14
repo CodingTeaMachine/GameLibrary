@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BookAIcon, ChevronRightIcon, HouseIcon, LibraryBigIcon } from "lucide-vue-next";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, } from "@/components/ui/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger, } from "@/components/shadcn/ui/collapsible";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -11,7 +11,7 @@ import {
 	SidebarMenuSub,
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
-} from "@/components/ui/sidebar";
+} from "@/components/shadcn/ui/sidebar";
 import type { SidebarItem } from "~/lib/types/ui/Sidebar";
 import { Routes } from "~/lib/Routes";
 import { libraryProviders } from "~/lib/constants/pages/Library/LibraryProviders";
