@@ -1,25 +1,25 @@
-import { LibraryProvider } from "~/lib/constants/LibraryProvider";
 import { Routes } from "~/lib/Routes";
 
 export default defineNuxtRouteMiddleware((to) => {
 	
-	if(to.params.provider === undefined) {
+	const provider = to.params.provider as string | undefined;
+	
+	if(provider === undefined) {
 		return navigateTo(Routes.LibraryAll);
 	}
 	
-	if(to.params.provider === "all") {
+	if(provider === "all") {
 		return;
 	}
 	
-	if(!Object.values(LibraryProvider).includes(to.params.provider)) {
-		return navigateTo(Routes.LibraryAll);
-	}
-
 	const userStore = useUserStore();
 
-	const connectedLibraryProviderNames = userStore.userSession?.ConnectedLibraryProviders.map(connectedLibraryProvider => connectedLibraryProvider.name) ?? [];
-
-	if(!connectedLibraryProviderNames.includes(to.params.provider)) {
+	const connectedLibraryProviderNames = userStore
+		.userSession
+		?.ConnectedLibraryProviders
+		.map(connectedLibraryProvider => connectedLibraryProvider.Name.toLowerCase()) ?? [];
+	
+	if(!connectedLibraryProviderNames.includes(provider.toLowerCase())) {
 		return navigateTo(Routes.LibraryAll);
 	}
 

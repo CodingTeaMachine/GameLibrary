@@ -3,7 +3,7 @@ import { isAxiosError, type AxiosError } from "axios";
 import { createHttp } from "~/server/utils/http";
 
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
-import type { TokenResponse } from "~/lib/types/auth/Login";
+import type { TokenResponse } from "~/lib/domain/user/types/Login";
 import { CookieNames } from "~/lib/constants/CookieNames";
 
 export default defineEventHandler(async (event): Promise<void> => {
@@ -21,8 +21,8 @@ export default defineEventHandler(async (event): Promise<void> => {
 		const http = createHttp(event);
 		const { data } = await http.post<TokenResponse>("refresh", { refreshToken });
 
-		setCookie(event, CookieNames.AccessToken, data.accessToken, { expires: new Date(Date.now() + data.expiresIn) });
-		setCookie(event, CookieNames.RefreshToken, data.refreshToken, { httpOnly: true, });
+		setCookie(event, CookieNames.AccessToken, data.AccessToken, { expires: new Date(Date.now() + data.ExpiresIn) });
+		setCookie(event, CookieNames.RefreshToken, data.RefreshToken, { httpOnly: true, });
 	} catch (error) {
 		if (isAxiosError(error)) {
 			const axiosError = error as AxiosError<ApiError>;

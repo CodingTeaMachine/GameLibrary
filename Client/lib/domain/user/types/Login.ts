@@ -1,8 +1,8 @@
 export type TokenResponse = {
-	tokenType: 'Bearer',
-	accessToken: string,
-	refreshToken: string,
-	expiresIn: number,
+	TokenType: 'Bearer',
+	AccessToken: string,
+	RefreshToken: string,
+	ExpiresIn: number,
 }
 
 export type LoginData = {
