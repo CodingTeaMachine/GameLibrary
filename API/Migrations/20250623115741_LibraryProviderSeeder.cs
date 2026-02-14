@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Backend.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class LibraryProviderSeeder : Migration

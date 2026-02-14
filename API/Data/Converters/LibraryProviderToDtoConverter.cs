@@ -1,15 +1,12 @@
-using Backend.Domain.LibraryProviders;
+using API.Domain.LibraryProvider.Models;
+using API.Domain.LibraryProvider.Models.Dto;
 
-namespace Backend.Data.Converters;
+namespace API.Data.Converters;
 
 public static class LibraryProviderToDtoConverter
 {
     public static LibraryProviderResponseDto Convert(LibraryProvider libraryProvider)
     {
-        return new LibraryProviderResponseDto
-        {
-            Id = libraryProvider.Id,
-            Name = libraryProvider.Name
-        };
+        return new LibraryProviderResponseDto(libraryProvider.Id, libraryProvider.Name);
     }
 }

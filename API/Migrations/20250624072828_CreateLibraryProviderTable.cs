@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Backend.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class CreateLibraryProviderTable : Migration
@@ -64,7 +64,7 @@ namespace Backend.Migrations
                 defaultValue: false);
 
             migrationBuilder.CreateTable(
-                name: "LibraryProviderLogins",
+                name: "LibraryProviderConnections",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -104,12 +104,12 @@ namespace Backend.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_LibraryProviderLogins_LibraryProviderId",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 column: "LibraryProviderId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_LibraryProviderLogins_UserId",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 column: "UserId");
         }
 
@@ -117,7 +117,7 @@ namespace Backend.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "LibraryProviderLogins");
+                name: "LibraryProviderConnections");
 
             migrationBuilder.DropColumn(
                 name: "DeletedAt",

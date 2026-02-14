@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Backend.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class Add_UserName_Col_To_User_Detail_Table : Migration

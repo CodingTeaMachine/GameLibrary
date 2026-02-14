@@ -5,7 +5,6 @@ import { Routes } from "~/lib/Routes";
 import { useGenericErrorHandler } from "~/server/utils/UseGenericErrorHandler";
 
 export default defineEventHandler(async (event): Promise<void> => {
-	console.log("was here boss");
 	const steamId = getQuery(event).steamId ?? null;
 	
 	if(steamId == null) {

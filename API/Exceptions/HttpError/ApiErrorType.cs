@@ -1,4 +1,4 @@
-namespace Backend.Exceptions.HttpError;
+namespace API.Exceptions.HttpError;
 
 public enum ApiErrorType
 {

@@ -1,10 +1,13 @@
 using System.Net;
 using System.Text;
-using Backend.Data;
-using Backend.Domain.User.ApplicationUser;
-using Backend.Domain.User.Auth;
-using Backend.Exceptions.HttpError;
-using Backend.SetupHelpers;
+using ApiCommon;
+using API.Data;
+using API.Domain.User.ApplicationUser;
+using API.Domain.User.ApplicationUser.Models;
+using API.Domain.User.Auth;
+using API.Domain.User.Auth.Middleware;
+using API.Exceptions.HttpError;
+using Common;
 using DotNetEnv;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Identity;
@@ -78,7 +81,7 @@ builder.Services.AddAuthorization();
 
 // START Register services
 
-builder.Services.ConfigureServices();
+builder.Services.RegisterAllServices();
 
 // END Register services
 
@@ -143,7 +146,7 @@ app.UseHttpLogging();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi().CacheOutput();
+    app.MapOpenApi();
 
     app.MapScalarApiReference(options =>
     {
@@ -165,8 +168,10 @@ app.UseWhen(context => context.Request.Path.StartsWithSegments("/refresh"),
 app.MapIdentityApi<ApplicationUser>();
 
 app.UseHttpsRedirection();
-app.MapControllers();
 
+app
+    .MapGroup("/api")
+    .RegisterAllEndpoints();
 
 app.UseAuthentication();
 app.UseAuthorization();

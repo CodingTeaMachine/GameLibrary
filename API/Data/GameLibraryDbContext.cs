@@ -1,14 +1,13 @@
-using Backend.Data.Seeders;
-using Backend.Domain.LibraryProviders;
-using Backend.Domain.LibraryProviders.Logins;
-using Backend.Domain.User;
-using Backend.Domain.User.ApplicationUser;
-using Backend.Domain.User.Detail;
-using Backend.Domain.User.Session;
+using API.Data.Seeders;
+using API.Domain.LibraryProvider.Models;
+using API.Domain.LibraryProviderConnection.Models;
+using API.Domain.User.ApplicationUser.Models;
+using API.Domain.User.Detail.Models;
+using API.Domain.User.Session;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Backend.Data;
+namespace API.Data;
 
 public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options)
     : IdentityDbContext<ApplicationUser>(options)
@@ -16,7 +15,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
     public DbSet<UserDetail> UserDetails { get; set; }
     public DbSet<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; }
     public DbSet<LibraryProvider> LibraryProviders { get; set; }
-    public DbSet<LibraryProviderLogin> LibraryProviderLogins { get; set; }
+    public DbSet<LibraryProviderConnection> LibraryProviderLogins { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -41,29 +40,29 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
             .HasForeignKey(irt => irt.UserId);
 
 
-        // LibraryProviderLogin -> ApplicationUser
-        builder.Entity<LibraryProviderLogin>()
+        // LibraryProviderConnection -> ApplicationUser
+        builder.Entity<LibraryProviderConnection>()
             .HasOne(lpl => lpl.User)
-            .WithMany(u => u.LibraryProviderLogins)
+            .WithMany(u => u.LibraryProviderConnections)
             .HasForeignKey(lpl => lpl.UserId);
 
-        // LibraryProviderLogin -> LibraryProvider
-        builder.Entity<LibraryProviderLogin>()
+        // LibraryProviderConnection -> LibraryProvider
+        builder.Entity<LibraryProviderConnection>()
             .HasOne(lpl => lpl.LibraryProvider)
-            .WithMany(lp => lp.LibraryProviderLogins)
+            .WithMany(lp => lp.LibraryProviderConnections)
             .HasForeignKey(lpl => lpl.LibraryProviderId);
 
         // LibraryProvider data
         builder.Entity<LibraryProvider>()
             .HasData(LibraryProviderSeeder.LibraryProviderSeed);
 
-        // LibraryProviderLogin IsDeleted default value
-        builder.Entity<LibraryProviderLogin>()
+        // LibraryProviderConnection IsDeleted default value
+        builder.Entity<LibraryProviderConnection>()
             .Property(lpl => lpl.IsDeleted)
             .HasDefaultValue(false);
         
-        // LibraryProviderLogin CreatedAt default value
-        builder.Entity<LibraryProviderLogin>()
+        // LibraryProviderConnection CreatedAt default value
+        builder.Entity<LibraryProviderConnection>()
             .Property(lpl => lpl.CreatedAt)
             .HasDefaultValue(DateTime.UtcNow);
 

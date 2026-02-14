@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Backend.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class UpdateLibProvLoginTable : Migration
@@ -13,7 +13,7 @@ namespace Backend.Migrations
         {
             migrationBuilder.DropColumn(
                 name: "ExpiresAt",
-                table: "LibraryProviderLogins");
+                table: "LibraryProviderConnections");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "CreatedAt",
@@ -24,7 +24,7 @@ namespace Backend.Migrations
 
             migrationBuilder.AddColumn<string>(
                 name: "Token",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 type: "character varying(1024)",
                 maxLength: 1024,
                 nullable: false,
@@ -40,11 +40,11 @@ namespace Backend.Migrations
 
             migrationBuilder.DropColumn(
                 name: "Token",
-                table: "LibraryProviderLogins");
+                table: "LibraryProviderConnections");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "ExpiresAt",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 type: "timestamp with time zone",
                 nullable: true);
         }

@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Backend.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class RemovedUnusedTable : Migration
@@ -12,11 +12,11 @@ namespace Backend.Migrations
         {
             migrationBuilder.DropColumn(
                 name: "AccessToken",
-                table: "LibraryProviderLogins");
+                table: "LibraryProviderConnections");
 
             migrationBuilder.DropColumn(
                 name: "RefreshToken",
-                table: "LibraryProviderLogins");
+                table: "LibraryProviderConnections");
         }
 
         /// <inheritdoc />
@@ -24,14 +24,14 @@ namespace Backend.Migrations
         {
             migrationBuilder.AddColumn<string>(
                 name: "AccessToken",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 type: "character varying(1024)",
                 maxLength: 1024,
                 nullable: true);
 
             migrationBuilder.AddColumn<string>(
                 name: "RefreshToken",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 type: "character varying(1024)",
                 maxLength: 1024,
                 nullable: true);

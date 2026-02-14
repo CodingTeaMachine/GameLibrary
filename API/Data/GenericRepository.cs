@@ -1,28 +1,34 @@
 using System.Data;
 using System.Linq.Expressions;
-using Backend.Data.DatabaseConstraints;
+using API.Data.DatabaseConstraints;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Query;
 
-namespace Backend.Data;
+namespace API.Data;
 
 public sealed class GenericRepository<TEntity>(GameLibraryDbContext context) where TEntity : class
 {
     private readonly DbSet<TEntity> _dbSet = context.Set<TEntity>();
 
-    public Task<int> CountAsync(Expression<Func<TEntity, bool>>? filter = null)
+    public Task<int> CountAsync()
     {
-        return filter != null
-            ? _dbSet.CountAsync(filter)
-            : _dbSet.CountAsync();
+        return _dbSet.CountAsync();
     }
 
-    public Task<bool> AnyAsync(Expression<Func<TEntity, bool>>? filter = null)
+    public Task<int> CountAsync(Expression<Func<TEntity, bool>> filter)
     {
-        return filter != null
-            ? _dbSet.AnyAsync(filter)
-            : _dbSet.AnyAsync();
+        return _dbSet.CountAsync(filter);
+    }
+
+    public Task<bool> AnyAsync()
+    {
+        return _dbSet.AnyAsync();
+    }
+    
+    public Task<bool> AnyAsync(Expression<Func<TEntity, bool>> filter)
+    {
+        return _dbSet.AnyAsync(filter);
     }
 
     public Task<List<TEntity>> ListAsync(

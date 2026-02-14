@@ -1,4 +1,4 @@
-namespace Backend.Domain.User.Session.Dto;
+namespace API.Domain.User.Session.Dto;
 
 public class LogoutRequest
 {

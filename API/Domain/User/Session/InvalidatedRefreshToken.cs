@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using Backend.Domain.User.Detail;
+using API.Domain.User.Detail;
 using Microsoft.AspNetCore.Identity;
 
-namespace Backend.Domain.User.Session;
+namespace API.Domain.User.Session;
 
 public class InvalidatedRefreshToken
 {
@@ -16,7 +16,7 @@ public class InvalidatedRefreshToken
     [MaxLength(256)]
     public required string UserId { get; set; }
 
-    public ApplicationUser.ApplicationUser User { get; set; } = null!;
+    public ApplicationUser.Models.ApplicationUser User { get; set; } = null!;
 
     [Required]
     public required DateTime InvalidatedAt { get; set; }

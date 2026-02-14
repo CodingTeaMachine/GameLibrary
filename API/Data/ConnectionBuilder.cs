@@ -1,4 +1,4 @@
-namespace Backend.Data;
+namespace API.Data;
 
 public static class ConnectionBuilder
 {

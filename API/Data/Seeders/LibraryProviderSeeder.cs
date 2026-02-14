@@ -1,6 +1,7 @@
-using Backend.Domain.LibraryProviders;
+using API.Domain.LibraryProvider;
+using API.Domain.LibraryProvider.Models;
 
-namespace Backend.Data.Seeders;
+namespace API.Data.Seeders;
 
 public static class LibraryProviderSeeder
 {

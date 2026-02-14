@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Backend.Exceptions.HttpError;
+namespace API.Exceptions.HttpError;
 
 public class ExceptionHandlingMiddleware(RequestDelegate next)
 {

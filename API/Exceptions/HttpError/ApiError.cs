@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text.Json.Serialization;
 
-namespace Backend.Exceptions.HttpError;
+namespace API.Exceptions.HttpError;
 
 [JsonConverter(typeof(ApiErrorJsonConverter))]
 public class ApiError

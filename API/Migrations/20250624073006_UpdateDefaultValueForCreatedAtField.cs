@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Backend.Migrations
+namespace API.Migrations
 {
     /// <inheritdoc />
     public partial class UpdateDefaultValueForCreatedAtField : Migration
@@ -13,7 +13,7 @@ namespace Backend.Migrations
         {
             migrationBuilder.AlterColumn<DateTime>(
                 name: "CreatedAt",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 type: "timestamp with time zone",
                 nullable: false,
                 oldClrType: typeof(DateTime),
@@ -26,7 +26,7 @@ namespace Backend.Migrations
         {
             migrationBuilder.AlterColumn<DateTime>(
                 name: "CreatedAt",
-                table: "LibraryProviderLogins",
+                table: "LibraryProviderConnections",
                 type: "timestamp with time zone",
                 nullable: false,
                 defaultValue: new DateTime(2025, 6, 24, 7, 28, 28, 288, DateTimeKind.Utc).AddTicks(641),
