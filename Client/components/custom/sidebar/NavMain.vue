@@ -14,7 +14,7 @@ import {
 } from "@/components/shadcn/ui/sidebar";
 import type { SidebarItem } from "~/lib/types/ui/Sidebar";
 import { Routes } from "~/lib/Routes";
-import { libraryProviders } from "~/lib/constants/pages/Library/LibraryProviders";
+import { storefrontSidebarMenuOptions } from "~/lib/constants/pages/Library/StorefrontMenuOptions";
 
 const { $i18n } = useNuxtApp();
 
@@ -45,8 +45,8 @@ const pages = computed<SidebarItem[]>(() => ([
 ]));
 
 const libraryProviderList = computed(() => {
-	const connectedLibraryProviderIds = userStore.userSession?.ConnectedLibraryProviders.map(connectedLibraryProvider => connectedLibraryProvider.Id) ?? [];
-	return libraryProviders.filter(libraryProvider => connectedLibraryProviderIds.includes(libraryProvider.meta!.LibraryProviderId));
+	const connectedStorefrontIds = userStore.userSession?.ConnectedStorefronts.map(connectedStorefront => connectedStorefront.Id) ?? [];
+	return storefrontSidebarMenuOptions.filter(libraryProvider => connectedStorefrontIds.includes(libraryProvider.meta!.StorefrontId));
 });
 
 </script>

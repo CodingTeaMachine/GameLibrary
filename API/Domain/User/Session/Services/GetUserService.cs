@@ -31,9 +31,9 @@ public class GetUserService(
 			throw new UnauthorizedAccessException("User is not logged in");
 		}
 		
-		var connectedLibraryProviders =
-			(await applicationUserService.GetConnectedLibraryProviders(user.Id))
-			.Select(LibraryProviderToDtoConverter.Convert)
+		var connectedStorefronts =
+			(await applicationUserService.GetConnectedStorefronts(user.Id))
+			.Select(StorefrontToDtoConverter.Convert)
 			.ToList();
 
 		return new GetUserResponse
@@ -44,7 +44,7 @@ public class GetUserService(
 			UserName= userDetail.UserName,
 			Email= user.Email!,
 			Avatar= null, //TODO: Add avatar support,
-			ConnectedLibraryProviders= connectedLibraryProviders
+			ConnectedStorefronts= connectedStorefronts
 		};
 	}
 }

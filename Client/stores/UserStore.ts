@@ -1,15 +1,17 @@
 import type { UserSession } from "~/lib/domain/user/types/UserSession";
 import type { LoginData } from "~/lib/domain/user/types/Login";
-import { api } from "~/lib/Api";
 import { CookieNames } from "~/lib/constants/CookieNames";
 
 export const useUserStore = defineStore('user', () => {
+	
+	const { $api } = useNuxtApp();
+	
 	const userSession = ref<UserSession | null>(null);
 	const isLoadingUserData = ref(true);
 	const isUserDataFetched = computed(() => userSession.value !== null);
 	
 	async function login(loginData: LoginData) {
-		await api("/api/auth/login", { method: "POST", body: loginData});
+		await $api("/api/auth/login", { method: "POST", body: loginData});
 
 		await fetchUser();
 	}
@@ -37,7 +39,12 @@ export const useUserStore = defineStore('user', () => {
 		}
 
 		try {
-			userSession.value = await api<UserSession>("/api/auth/user", { method: "GET" });
+			const {data: user} = await useAsyncData('user', () => $api<UserSession>("/api/auth/user", { method: "GET" }));
+			
+			if(user.value === undefined)
+				return;
+			
+			userSession.value = user.value;
 		} catch (err) {
 			userSession.value = null;
 		}

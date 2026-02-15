@@ -24,10 +24,14 @@ export default defineEventHandler(async (event): Promise<void> => {
 	try {
 		const http = createHttp(event);
 		const {data} = await http.post<TokenResponse>("login", validatedBody.data, {withCredentials: true});
-		const expiresAt = new Date();
-		expiresAt.setSeconds(expiresAt.getSeconds() + data.ExpiresIn);
-		setCookie(event, CookieNames.AccessToken, data.AccessToken, { expires: expiresAt });
-		setCookie(event, CookieNames.RefreshToken, data.RefreshToken, { httpOnly: true, });
+		
+		const accessTokenExpiry = new Date();
+		accessTokenExpiry.setSeconds(accessTokenExpiry.getSeconds() + data.ExpiresIn);
+		setCookie(event, CookieNames.AccessToken, data.AccessToken, { expires: accessTokenExpiry });
+
+		const refreshTokenExpiry = new Date();
+		refreshTokenExpiry.setMonth(refreshTokenExpiry.getMonth() + 1);
+		setCookie(event, CookieNames.RefreshToken, data.RefreshToken, { httpOnly: true, expires: refreshTokenExpiry});
 	} catch (error) {
 		if (isAxiosError(error)) {
 			const axiosError = error as AxiosError<ApiError>;

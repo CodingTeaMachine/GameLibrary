@@ -1,8 +1,8 @@
 using API.Data.BaseDbEntities;
 using API.Data.Seeders;
-using API.Domain.Library.Models.Game.Models;
-using API.Domain.LibraryProvider.Models;
-using API.Domain.LibraryProviderConnection.Models;
+using API.Domain.Game.Models;
+using API.Domain.Storefront.Models;
+using API.Domain.StorefrontConnection.Models;
 using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.Detail.Models;
 using API.Domain.User.Session;
@@ -16,8 +16,8 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 {
     public DbSet<UserDetail> UserDetails { get; set; }
     public DbSet<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; }
-    public DbSet<LibraryProvider> LibraryProviders { get; set; }
-    public DbSet<LibraryProviderConnection> LibraryProviderLogins { get; set; }
+    public DbSet<Storefront> Storefronts { get; set; }
+    public DbSet<StorefrontConnection> StorefrontLogins { get; set; }
     public DbSet<Game> Games { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
@@ -43,29 +43,29 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
             .HasForeignKey(irt => irt.UserId);
 
 
-        // LibraryProviderConnection -> ApplicationUser
-        builder.Entity<LibraryProviderConnection>()
-            .HasOne(lpl => lpl.User)
-            .WithMany(u => u.LibraryProviderConnections)
-            .HasForeignKey(lpl => lpl.UserId);
+        // StorefrontConnection -> ApplicationUser
+        builder.Entity<StorefrontConnection>()
+            .HasOne(storefrontConnection => storefrontConnection.User)
+            .WithMany(u => u.StorefrontConnections)
+            .HasForeignKey(storefrontConnection => storefrontConnection.UserId);
 
-        // LibraryProviderConnection -> LibraryProvider
-        builder.Entity<LibraryProviderConnection>()
-            .HasOne(lpl => lpl.LibraryProvider)
-            .WithMany(lp => lp.LibraryProviderConnections)
-            .HasForeignKey(lpl => lpl.LibraryProviderId);
+        // StorefrontConnection -> Storefront
+        builder.Entity<StorefrontConnection>()
+            .HasOne(storefrontConnection => storefrontConnection.Storefront)
+            .WithMany(storefront => storefront.StorefrontConnections)
+            .HasForeignKey(storefrontConnection => storefrontConnection.StorefrontId);
 
-        builder.Entity<LibraryProvider>()
-            .Property(lb => lb.CreatedAt)
+        builder.Entity<Storefront>()
+            .Property(storefront => storefront.CreatedAt)
             .HasDefaultValueSql("CURRENT_TIMESTAMP");
         
-        builder.Entity<LibraryProvider>()
-            .Property(lb => lb.UpdatedAt)
+        builder.Entity<Storefront>()
+            .Property(storefront => storefront.UpdatedAt)
             .HasDefaultValueSql("CURRENT_TIMESTAMP");
         
-        // LibraryProvider data
-        builder.Entity<LibraryProvider>()
-            .HasData(LibraryProviderSeeder.LibraryProviderSeed);
+        // Storefront data
+        builder.Entity<Storefront>()
+            .HasData(StorefrontSeeder.StorefrontSeed);
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())

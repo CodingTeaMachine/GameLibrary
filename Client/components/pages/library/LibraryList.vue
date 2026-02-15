@@ -1,32 +1,33 @@
 <script setup lang="ts">
-import type { LibraryProviderName } from "~/lib/constants/LibraryProvider";
+import type { StorefrontName } from "~/lib/constants/Storefront";
 import type { Game } from "~/lib/domain/game/types/Game";
-import { api } from "~/lib/Api";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
+import { useApi } from "#imports";
 
 const { $i18n } = useNuxtApp();
 
 type Props = {
-	libraryProvider: LibraryProviderName
+	storefront: StorefrontName
 }
 
 const props = defineProps<Props>();
 
 const gameList = ref<Game[]>([]);
 
-const loadLibrary = async () => {
-	gameList.value = (await api<ListGameResponse>(`/api/library/${props.libraryProvider}/list`, {method: 'POST'})).Games;
-}
+const {data: gamesFromApi} = useApi<ListGameResponse>(`/api/library/${props.storefront}/list`, {method: 'POST'});
 
-onMounted(() => {
-	loadLibrary()
+watch(gamesFromApi, (newValue: ListGameResponse) => {
+	if(newValue == undefined)
+		return;
+
+	gameList.value = newValue.Games;
 })
 
 </script>
 
 <template>
 	<ClientOnly>
-		<div> Currently on: {{libraryProvider}} </div>
+		<div> Currently on: {{ storefront }}</div>
 		
 		<ul v-for="game in gameList" :key="game.Id">
 			<li>{{game.Name}}</li>

@@ -1,10 +1,10 @@
-import { LibraryProvider as LibraryProviderEnum } from "../constants/LibraryProvider";
+import { Storefront as StorefrontEnum } from "../constants/Storefront";
 
-export type LibraryProvider = {
+export type Storefront = {
 	Id: string,
 	Name: string,
 }
 
-export type SidebarLibraryProviderMeta = {
-	LibraryProviderId: LibraryProviderEnum
+export type SidebarStorefrontMeta = {
+	StorefrontId: StorefrontEnum
 }

@@ -1,5 +1,5 @@
 using API.Data.Converters;
-using API.Domain.LibraryProvider.Models.Dto;
+using API.Domain.Storefront.Models.Dto;
 using API.Domain.User.ApplicationUser.Services;
 using API.Domain.User.Detail.Services;
 using API.Domain.User.Session.Services;
@@ -20,7 +20,7 @@ public sealed class GetUser : IEndpoint
 		string UserName,
 		string Email,
 		string? Avatar,
-		List<LibraryProviderResponseDto> ConnectedLibraryProviders
+		List<StorefrontResponseDto> ConnectedStorefronts
 	);
 	
 	private static async Task<Results<Ok<Output>, UnauthorizedHttpResult>> HandleAsync(
@@ -39,7 +39,7 @@ public sealed class GetUser : IEndpoint
 				UserName: getServiceResponse.UserName,
 				Email: getServiceResponse.Email,
 				Avatar: getServiceResponse.Avatar,
-				ConnectedLibraryProviders: getServiceResponse.ConnectedLibraryProviders
+				ConnectedStorefronts: getServiceResponse.ConnectedStorefronts
 			));
 		}
 		catch (UnauthorizedAccessException e)

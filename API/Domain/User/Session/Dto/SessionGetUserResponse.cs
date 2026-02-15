@@ -1,4 +1,4 @@
-using API.Domain.LibraryProvider.Models.Dto;
+using API.Domain.Storefront.Models.Dto;
 
 namespace API.Domain.User.Session.Dto;
 
@@ -10,5 +10,5 @@ public class SessionGetUserResponse
     public required string UserName { get; set; }
     public required string Email { get; set; }
     public string? Avatar { get; set; }
-    public List<LibraryProviderResponseDto> ConnectedLibraryProviders { get; set; } = [];
+    public List<StorefrontResponseDto> ConnectedStorefronts { get; set; } = [];
 }

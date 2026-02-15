@@ -28,9 +28,8 @@
     
     <ItemGroup>
         <Folder Include="./Logs"/>
-        <Folder Include="Domain\LibraryProviderConnection\" />
-        <Folder Include="Domain\LibraryProvider\Providers\LP_Steam\" />
-        <Folder Include="Domain\Library\" />
+        <Folder Include="Domain\StorefrontConnection\" />
+        <Folder Include="Domain\Storefront\Providers\S_Steam\" />
         <Folder Include="Domain\User\Auth\Models\" />
         <Folder Include="Logs\"/>
         <Folder Include="Migrations\" />

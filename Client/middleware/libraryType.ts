@@ -2,24 +2,24 @@ import { Routes } from "~/lib/Routes";
 
 export default defineNuxtRouteMiddleware((to) => {
 	
-	const provider = to.params.provider as string | undefined;
+	const storefront = to.params.storefront as string | undefined;
 	
-	if(provider === undefined) {
+	if(storefront === undefined) {
 		return navigateTo(Routes.LibraryAll);
 	}
 	
-	if(provider === "all") {
+	if(storefront === "all") {
 		return;
 	}
 	
 	const userStore = useUserStore();
 
-	const connectedLibraryProviderNames = userStore
+	const connectedStorefrontNames = userStore
 		.userSession
-		?.ConnectedLibraryProviders
-		.map(connectedLibraryProvider => connectedLibraryProvider.Name.toLowerCase()) ?? [];
+		?.ConnectedStorefronts
+		.map(connectedStorefront => connectedStorefront.Name.toLowerCase()) ?? [];
 	
-	if(!connectedLibraryProviderNames.includes(provider.toLowerCase())) {
+	if(!connectedStorefrontNames.includes(storefront.toLowerCase())) {
 		return navigateTo(Routes.LibraryAll);
 	}
 

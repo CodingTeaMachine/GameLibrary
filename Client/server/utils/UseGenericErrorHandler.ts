@@ -1,17 +1,24 @@
 import { isAxiosError, type AxiosError } from "axios";
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 
-export const useGenericErrorHandler = (error: unknown) => {
+export const useGenericErrorHandler = (error: AxiosError<ApiError> | {statusCode: HTTPStatusCode, statusMessage: string}) => {
 	if (isAxiosError(error)) {
-		const axiosError = error as AxiosError<ApiError>;
-		throw createError({
-			statusCode: axiosError.status,
-			statusMessage: axiosError.response?.data.message
+		return createError({
+			statusCode: error.status,
+			statusMessage: error.response?.data.message
+		});
+	}
+	
+	if(typeof error === 'object') {
+		return createError({
+			statusCode: error.statusCode ?? HTTPStatusCode.INTERNAL_SERVER_ERROR,
+			statusMessage: error.statusMessage ?? t.value("errors.unknown_error"),
 		});
 	}
 
-	throw createError({
+	return createError({
 		statusCode: HTTPStatusCode.INTERNAL_SERVER_ERROR,
 		statusMessage: t.value("errors.unknown_error"),
 	});
+
 };

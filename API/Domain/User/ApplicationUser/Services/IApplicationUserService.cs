@@ -1,6 +1,8 @@
+using API.Domain.Storefront.Models;
+
 namespace API.Domain.User.ApplicationUser.Services;
 
 public interface IApplicationUserService
 {
-	Task<List<LibraryProvider.Models.LibraryProvider>> GetConnectedLibraryProviders(string userId);
+	Task<List<Storefront.Models.Storefront>> GetConnectedStorefronts(string userId);
 }

@@ -22,7 +22,7 @@ namespace API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("API.Domain.Library.Models.Game.Models.Game", b =>
+            modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -52,7 +52,7 @@ namespace API.Migrations
                     b.ToTable("Games");
                 });
 
-            modelBuilder.Entity("API.Domain.LibraryProvider.Models.LibraryProvider", b =>
+            modelBuilder.Entity("API.Domain.Storefront.Models.Storefront", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -81,9 +81,14 @@ namespace API.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
+                    b.Property<string>("UrlName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
                     b.HasKey("Id");
 
-                    b.ToTable("LibraryProviders");
+                    b.ToTable("Storefronts");
 
                     b.HasData(
                         new
@@ -92,11 +97,12 @@ namespace API.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
                             Name = "Steam",
-                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            UrlName = "steam"
                         });
                 });
 
-            modelBuilder.Entity("API.Domain.LibraryProviderConnection.Models.LibraryProviderConnection", b =>
+            modelBuilder.Entity("API.Domain.StorefrontConnection.Models.StorefrontConnection", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -113,7 +119,7 @@ namespace API.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("LibraryProviderId")
+                    b.Property<int>("StorefrontId")
                         .HasColumnType("integer");
 
                     b.Property<string>("Token")
@@ -131,11 +137,11 @@ namespace API.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LibraryProviderId");
+                    b.HasIndex("StorefrontId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("LibraryProviderLogins");
+                    b.ToTable("StorefrontLogins");
                 });
 
             modelBuilder.Entity("API.Domain.User.ApplicationUser.Models.ApplicationUser", b =>
@@ -415,21 +421,21 @@ namespace API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("API.Domain.LibraryProviderConnection.Models.LibraryProviderConnection", b =>
+            modelBuilder.Entity("API.Domain.StorefrontConnection.Models.StorefrontConnection", b =>
                 {
-                    b.HasOne("API.Domain.LibraryProvider.Models.LibraryProvider", "LibraryProvider")
-                        .WithMany("LibraryProviderConnections")
-                        .HasForeignKey("LibraryProviderId")
+                    b.HasOne("API.Domain.Storefront.Models.Storefront", "Storefront")
+                        .WithMany("StorefrontConnections")
+                        .HasForeignKey("StorefrontId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("API.Domain.User.ApplicationUser.Models.ApplicationUser", "User")
-                        .WithMany("LibraryProviderConnections")
+                        .WithMany("StorefrontConnections")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("LibraryProvider");
+                    b.Navigation("Storefront");
 
                     b.Navigation("User");
                 });
@@ -505,16 +511,16 @@ namespace API.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("API.Domain.LibraryProvider.Models.LibraryProvider", b =>
+            modelBuilder.Entity("API.Domain.Storefront.Models.Storefront", b =>
                 {
-                    b.Navigation("LibraryProviderConnections");
+                    b.Navigation("StorefrontConnections");
                 });
 
             modelBuilder.Entity("API.Domain.User.ApplicationUser.Models.ApplicationUser", b =>
                 {
                     b.Navigation("InvalidatedRefreshTokens");
 
-                    b.Navigation("LibraryProviderConnections");
+                    b.Navigation("StorefrontConnections");
                 });
 
             modelBuilder.Entity("API.Domain.User.Detail.Models.UserDetail", b =>

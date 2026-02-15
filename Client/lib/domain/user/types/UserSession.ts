@@ -1,4 +1,4 @@
-import type { ConnectedLibraryProvider } from "~/lib/domain/libraryProvider/types/ConnectedLibraryProvider";
+import type { Storefront } from "~/lib/domain/storefront/types/Storefront";
 
 export type UserSession = {
 	UserId: string
@@ -7,6 +7,6 @@ export type UserSession = {
 	UserName: string
 	Email: string
 	Avatar: string | null
-	ConnectedLibraryProviders: ConnectedLibraryProvider[]
+	ConnectedStorefronts: Storefront[]
 }
 
