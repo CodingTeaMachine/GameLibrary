@@ -1,8 +1,11 @@
-bin/
-obj/
+**/bin/
+**/obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
 .idea
 
 .env
+
+API/bin\\Debug/
+API/obj/*

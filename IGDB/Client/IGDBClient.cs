@@ -1,0 +1,90 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Reflection;
+using System.Text;
+using DotNetEnv;
+using IGDB.Attributes;
+using IGDB.Models;
+using IGDB.TokenManager;
+
+namespace IGDB.Client;
+
+public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
+{
+	
+	private const string IgdbEndpoint = "https://api.igdb.com/v4/"; // TODO: Move into a config file instead of a constant string
+
+	private readonly HttpClient _httpClient = new();
+
+	public async Task<List<TEntity>> QueryAsync<TEntity>(IIgdbQueryBuilder query) where TEntity : BaseIgdbEntity
+	{
+		var client = await GetClientAsync();
+		var endpoint = GetEndpoint<TEntity>();
+		var content = new StringContent(query.Build(), Encoding.UTF8, "text/plain");
+
+		var response = await client.PostAsync(endpoint, content);
+		
+		response.EnsureSuccessStatusCode();
+
+		var result = await response.Content.ReadFromJsonAsync<List<TEntity>>();
+
+		if(result is null)
+			throw new InvalidOperationException($"The given query returned a null result for /{endpoint}"); // TODO: i18n
+		
+		return result;
+	}
+
+	public async Task<List<TEntity>> ChunkedQueryAsync<TEntity>(List<IIgdbQueryBuilder> queries) where TEntity : BaseIgdbEntity
+	{
+		var client = await GetClientAsync();
+		var endpoint = "multiquery";
+		var endpointForEntity = GetEndpoint<TEntity>();
+
+		var contentStringBuilder = new StringBuilder();
+
+		for (int i = 0; i < queries.Count; i++)
+		{
+			contentStringBuilder.AppendLine($"query {endpointForEntity} \"{nameof(TEntity)} chunk {i}\" " + "{");
+			contentStringBuilder.Append(queries[i].Build());
+			contentStringBuilder.Append("};");
+		}
+		
+		var content = new StringContent(contentStringBuilder.ToString(), Encoding.UTF8, "text/plain");
+		
+		var response = await client.PostAsync(endpoint, content);
+		
+		response.EnsureSuccessStatusCode();
+
+		var result = await response.Content.ReadFromJsonAsync<List<MultiQueryResult<TEntity>>>();
+
+		if(result is null)
+			throw new InvalidOperationException($"The given query returned a null result for /{endpoint}"); // TODO: i18n
+		
+		return result.SelectMany(r => r.Results).ToList();
+	}
+
+	private async Task<HttpClient> GetClientAsync()
+	{
+		if (_httpClient.BaseAddress is null)
+		{
+			_httpClient.BaseAddress = new Uri(IgdbEndpoint);
+			_httpClient.DefaultRequestHeaders.Add("Client-ID", Env.GetString("CLIENT_ID"));
+		}
+
+		_httpClient.DefaultRequestHeaders.Authorization = 
+			new AuthenticationHeaderValue("Bearer", await tokenManager.GetTokenAsync());
+
+		return _httpClient;
+	}
+	
+	
+	private static string GetEndpoint<T>() where T : BaseIgdbEntity
+	{
+		var endpoint = typeof(T).GetCustomAttribute<IgdbEndpoint>();
+
+		if (endpoint is null)
+			throw new InvalidOperationException($"The given type doesn't have it's endpoint mapped. ({typeof(T).Name})"); //TODO: i18n
+
+		return endpoint.EndpointName;
+	}
+}

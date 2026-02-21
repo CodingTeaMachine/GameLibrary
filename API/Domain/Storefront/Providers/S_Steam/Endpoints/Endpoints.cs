@@ -13,5 +13,8 @@ public class Endpoints : IEndpointProvider
 		endpoints.MapPublicGroup()
 			.MapEndpoint<GetLogin>()
 			.MapEndpoint<GetCallback>();
+
+		endpoints.MapAuthorizedGroup()
+			.MapEndpoint<GetSync>();
 	}
 }

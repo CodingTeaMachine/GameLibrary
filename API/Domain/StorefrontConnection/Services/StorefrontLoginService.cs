@@ -1,10 +1,11 @@
 using API.Data;
+using DbCommon.Repositories;
 
 namespace API.Domain.StorefrontConnection.Services;
 
 public class StorefrontLoginService(
     GameLibraryDbContext context, 
-    GenericRepository<Models.StorefrontConnection> repository, 
+    GenericRepository<Models.StorefrontConnection, GameLibraryDbContext> repository, 
     ILogger<StorefrontLoginService> logger
     )
     : IStorefrontLoginService

@@ -1,5 +1,9 @@
+using API.Data.Seeders;
 using API.Domain.Game.Services;
 using API.Domain.Storefront.Services;
+using API.Domain.User.ApplicationUser.Models;
+using API.Domain.User.OwnedGames.Services;
+using API.Domain.User.Session.Services;
 using ApiCommon;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -15,11 +19,18 @@ public sealed class PostList : IEndpoint
 	
 	private sealed record Output(IEnumerable<Models.Game> Games);
 	
-	private static async Task<Ok<Output>> Handle([FromRoute] string providerName,  [FromServices] IGameService gameService)
+	private static async Task<Ok<Output>> Handle(
+		[FromRoute] string providerName, 
+		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
+		[FromServices] ISessionService sessionService)
 	{
-		var games = await gameService.ListAsync();
+		ApplicationUser user = (await sessionService.GetCurrentUserAsync())!;
+		Storefront.Models.Storefront storefront = StorefrontSeeder.StorefrontSeed.First(sf => sf.UrlName == providerName);
 		
-		var output = new Output(Games: games);
+		
+		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, storefront.Id);
+		
+		var output = new Output(Games: games.Select(ugos => ugos.Game));
 		
 		return TypedResults.Ok(output);
 	}

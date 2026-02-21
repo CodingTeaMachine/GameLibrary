@@ -7,7 +7,7 @@ import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 
 import { t } from "~/server/utils/I18n";
 
-export function useGenericErrorHandler(form: FormContext) {
+export function useGenericErrorHandler(form: FormContext|null = null) {
 	
 	function handleError(error: unknown) {
 		
@@ -19,7 +19,7 @@ export function useGenericErrorHandler(form: FormContext) {
 
 		if (e.statusCode === HTTPStatusCode.BAD_REQUEST) {
 
-			if (e.data !== undefined) {
+			if (form && e.data !== undefined) {
 				form.setErrors(e.data);
 			}
 

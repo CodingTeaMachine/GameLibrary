@@ -1,8 +1,9 @@
 using API.Data;
+using DbCommon.Repositories;
 
 namespace API.Domain.Storefront.Services;
 
-public class StorefrontService(GenericRepository<Models.Storefront> repository) : IStorefrontService
+public class StorefrontService(GenericRepository<Models.Storefront, GameLibraryDbContext> repository) : IStorefrontService
 {
     public Task<List<Models.Storefront>> ListAsync()
     {

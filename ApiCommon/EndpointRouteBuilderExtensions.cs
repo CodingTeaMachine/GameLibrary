@@ -1,24 +1,13 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 namespace ApiCommon;
 
 public static class EndpointRouteBuilderExtensions
 {
-	
-	private static readonly OpenApiSecurityScheme SecurityScheme = new()
-	{
-		Type = SecuritySchemeType.Http,
-		Name = JwtBearerDefaults.AuthenticationScheme,
-		Scheme = JwtBearerDefaults.AuthenticationScheme,
-		Reference = new()
-		{
-			Type = ReferenceType.SecurityScheme,
-			Id = JwtBearerDefaults.AuthenticationScheme
-		}
-	};
+
+	private static readonly OpenApiSecuritySchemeReference SecurityScheme = new("AccessToken");
 	
 	public static IEndpointRouteBuilder MapEndpoint<TEndpoint>(this IEndpointRouteBuilder builder) where TEndpoint : IEndpoint 
 	{
@@ -29,7 +18,6 @@ public static class EndpointRouteBuilderExtensions
 	public static RouteGroupBuilder MapPublicGroup(this IEndpointRouteBuilder app, string? prefix = null)
 	{
 		return app.MapGroup(prefix ?? string.Empty)
-			.WithOpenApi()
 			.AllowAnonymous();
 	}
 	
@@ -37,9 +25,11 @@ public static class EndpointRouteBuilderExtensions
 	{
 		return app.MapGroup(prefix ?? string.Empty)
 			.RequireAuthorization()
-			.WithOpenApi(x => new(x)
+			.AddOpenApiOperationTransformer((opperation, context, ct) =>
 			{
-				Security = [new() { [SecurityScheme] = [] }],
+				opperation.Security = [new() { [SecurityScheme] = [] }];
+				
+				return Task.CompletedTask;
 			});
 	}
 	

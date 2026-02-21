@@ -8,8 +8,7 @@ public class Endpoints : IEndpointProvider
 {
 	public void RegisterEndpoints(IEndpointRouteBuilder builder)
 	{
-		var endpoint = builder.MapGroup("/storefront")
-			.WithOpenApi();
+		var endpoint = builder.MapGroup("/storefront");
 
 		endpoint.MapAuthorizedGroup()
 			.MapEndpoint<GetList>();

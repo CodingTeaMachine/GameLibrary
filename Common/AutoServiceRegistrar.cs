@@ -5,11 +5,8 @@ namespace Common;
 
 public static class AutoServiceRegistrar
 {
-	public static void RegisterAllServices(this IServiceCollection registry)
+	public static void RegisterAllServices(this IServiceCollection registry, params Assembly[] assemblies)
 	{
-		
-		var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-		
 		var serviceRegistryTypes = assemblies
 			.SelectMany(assembly =>
 			{
@@ -33,13 +30,15 @@ public static class AutoServiceRegistrar
 				t is not null && 
 				typeof(IServiceRegistry).IsAssignableFrom(t) && 
 				t is { IsInterface: false, IsAbstract: false });
+		
+		var registries = serviceRegistryTypes
+			.Select(t => Activator.CreateInstance(t!) as IServiceRegistry)
+			.Where(r => r != null)
+			.OrderBy(r => r!.Order);
 
-		foreach (var serviceRegistryType in serviceRegistryTypes)
+		foreach (var serviceRegistry in registries)
 		{
-			if (Activator.CreateInstance(serviceRegistryType!) is IServiceRegistry serviceRegistry)
-			{
-				serviceRegistry.RegisterServices(registry);
-			}
+			serviceRegistry!.RegisterServices(registry);
 		}
 	}
 }

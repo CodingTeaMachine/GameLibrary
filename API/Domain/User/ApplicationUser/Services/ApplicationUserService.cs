@@ -1,11 +1,12 @@
 using API.Data;
 using API.Domain.Storefront.Models;
+using DbCommon.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Domain.User.ApplicationUser.Services;
 
 
-public class ApplicationUserService(GenericRepository<Models.ApplicationUser> repository) : IApplicationUserService
+public class ApplicationUserService(GenericRepository<Models.ApplicationUser, GameLibraryDbContext> repository) : IApplicationUserService
 {
 	public async Task<List<Storefront.Models.Storefront>> GetConnectedStorefronts(string userId)
 	{

@@ -8,7 +8,7 @@ public class Endpoints : IEndpointProvider
 	{
 		var groups = builder.MapGroup("/games");
 
-		groups
+		groups.MapAuthorizedGroup()
 			.MapEndpoint<PostList>();
 
 	}

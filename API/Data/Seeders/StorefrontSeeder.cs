@@ -7,6 +7,6 @@ public static class StorefrontSeeder
 {
     public static Storefront[] StorefrontSeed { get; } =
     [
-        new() { Id = Storefronts.Steam, UrlName = "steam", Name = "Steam"}
+        new() { Id = Storefronts.Steam, UrlName = "steam", Name = "Steam", LibraryType = StorefrontType.SyncedSupported}
     ];
 }

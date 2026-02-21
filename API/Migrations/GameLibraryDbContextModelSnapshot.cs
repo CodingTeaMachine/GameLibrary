@@ -17,12 +17,75 @@ namespace API.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.5")
+                .HasAnnotation("ProductVersion", "10.0.3")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("CoverId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("FirstReleaseDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("GameTypeId")
+                        .HasColumnType("numeric(20,0)");
+
+                    b.PrimitiveCollection<decimal[]>("GenreIds")
+                        .IsRequired()
+                        .HasColumnType("numeric(20,0)[]");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Slug")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Storyline")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Summary")
+                        .HasColumnType("text");
+
+                    b.PrimitiveCollection<decimal[]>("ThemeIds")
+                        .IsRequired()
+                        .HasColumnType("numeric(20,0)[]");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId");
+
+                    b.ToTable("Games");
+                });
+
+            modelBuilder.Entity("API.Domain.Game.Subdomain.GameScreenshot.Models.GameScreenshot", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -36,20 +99,61 @@ namespace API.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("GameId")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Slug")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Games");
+                    b.HasIndex("GameId");
+
+                    b.ToTable("GameScreenshots");
+                });
+
+            modelBuilder.Entity("API.Domain.Game.Subdomain.LanguageSupport.Models.LanguageSupport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<decimal>("LanguageId")
+                        .HasColumnType("numeric(20,0)");
+
+                    b.Property<decimal>("LanguageSupportTypeId")
+                        .HasColumnType("numeric(20,0)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.ToTable("LanguageSupports");
                 });
 
             modelBuilder.Entity("API.Domain.Storefront.Models.Storefront", b =>
@@ -70,6 +174,9 @@ namespace API.Migrations
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
+
+                    b.Property<int>("LibraryType")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -96,6 +203,7 @@ namespace API.Migrations
                             Id = 1,
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
+                            LibraryType = 1,
                             Name = "Steam",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UrlName = "steam"
@@ -229,6 +337,9 @@ namespace API.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -246,6 +357,9 @@ namespace API.Migrations
                     b.Property<DateTime>("RegisteredAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasMaxLength(256)
@@ -259,6 +373,48 @@ namespace API.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("UserDetails");
+                });
+
+            modelBuilder.Entity("API.Domain.User.OwnedGames.Models.UserOwnedGameOnStorefront", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("StorefrontId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.HasIndex("StorefrontId");
+
+                    b.HasIndex("UserId", "GameId", "StorefrontId")
+                        .IsUnique();
+
+                    b.ToTable("UserOwnedGamesOnStorefronts");
                 });
 
             modelBuilder.Entity("API.Domain.User.Session.InvalidatedRefreshToken", b =>
@@ -287,6 +443,88 @@ namespace API.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("InvalidatedRefreshTokens");
+                });
+
+            modelBuilder.Entity("IGDB.Models.IgdbEntities.Genre", b =>
+                {
+                    b.Property<decimal>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("numeric(20,0)")
+                        .HasJsonPropertyName("id");
+
+                    b.Property<string>("Checksum")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("checksum");
+
+                    b.Property<DateTimeOffset?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasJsonPropertyName("created_at");
+
+                    b.Property<int?>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("name");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("slug");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasJsonPropertyName("updated_at");
+
+                    b.Property<string>("Url")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("url");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.ToTable("Genre");
+                });
+
+            modelBuilder.Entity("IGDB.Models.IgdbEntities.Theme", b =>
+                {
+                    b.Property<decimal>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("numeric(20,0)")
+                        .HasJsonPropertyName("id");
+
+                    b.Property<string>("Checksum")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("checksum");
+
+                    b.Property<DateTimeOffset?>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasJsonPropertyName("created_at");
+
+                    b.Property<int?>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("name");
+
+                    b.Property<string>("Slug")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("slug");
+
+                    b.Property<DateTimeOffset?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasJsonPropertyName("updated_at");
+
+                    b.Property<string>("Url")
+                        .HasColumnType("text")
+                        .HasJsonPropertyName("url");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId");
+
+                    b.ToTable("Theme");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -421,6 +659,35 @@ namespace API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
+                {
+                    b.HasOne("API.Domain.User.ApplicationUser.Models.ApplicationUser", null)
+                        .WithMany("Games")
+                        .HasForeignKey("ApplicationUserId");
+                });
+
+            modelBuilder.Entity("API.Domain.Game.Subdomain.GameScreenshot.Models.GameScreenshot", b =>
+                {
+                    b.HasOne("API.Domain.Game.Models.Game", "Game")
+                        .WithMany("Screenshots")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("API.Domain.Game.Subdomain.LanguageSupport.Models.LanguageSupport", b =>
+                {
+                    b.HasOne("API.Domain.Game.Models.Game", "Game")
+                        .WithMany("LanguageSupports")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
             modelBuilder.Entity("API.Domain.StorefrontConnection.Models.StorefrontConnection", b =>
                 {
                     b.HasOne("API.Domain.Storefront.Models.Storefront", "Storefront")
@@ -449,6 +716,33 @@ namespace API.Migrations
                     b.Navigation("UserDetail");
                 });
 
+            modelBuilder.Entity("API.Domain.User.OwnedGames.Models.UserOwnedGameOnStorefront", b =>
+                {
+                    b.HasOne("API.Domain.Game.Models.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("API.Domain.Storefront.Models.Storefront", "Storefront")
+                        .WithMany()
+                        .HasForeignKey("StorefrontId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("API.Domain.User.ApplicationUser.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+
+                    b.Navigation("Storefront");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("API.Domain.User.Session.InvalidatedRefreshToken", b =>
                 {
                     b.HasOne("API.Domain.User.ApplicationUser.Models.ApplicationUser", "User")
@@ -458,6 +752,20 @@ namespace API.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("IGDB.Models.IgdbEntities.Genre", b =>
+                {
+                    b.HasOne("API.Domain.Game.Models.Game", null)
+                        .WithMany("Genres")
+                        .HasForeignKey("GameId");
+                });
+
+            modelBuilder.Entity("IGDB.Models.IgdbEntities.Theme", b =>
+                {
+                    b.HasOne("API.Domain.Game.Models.Game", null)
+                        .WithMany("Themes")
+                        .HasForeignKey("GameId");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -511,6 +819,17 @@ namespace API.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
+                {
+                    b.Navigation("Genres");
+
+                    b.Navigation("LanguageSupports");
+
+                    b.Navigation("Screenshots");
+
+                    b.Navigation("Themes");
+                });
+
             modelBuilder.Entity("API.Domain.Storefront.Models.Storefront", b =>
                 {
                     b.Navigation("StorefrontConnections");
@@ -518,6 +837,8 @@ namespace API.Migrations
 
             modelBuilder.Entity("API.Domain.User.ApplicationUser.Models.ApplicationUser", b =>
                 {
+                    b.Navigation("Games");
+
                     b.Navigation("InvalidatedRefreshTokens");
 
                     b.Navigation("StorefrontConnections");

@@ -1,12 +1,10 @@
 using System.ComponentModel.DataAnnotations;
-using API.Data.BaseDbEntities;
+using DbCommon.BaseModels;
 
 namespace API.Domain.User.Detail.Models;
 
-public class UserDetail : ISoftDelete
+public class UserDetail : BaseEntity
 {
-    public int Id { get; set; }
-
     [MaxLength(256)]
     public string? FirstName { get; set; }
 
@@ -23,8 +21,4 @@ public class UserDetail : ISoftDelete
     public required string UserId { get; set; }
 
     public ApplicationUser.Models.ApplicationUser User { get; set; } = null!;
-
-    public DateTime? DeletedAt { get; set; }
-
-    public bool IsDeleted { get; set; }
 }

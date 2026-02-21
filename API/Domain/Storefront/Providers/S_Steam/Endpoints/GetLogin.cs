@@ -12,10 +12,10 @@ public sealed class GetLogin : IEndpoint
 	private sealed record Output(string LoginUrl);
 	
 	private static Ok<Output> Handle(
-		[FromServices] ISteamService steamService,
+		[FromServices] ILoginSteamService loginSteamService,
 		[FromQuery] string returnUrl = "/")
 	{
-		var response = new Output(LoginUrl: steamService.GetSteamUrl(returnUrl));
+		var response = new Output(LoginUrl: loginSteamService.GetSteamUrl(returnUrl));
 		
 		return TypedResults.Ok(response);
 	}

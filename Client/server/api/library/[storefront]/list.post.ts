@@ -1,20 +1,14 @@
 import { type AxiosError } from "axios";
-import { z } from "zod";
 
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
 import { getValidatedRouterParams } from "#imports";
 import { useGenericErrorHandler } from "~/server/utils/UseGenericErrorHandler";
-import { storefrontNameSchema } from "~/lib/constants/Storefront";
-
-
-const StorefrontParamsSchema = z.object({
-	storefront: storefrontNameSchema,
-})
+import { StorefrontParamSchema } from "~/server/utils/schemas/storefront/storefrontParam";
 
 export default defineEventHandler(async (event): Promise<ListGameResponse | void> => {
 	
-	const requestParams = await getValidatedRouterParams(event, StorefrontParamsSchema.safeParse);
+	const requestParams = await getValidatedRouterParams(event, StorefrontParamSchema.safeParse);
 	
 	if(requestParams.success === false) {
 		return sendError(event, useGenericErrorHandler({

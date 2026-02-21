@@ -48,4 +48,12 @@ public class SessionService(
     {
         return await dbContext.InvalidatedRefreshTokens.AnyAsync(irt => irt.RefreshToken == refreshToken);
     }
+    
+    public async Task<StorefrontConnection.Models.StorefrontConnection?> GetStorefrontConnectionAsync(int storefrontId)
+    {
+        var userPrincipal = httpContextAccessor.HttpContext?.User;
+        var user = await userManager.GetUserAsync(userPrincipal!);
+
+        return await dbContext.StorefrontLogins.FirstOrDefaultAsync(storefrontLogin => storefrontLogin.UserId == user!.Id && storefrontLogin.StorefrontId == storefrontId);
+    }
 }

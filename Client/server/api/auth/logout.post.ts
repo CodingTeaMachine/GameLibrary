@@ -18,7 +18,7 @@ export default defineEventHandler(async (event): Promise<void> => {
 	
 	try {
 		const http = createHttp(event);
-		await http.post("/api/Session/Logout", { refreshToken });
+		await http.post("/api/session/logout", { refreshToken });
 		
 		deleteCookie(event, CookieNames.AccessToken);
 		deleteCookie(event, CookieNames.RefreshToken);

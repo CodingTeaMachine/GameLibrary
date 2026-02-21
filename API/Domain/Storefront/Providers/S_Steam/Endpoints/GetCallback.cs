@@ -13,7 +13,7 @@ public class GetCallback : IEndpoint
 		HttpContext httpContent,
 		[FromServices] ILogger<GetCallback> logger,
 		[FromServices] OpenIdVerifier openIdVerifier, 
-		[FromServices] ISteamService steamService,
+		[FromServices] ILoginSteamService loginSteamService,
 		[FromQuery] string returnUrl = "/"
 	)
 	{
@@ -24,7 +24,7 @@ public class GetCallback : IEndpoint
 			throw new Exception("Invalid Steam OpenID response");
 		}
 		
-		var steamId = steamService.GetSteamIdFromClaimsAsync(httpContent);
+		var steamId = loginSteamService.GetSteamIdFromClaimsAsync(httpContent);
 
 		if (string.IsNullOrEmpty(steamId))
 		{

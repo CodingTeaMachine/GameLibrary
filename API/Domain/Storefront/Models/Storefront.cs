@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using API.Data.BaseDbEntities;
-using API.Domain.StorefrontConnection.Models;
+using DbCommon.BaseModels;
 
 namespace API.Domain.Storefront.Models;
 
@@ -14,6 +13,7 @@ public class Storefront : BaseEntity
 	[Required]
 	public required string UrlName { get; set; }
 	
-	public ICollection<StorefrontConnection.Models.StorefrontConnection> StorefrontConnections
-	{ get; set; } = [];
+	public ICollection<StorefrontConnection.Models.StorefrontConnection> StorefrontConnections { get; set; } = [];
+
+	public StorefrontType LibraryType { get; set; } = StorefrontType.ManualOnly;
 }

@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using API;
 using ApiCommon;
 using API.Data;
 using API.Domain.User.ApplicationUser;
@@ -8,12 +9,16 @@ using API.Domain.User.Auth;
 using API.Domain.User.Auth.Middleware;
 using API.Exceptions.HttpError;
 using Common;
+using DbCommon;
 using DotNetEnv;
+using IGDB;
+using IGDB.Database;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -24,6 +29,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddDbContext<GameLibraryDbContext>(options =>
+    options.UseNpgsql(ConnectionBuilder.GetConnectionString()));
+
+builder.Services.AddDbContext<IgdbDbContext>(options =>
     options.UseNpgsql(ConnectionBuilder.GetConnectionString()));
 
 builder.Services.AddControllers()
@@ -46,6 +54,15 @@ builder.Services.AddOpenApi(options =>
     options.AddDocumentTransformer((document, context, cancellationToken) =>
     {
         document.Info.Title = "Game Library API";
+
+        document.Components ??= new();
+        document.Components.SecuritySchemes!.Add("AccessToken", new OpenApiSecurityScheme
+        {
+            Type = SecuritySchemeType.ApiKey,
+            Name = "accessToken",
+            In = ParameterLocation.Cookie,
+        });
+        
         return Task.CompletedTask;
     });
 });
@@ -81,7 +98,13 @@ builder.Services.AddAuthorization();
 
 // START Register services
 
-builder.Services.RegisterAllServices();
+builder.Services.RegisterAllServices(
+    typeof(ProjectApiAssemblyMarker).Assembly,
+    typeof(ProjectApiCommonAssemblyMarker).Assembly,
+    typeof(ProjectCommonAssemblyMarker).Assembly,
+    typeof(ProjectDbCommonAssemblyMarker).Assembly,
+    typeof(ProjectIgdbAssemblyMarker).Assembly
+);
 
 // END Register services
 
@@ -123,7 +146,7 @@ builder.Services.AddHttpLogging(logging =>
     logging.RequestBodyLogLimit = 4096;
 
     // Response logging
-    logging.ResponseHeaders.Add("Content-Type");
+    logging.ResponseHeaders.Add("Content-LibraryType");
     logging.ResponseBodyLogLimit = 4096;
 });
 

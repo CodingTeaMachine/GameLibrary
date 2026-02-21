@@ -1,0 +1,18 @@
+// Auto-generated from IGDB proto file. Do not edit manually.
+using System.Text.Json.Serialization;
+using IGDB.Attributes;
+
+namespace IGDB.Models.IgdbEntities;
+
+[IgdbEndpoint("company_websites")]
+public sealed class CompanyWebsite : BaseIgdbEntity
+{
+    [JsonPropertyName("trusted")]
+    public bool? Trusted { get; set; }
+
+    [JsonPropertyName("url")]
+    public string? Url { get; set; }
+
+    [JsonPropertyName("type")]
+    public WebsiteType? Type { get; set; }
+}

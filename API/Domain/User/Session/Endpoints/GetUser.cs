@@ -42,7 +42,7 @@ public sealed class GetUser : IEndpoint
 				ConnectedStorefronts: getServiceResponse.ConnectedStorefronts
 			));
 		}
-		catch (UnauthorizedAccessException e)
+		catch (UnauthorizedAccessException)
 		{
 			return TypedResults.Unauthorized();
 		}

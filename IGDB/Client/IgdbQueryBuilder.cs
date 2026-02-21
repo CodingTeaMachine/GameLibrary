@@ -1,0 +1,150 @@
+using System.Linq.Expressions;
+using System.Text;
+using IGDB.Client.Filters;
+using IGDB.Client.Sorting;
+using IGDB.Helpers;
+using IGDB.Models;
+
+namespace IGDB.Client;
+
+public sealed class IgdbQueryBuilder<T> : IIgdbQueryBuilder where T : BaseIgdbEntity
+{
+	private readonly List<string> _fields = [];
+	private readonly List<string> _exclude = [];
+	private readonly List<string> _filters = [];
+	private string _orderBy = "";
+	private string _search = "";
+	private int _limit = 10;
+	private int _offset = 0;
+	private LogicalOperator _logicalOperator = LogicalOperator.And;
+
+
+	public IgdbQueryBuilder<T> SetFields(params Expression<Func<T, object?>>[] fields)
+	{
+
+		foreach (var field in fields)
+		{
+			var fieldName = ExpressionToJsonFieldConverter.Convert(field);
+			_fields.Add(fieldName);
+		}
+
+		return this;
+	}
+	
+	public IgdbQueryBuilder<T> SetFields(string[] fields)
+	{
+
+		_fields.AddRange(fields);
+		
+		return this;
+	}
+
+
+	public IgdbQueryBuilder<T> AddAllFields(params Expression<Func<T, object?>>[] fields)
+	{
+		foreach (var field in fields)
+		{
+			var fieldName = ExpressionToJsonFieldConverter.Convert(field);
+			fieldName += ".*";
+			_fields.Add(fieldName);
+		}
+
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> SetExcludeFields(params Expression<Func<T, object?>>[] fields)
+	{
+		foreach (var field in fields)
+		{
+			var fieldName = ExpressionToJsonFieldConverter.Convert(field);
+			_exclude.Add(fieldName);
+		}
+
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> AddFilter(IFilterExpression filter)
+	{
+		_filters.Add(filter.Build());
+		return this;
+	}
+	
+	public IgdbQueryBuilder<T> AddFilter(FilterGroup filterGroup)
+	{
+		_filters.Add(filterGroup.Build());
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> SetLogicalOperator(LogicalOperator logicalOperator)
+	{
+		_logicalOperator = logicalOperator;
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> SetOrderBy(SortExpression sort)
+	{
+		_orderBy = sort.Build();
+
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> SetSearch(string search)
+	{
+		_search = search;
+
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> SetLimit(int limit)
+	{
+		if(limit > IgdbDefaults.IgdbMaxEntityLimit)
+			limit = IgdbDefaults.IgdbMaxEntityLimit;
+		
+		_limit = limit;
+
+		return this;
+	}
+
+	public IgdbQueryBuilder<T> SetOffset(int offset)
+	{
+		_offset = offset;
+		return this;
+	}
+	
+
+	public string Build()
+	{
+		var sb = new StringBuilder();
+		
+		if(_fields.Count > 0)
+			sb.AppendLine("fields " +  string.Join(",", _fields) + ";");
+		
+		if(_exclude.Count > 0)
+			sb.AppendLine("excludes " + string.Join(",", _exclude) + ";");
+
+		if (_filters.Count > 0)
+		{
+			var op = _logicalOperator switch
+			{
+				LogicalOperator.And => '&',
+				LogicalOperator.Or => '|',
+				_ => throw new ArgumentOutOfRangeException("Invalid LogicalOperator: " + _logicalOperator)
+			};
+			
+			sb.AppendLine("where " + string.Join($" {op} ", _filters) + ";");
+		}
+		
+		if(!string.IsNullOrEmpty(_orderBy))
+			sb.AppendLine("sort " + _orderBy + ";");
+		
+		if(!string.IsNullOrEmpty(_search))
+			sb.AppendLine("search \"" + _search + "\";");
+		
+		sb.AppendLine("limit " + _limit + ";");
+		
+		sb.AppendLine("offset " + _offset + ";");
+		
+		return sb.ToString();
+	}
+	
+}

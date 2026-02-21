@@ -1,24 +1,30 @@
-using API.Data.BaseDbEntities;
+using System.Linq.Expressions;
 using API.Data.Seeders;
 using API.Domain.Game.Models;
+using API.Domain.Game.Subdomain.GameScreenshot.Models;
+using API.Domain.Game.Subdomain.LanguageSupport.Models;
 using API.Domain.Storefront.Models;
 using API.Domain.StorefrontConnection.Models;
 using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.Detail.Models;
+using API.Domain.User.OwnedGames.Models;
 using API.Domain.User.Session;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using DbCommon.BaseContext;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Data;
 
 public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options)
-    : IdentityDbContext<ApplicationUser>(options)
+    : IdentityBaseDbContext<GameLibraryDbContext, ApplicationUser>(options)
 {
     public DbSet<UserDetail> UserDetails { get; set; }
     public DbSet<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; }
     public DbSet<Storefront> Storefronts { get; set; }
     public DbSet<StorefrontConnection> StorefrontLogins { get; set; }
     public DbSet<Game> Games { get; set; }
+    public DbSet<UserOwnedGameOnStorefront> UserOwnedGamesOnStorefronts { get; set; }
+    public DbSet<LanguageSupport> LanguageSupports { get; set; }
+    public DbSet<GameScreenshot> GameScreenshots { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -41,8 +47,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
             .HasOne(irt => irt.User)
             .WithMany(u => u.InvalidatedRefreshTokens)
             .HasForeignKey(irt => irt.UserId);
-
-
+        
         // StorefrontConnection -> ApplicationUser
         builder.Entity<StorefrontConnection>()
             .HasOne(storefrontConnection => storefrontConnection.User)
@@ -66,29 +71,48 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
         // Storefront data
         builder.Entity<Storefront>()
             .HasData(StorefrontSeeder.StorefrontSeed);
-    }
+        
+        // User -> Game -> Storefront
+        builder.Entity<UserOwnedGameOnStorefront>()
+            .HasIndex(x => new { x.UserId, x.GameId, x.StorefrontId })
+            .IsUnique();
+        
+        builder.Entity<UserOwnedGameOnStorefront>()
+            .HasOne(x => x.User)
+            .WithMany()
+            .HasForeignKey(x => x.UserId);
 
-    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
-    {
-        AddTimestamps();
-        return base.SaveChangesAsync(cancellationToken);
-    }
+        builder.Entity<UserOwnedGameOnStorefront>()
+            .HasOne(x => x.Game)
+            .WithMany()
+            .HasForeignKey(x => x.GameId);
 
-    private void AddTimestamps()
-    {
-        var entries = ChangeTracker.Entries()
-            .Where(e => e.Entity is BaseEntity && e.State is EntityState.Added or EntityState.Modified);
+        builder.Entity<UserOwnedGameOnStorefront>()
+            .HasOne(x => x.Storefront)
+            .WithMany()
+            .HasForeignKey(x => x.StorefrontId);
 
-        foreach (var entry in entries)
+        builder.Entity<LanguageSupport>(e =>
         {
-            var entity = (BaseEntity)entry.Entity;
+            e.HasKey(ls => ls.Id);
             
-            if (entry.State == EntityState.Added) 
-                entity.CreatedAt = DateTime.UtcNow;
-            
-            entity.UpdatedAt = DateTime.UtcNow;
-            entity.IsDeleted = false;
-            entity.DeletedAt = null;
-        }
+            e.HasOne(ls => ls.Game)
+                .WithMany(g => g.LanguageSupports)
+                .HasForeignKey(ls => ls.GameId);
+
+            e.Ignore(ls => ls.Language);
+            e.Ignore(ls => ls.LanguageSupportType);
+        });
+
+        builder.Entity<GameScreenshot>()
+            .HasOne(screenshot => screenshot.Game)
+            .WithMany(g => g.Screenshots)
+            .HasForeignKey(screenshot => screenshot.GameId);
+
+        builder.Entity<Game>(e =>
+        {
+            e.Ignore(g => g.Genres);
+            e.Ignore(g => g.Themes);
+        });
     }
 }
