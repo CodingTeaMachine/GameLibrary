@@ -29,7 +29,6 @@ public sealed class PostList : IEndpoint
 		ApplicationUser user = (await sessionService.GetCurrentUserAsync())!;
 		Storefront.Models.Storefront storefront = StorefrontSeeder.StorefrontSeed.First(sf => sf.UrlName == providerName);
 		
-		
 		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, storefront.Id);
 		
 		//TODO: Move to Mapper

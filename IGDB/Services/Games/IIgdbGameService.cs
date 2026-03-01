@@ -5,5 +5,5 @@ namespace IGDB.Services.Games;
 
 public interface IIgdbGameService
 {
-	public Task<GetGamesResult> GetGamesAsync(IEnumerable<long> gameIds); 
+	public Task<GetGamesResult> GetGamesAsync(List<string> outsideGameIds, long storefrontId); 
 }

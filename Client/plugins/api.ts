@@ -5,6 +5,12 @@ import { useUserStore } from "~/stores/UserStore";
 export default defineNuxtPlugin((nuxtApp) => {
 	const api = $fetch.create({
 		onRequest({ options }) {
+			// Forward cookies automatically during SSR
+			if (import.meta.server) {
+				const headers = useRequestHeaders(['cookie']);
+				options.headers.set('cookie', headers.cookie ?? '');
+			}
+
 			const accessToken = useCookie(CookieNames.AccessToken);
 			if (accessToken.value) {
 				options.headers.set('Authorization', `Bearer ${accessToken.value}`);

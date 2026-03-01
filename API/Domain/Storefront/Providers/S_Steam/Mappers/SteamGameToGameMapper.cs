@@ -1,16 +1,19 @@
+using API.Domain.Game.Models.Sync;
 using API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 
 namespace API.Domain.Storefront.Providers.S_Steam.Mappers;
 
 public static class SteamGameToGameMapper
 {
-	public static Game.Models.Game Map(SteamGameDto steamGameDto)
+	public static OutsideGameMapResult Map(SteamGameDto steamGameDto)
 	{
-		return new Game.Models.Game
+		var game =  new Game.Models.Game
 		{
 			Name = steamGameDto.Name!
 		};
+		
+		return new OutsideGameMapResult(game, steamGameDto.AppId.ToString());
 	}
 	
-	public static IEnumerable<Game.Models.Game> MapMany(IEnumerable<SteamGameDto> steamGamesDto) => steamGamesDto.Select(Map);
+	public static IEnumerable<OutsideGameMapResult> MapMany(IEnumerable<SteamGameDto> steamGamesDto) => steamGamesDto.Select(Map);
 }

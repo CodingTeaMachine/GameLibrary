@@ -21,26 +21,24 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 		"game.screenshots.image_id"
 	];
 	
-	public async Task<GetGamesResult> GetGamesAsync(IEnumerable<long> gameIds)
+	public async Task<GetGamesResult> GetGamesAsync(List<string> gameIds, long storefrontId)
 	{
-		var gameIdArray = gameIds as long[] ?? gameIds.ToArray();
 		var queryBuilders = new List<IIgdbQueryBuilder>();
 		
-		foreach (var steamGameIdChunk in gameIdArray.Chunk(IgdbDefaults.IgdbMaxEntityLimit))
+		foreach (var steamGameIdChunk in gameIds.Chunk(IgdbDefaults.IgdbMaxEntityLimit))
 		{
 			var igdbQueryBuilder = new IgdbQueryBuilder<ExternalGame>()
 				.SetFields(GameSyncFields)
-				.AddFilter(new ListFilter<ExternalGame, long>(eg => eg.Uid, QueryType.InOr, steamGameIdChunk))
-				.AddFilter(new ScalarFilter<ExternalGame, long>(eg => eg.ExternalGameSource, QueryType.Equal,
-					ExternalGameSourceConst.Steam.Id))
+				.AddFilter(new ListFilter<ExternalGame, string>(eg => eg.Uid, QueryType.InOr, steamGameIdChunk))
+				.AddFilter(new ScalarFilter<ExternalGame, long>(eg => eg.ExternalGameSource, QueryType.Equal, storefrontId))
 				.SetLimit(steamGameIdChunk.Length);
 
 			queryBuilders.AddRange(igdbQueryBuilder);
 		}
 		
 		List<ExternalGame> igdbResults = (await igdbClient.ChunkedQueryAsync<ExternalGame>(queryBuilders)).ToList();
-		IEnumerable<long> foundGameIds = igdbResults.Select(g => long.Parse(g.Uid!));
-		IEnumerable<long> notFoundGameIds = gameIdArray.Where(gId => !foundGameIds.Contains(gId));
+		IEnumerable<string> foundGameIds = igdbResults.Select(g => g.Uid!);
+		IEnumerable<string> notFoundGameIds = gameIds.Where(gId => !foundGameIds.Contains(gId));
 
 
 		return new GetGamesResult

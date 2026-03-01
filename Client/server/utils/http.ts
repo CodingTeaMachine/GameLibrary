@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { useRuntimeConfig } from "#imports";
 import { CookieNames } from "~/lib/constants/CookieNames";
-import {getCookie} from 'h3'
+import {getCookie, parseCookies} from 'h3'
 
 export type ApiError = {
 	message: string;
@@ -21,11 +21,19 @@ export function createHttp(event?: any) {
 	http.interceptors.request.use(config => {
 		// Only set headers if event is provided (server-side)
 		if (event) {
-			const accessToken = getCookie(event, CookieNames.AccessToken);
+			const cookies = parseCookies(event);
+			const accessToken = cookies[CookieNames.AccessToken];
+			
+			if(accessToken === undefined) {
+				console.log("no accessToken", { accessToken, url: config.url });
+			} else {
+				console.log("has accessToken", { accessToken, url: config.url });
+			}
+			
 			if (accessToken) {
 				config.headers.set("Authorization", `Bearer ${accessToken}`);
 			}
-		}
+		} 
 		
 		return config;
 	})

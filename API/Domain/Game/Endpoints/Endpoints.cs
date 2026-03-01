@@ -10,6 +10,5 @@ public class Endpoints : IEndpointProvider
 
 		groups.MapAuthorizedGroup()
 			.MapEndpoint<PostList>();
-
 	}
 }

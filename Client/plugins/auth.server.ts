@@ -2,12 +2,13 @@ import { parseCookies, setCookie } from 'h3';
 
 import { CookieNames } from "~/lib/constants/CookieNames";
 import { createHttp } from "~/server/utils/http";
+import type { TokenResponse } from "~/lib/domain/user/types/Login";
 
 export default defineNuxtPlugin(async (nuxtApp) => {
 	const event = nuxtApp.ssrContext?.event;
 	if (event === undefined) return;
+
 	
-	const http = createHttp(event);
 	const userStore = useUserStore();
 	const cookies = parseCookies(event);
 	
@@ -17,29 +18,34 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 	const accessToken = cookies[CookieNames.AccessToken];
 	if (!accessToken) {
 		try {
-			const response = await $fetch<{ accessToken: string, refreshToken: string }>(
-				"/api/auth/refresh",
-				{
-					method: 'POST',
-					headers: {
-						Cookie: `${CookieNames.RefreshToken}=${refreshToken}`
-					}
-				}
-			);
+			const http = createHttp(event);
+			const { data } = await http.post<TokenResponse>("refresh", { refreshToken });
 
-			console.log({response});
+			setCookie(event, CookieNames.AccessToken, data.AccessToken, {
+				httpOnly: true,
+				sameSite: 'strict',
+				path: '/',
+				expires: new Date(Date.now() + data.ExpiresIn * 1000)
+			});
 
-			setCookie(event, CookieNames.AccessToken, response.accessToken, { httpOnly: true, secure: true, sameSite: 'strict' });
-			setCookie(event, CookieNames.RefreshToken, response.refreshToken, { httpOnly: true, secure: true, sameSite: 'strict' });
+
+			setCookie(event, CookieNames.RefreshToken, data.RefreshToken, {
+				httpOnly: true,
+				sameSite: 'strict',
+				path: '/'
+			});
+
+
+			event.node.req.headers.cookie += `; ${CookieNames.AccessToken}=${data.AccessToken}`;
+			event.node.req.headers.cookie += `; ${CookieNames.RefreshToken}=${data.RefreshToken}`;
 		} catch {return;}
 	}
 
 	if (!userStore.isUserDataFetched) {
 		try {
+			const http = createHttp(event);
 			const user = await http.get('/api/session/user');
 			userStore.setUser(user.data);
-		} catch (error) {
-			console.log("session error", {error});
-		}
+		} catch {}
 	}
 });

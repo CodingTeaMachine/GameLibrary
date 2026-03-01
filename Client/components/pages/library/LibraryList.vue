@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { StorefrontName } from "~/lib/constants/Storefront";
-import type { Game } from "~/lib/domain/game/types/Game";
+import type { GameListResult } from "~/lib/domain/game/types/GameListResult";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
 import { useApi } from "#imports";
 import { Button } from "~/components/shadcn/ui/button";
@@ -14,16 +14,9 @@ type Props = {
 
 const props = defineProps<Props>();
 
-const gameList = ref<Game[]>([]);
-
 const {data: gamesFromApi} = useApi<ListGameResponse>(`/api/library/${props.storefront}/list`, {method: 'POST'});
 
-watch(gamesFromApi, (newValue: ListGameResponse) => {
-	if(newValue == undefined)
-		return;
-
-	gameList.value = newValue.Games;
-})
+const gameList = computed(() => (gamesFromApi.value as ListGameResponse)?.Games ?? []);
 
 async function syncGames() {
 	try {
@@ -43,8 +36,10 @@ async function syncGames() {
 			Sync games
 		</Button>
 		
+		<div>Total: {{gameList.length}}</div>
+		
 		<ul v-for="game in gameList" :key="game.Id">
-			<li>{{game.Name}}</li>
+			<li>{{game.Id}} {{game.Name}}</li>
 		</ul>
 	</ClientOnly>
 </template>

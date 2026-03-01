@@ -1,5 +1,5 @@
-import { type Game } from "./Game";
+import { type GameListResult } from "./GameListResult";
 
 export type ListGameResponse = {
-	Games: Game[];
+	Games: GameListResult[];
 }

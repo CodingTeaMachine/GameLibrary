@@ -2,10 +2,10 @@
 
 #nullable disable
 
-namespace API.Migrations
+namespace IGDB.Migrations
 {
     /// <inheritdoc />
-    public partial class UpdateGameGenresType : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

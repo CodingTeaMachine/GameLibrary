@@ -1,3 +1,4 @@
+using API.Domain.Game.Models.Sync;
 using IGDB.Models.IgdbEntities;
 using LanguageSupport = API.Domain.Game.Subdomain.LanguageSupport.Models.LanguageSupport;
 
@@ -5,7 +6,7 @@ namespace API.Domain.Game.Mappers;
 
 public static class IgdbExternalGameToGameMapper
 {
-	public static Models.Game Map(ExternalGame igdbGame)
+	public static OutsideGameMapResult Map(ExternalGame igdbGame)
 	{
 		var game =  new Models.Game()
 		{
@@ -34,8 +35,8 @@ public static class IgdbExternalGameToGameMapper
 				.ToList() ?? [];
 		}
 
-		return game;
+		return new OutsideGameMapResult(game, igdbGame.Uid!);
 	}
 	
-	public static IEnumerable<Models.Game> MapMany(IEnumerable<ExternalGame> igdbGames) => igdbGames.Select(Map);
+	public static IEnumerable<OutsideGameMapResult> MapMany(IEnumerable<ExternalGame> igdbGames) => igdbGames.Select(Map);
 }
