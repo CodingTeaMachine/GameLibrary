@@ -17,7 +17,9 @@ public sealed class PostList : IEndpoint
 
 	private sealed record Input(string ProviderName);
 	
-	private sealed record Output(IEnumerable<Models.Game> Games);
+	private sealed record Output(IEnumerable<GameListResult> Games);
+
+	private sealed record GameListResult(long Id, string Name, long StorefrontId); 
 	
 	private static async Task<Ok<Output>> Handle(
 		[FromRoute] string providerName, 
@@ -30,7 +32,12 @@ public sealed class PostList : IEndpoint
 		
 		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, storefront.Id);
 		
-		var output = new Output(Games: games.Select(ugos => ugos.Game));
+		//TODO: Move to Mapper
+		var output = new Output(Games: games.Select(ugos => new GameListResult(
+			Id: ugos.GameId, 
+			Name: ugos.Game.Name, 
+			StorefrontId: ugos.StorefrontId)
+		));
 		
 		return TypedResults.Ok(output);
 	}

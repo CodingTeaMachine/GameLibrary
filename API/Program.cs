@@ -56,7 +56,8 @@ builder.Services.AddOpenApi(options =>
         document.Info.Title = "Game Library API";
 
         document.Components ??= new();
-        document.Components.SecuritySchemes!.Add("AccessToken", new OpenApiSecurityScheme
+        document.Components.SecuritySchemes ??= new Dictionary<string,IOpenApiSecurityScheme>();
+        document.Components.SecuritySchemes.Add("AccessToken", new OpenApiSecurityScheme
         {
             Type = SecuritySchemeType.ApiKey,
             Name = "accessToken",
