@@ -2,6 +2,8 @@ import { isAxiosError, type AxiosError } from "axios";
 import { readValidatedBody } from "#imports";
 
 import { createHttp } from "~/server/utils/http";
+import { t } from '~/server/utils/I18n';
+
 import loginSchema from "~/server/utils/schemas/auth/LoginSchema";
 
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
@@ -35,9 +37,10 @@ export default defineEventHandler(async (event): Promise<void> => {
 	} catch (error) {
 		if (isAxiosError(error)) {
 			const axiosError = error as AxiosError<ApiError>;
+			
 			throw createError({
 				statusCode: axiosError.status,
-				statusMessage: axiosError.response?.data.message
+				statusMessage: getErrorMessageFromAxiosError(axiosError)
 			});
 		}
 		
@@ -48,3 +51,11 @@ export default defineEventHandler(async (event): Promise<void> => {
 	}
 
 });
+
+const getErrorMessageFromAxiosError = (error: AxiosError<ApiError>) => {
+	if (error.status === HTTPStatusCode.UNAUTHORIZED) {
+		return t.value("errors.pages.login.invalid_credentials");
+	}
+
+	return error.response?.data.message;
+}

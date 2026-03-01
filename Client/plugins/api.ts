@@ -13,8 +13,9 @@ export default defineNuxtPlugin((nuxtApp) => {
 			options.credentials = 'include';
 		},
 
-		async onResponseError({ response }) {
-			if (response.status === HTTPStatusCode.UNAUTHORIZED) {
+		async onResponseError({ request, response }) {
+			const url = typeof request === 'string' ? request : request.url;
+			if (response.status === HTTPStatusCode.UNAUTHORIZED && !url.includes('/api/auth')) {
 				await useUserStore().refresh();
 			}
 		},

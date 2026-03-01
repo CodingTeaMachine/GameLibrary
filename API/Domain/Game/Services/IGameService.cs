@@ -6,6 +6,5 @@ public interface IGameService
 {
 	public Task<IEnumerable<Models.Game>> ListAsync();
 	
-	public Task<IEnumerable<Models.Game>> CreateManyFromIgdbGamesAsync(IEnumerable<IgdbExternalGame> igdbGames);
-	public Task<IEnumerable<Models.Game>> CreateManyFromUnknownSource(IEnumerable<Models.Game> games);
+	public Task<IEnumerable<Models.Game>> CreateManyAsync(IEnumerable<Models.Game> games);
 }

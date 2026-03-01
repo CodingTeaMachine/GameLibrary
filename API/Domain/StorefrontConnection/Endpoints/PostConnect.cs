@@ -12,7 +12,7 @@ public sealed class PostConnect : IEndpoint
 		.MapPost("/connect", HandleAsync)
 		.WithSummary("Connects a storefront to the application");
 	
-	private sealed record Input(int StorefrontId, string Token);
+	private sealed record Input(long StorefrontId, string Token);
 	
 	private static async Task<Ok> HandleAsync(
 		[FromBody] Input request,

@@ -18,7 +18,7 @@ export const useUserStore = defineStore('user', () => {
 
 	async function refresh(): Promise<void> {
 		// using "api" here would result in infinite endpoint calling
-		await $fetch("/api/auth/refresh", { method: "GET" });
+		await $fetch("/api/auth/refresh", { method: "POST" });
 	}
 
 	async function logout() {
@@ -49,6 +49,10 @@ export const useUserStore = defineStore('user', () => {
 			userSession.value = null;
 		}
 	}
+	
+	function setUser(data: UserSession) {
+		userSession.value = data;
+	}
 
 	return {
 		userSession,
@@ -58,5 +62,6 @@ export const useUserStore = defineStore('user', () => {
 		login,
 		refresh,
 		logout,
+		setUser
 	};
 })

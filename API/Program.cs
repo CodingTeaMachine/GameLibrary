@@ -175,6 +175,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 
+    app.UseDeveloperExceptionPage();
+
     app.MapScalarApiReference(options =>
     {
         options

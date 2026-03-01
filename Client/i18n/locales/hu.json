@@ -86,6 +86,11 @@
 		"too_small": "A(z) {field} legalább {min} karakter hosszúnak kell lennie"
 	},
 	"errors": {
-		"unknown_error": "Ismeretlen hiba történt"
+		"unknown_error": "Ismeretlen hiba történt",
+		"pages": {
+			"login" : {
+				"invalid_credentials": "Érvénytelen e-mail cím vagy jelszó."
+			}
+		}
 	}
 }

@@ -86,6 +86,11 @@
 		"too_small": "The {field} must be at least {min} characters long"
 	},
 	"errors": {
-		"unknown_error": "An unknown error occured"
+		"unknown_error": "An unknown error occured",
+		"pages": {
+			"login" : {
+				"invalid_credentials": "Invalid email or password."
+			}
+		}
 	}
 }

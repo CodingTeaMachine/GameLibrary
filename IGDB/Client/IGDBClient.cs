@@ -16,7 +16,7 @@ public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
 
 	private readonly HttpClient _httpClient = new();
 
-	public async Task<List<TEntity>> QueryAsync<TEntity>(IIgdbQueryBuilder query) where TEntity : BaseIgdbEntity
+	public async Task<IEnumerable<TEntity>> QueryAsync<TEntity>(IIgdbQueryBuilder query) where TEntity : BaseIgdbEntity
 	{
 		var client = await GetClientAsync();
 		var endpoint = GetEndpoint<TEntity>();
@@ -34,7 +34,7 @@ public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
 		return result;
 	}
 
-	public async Task<List<TEntity>> ChunkedQueryAsync<TEntity>(List<IIgdbQueryBuilder> queries) where TEntity : BaseIgdbEntity
+	public async Task<IEnumerable<TEntity>> ChunkedQueryAsync<TEntity>(IEnumerable<IIgdbQueryBuilder> queries) where TEntity : BaseIgdbEntity
 	{
 		var client = await GetClientAsync();
 		var endpoint = "multiquery";
@@ -42,10 +42,11 @@ public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
 
 		var contentStringBuilder = new StringBuilder();
 
-		for (int i = 0; i < queries.Count; i++)
+		var igdbQueryBuilders = queries as IIgdbQueryBuilder[] ?? queries.ToArray();
+		for (int i = 0; i < igdbQueryBuilders.Count(); i++)
 		{
 			contentStringBuilder.AppendLine($"query {endpointForEntity} \"{nameof(TEntity)} chunk {i}\" " + "{");
-			contentStringBuilder.Append(queries[i].Build());
+			contentStringBuilder.Append(igdbQueryBuilders[i].Build());
 			contentStringBuilder.Append("};");
 		}
 		

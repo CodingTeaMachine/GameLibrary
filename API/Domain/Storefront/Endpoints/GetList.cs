@@ -10,7 +10,7 @@ public sealed class GetList : IEndpoint
 	public static void Map(IEndpointRouteBuilder app) => app
 		.MapGet("/list", HandleAsync);
 
-	private sealed record Output(int Id, string Name);
+	private sealed record Output(long Id, string Name);
 
 	private static async Task<Ok<List<Output>>> HandleAsync(
 		[FromServices] IStorefrontService service	

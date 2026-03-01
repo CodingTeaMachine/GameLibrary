@@ -12,7 +12,7 @@ export default defineEventHandler(async (event): Promise<void> => {
 	if(steamId == null) {
 		throw createError({
 			statusCode: 400,
-			statusMessage: "An error occured during login.",
+			statusMessage: "An error occured during login.", // TODO: i18n
 		})
 	}
 	

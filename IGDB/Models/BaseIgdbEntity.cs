@@ -5,7 +5,7 @@ namespace IGDB.Models;
 public abstract class BaseIgdbEntity 
 {
 	[JsonPropertyName("id")]
-	public ulong Id { get; set; }
+	public long Id { get; set; }
 	
 	[JsonPropertyName("checksum")]
 	public string? Checksum { get; set; }

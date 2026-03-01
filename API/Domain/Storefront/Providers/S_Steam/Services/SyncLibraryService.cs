@@ -1,109 +1,82 @@
+using API.Domain.Game.Mappers;
 using API.Domain.Game.Services;
+using API.Domain.Game.Subdomain.GameOnStorefront.Services;
+using API.Domain.Storefront.Providers.S_Steam.Mappers;
 using API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 using API.Domain.Storefront.Providers.S_Steam.Services.SteamAPI;
 using API.Domain.Storefront.Services;
-using API.Domain.User.ApplicationUser.Models;
-using API.Domain.User.OwnedGames.Models;
 using API.Domain.User.OwnedGames.Services;
 using API.Domain.User.Session.Services;
-using IGDB.Client;
-using IGDB.Client.Filters;
-using IGDB.Models.ConstantTables;
-using IgdbExternalGame = IGDB.Models.IgdbEntities.ExternalGame;
+using IGDB.Services.Games;
 
 namespace API.Domain.Storefront.Providers.S_Steam.Services;
 
 public class SyncLibraryService(
 	ISessionService sessionService,
 	ISteamApiService steamApiService,
+	IIgdbGameService igdbGameService,
 	IGameService gameService,
+	IGameOnStorefrontService gameOnStorefrontService,
 	IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
-	IIgdbClient igdbClient
+	ILogger<SyncLibraryService> logger
 ) : ISyncLibraryService
 {
-	private readonly string[] _gameSyncFields =
-	[
-		"uid",
-		"game.name", "game.first_release_date", "game.slug", "game.storyline", "game.summary",
-		"game.game_type.id",
-		"game.cover.image_id",
-		"game.genres.id",
-		"game.language_supports.language.id", "game.language_supports.language_support_type.id",
-		"game.themes.id",
-		"game.screenshots.image_id"
-	];
-
 	public async Task SyncAsync()
 	{
+		// Storefront connection is checked at this point
 		var storefrontConnection = await sessionService.GetStorefrontConnectionAsync(Storefronts.Steam);
 
 		/*
-		 TODO: i18n
-		 TODO: Move to middleware
-		 TODO: Skip already synced games
-		 TODO: Save steam IDs when syncing
+		 TODO: Create sync event in db (should happen outside this function)
 		 */
-		if (storefrontConnection == null)
-			throw new UnauthorizedAccessException("User is not logged into the storefront!");
 
+		logger.LogDebug("Requesting games from steam");
 		GetOwnedGamesOutput steamGames = await steamApiService.GetOwnedGamesAsync(new GetOwnedGamesInput
-			{ SteamId = storefrontConnection.Token, IncludePlayedFreeGames = false, IncludeAppInfo = true });
+			{ SteamId = storefrontConnection!.Token, IncludePlayedFreeGames = false, IncludeAppInfo = true });
 
 		if (steamGames.GameCount == 0)
+		{
+			logger.LogDebug("No games found on Steam");
 			return;
-
-		var steamGameIdChunks = steamGames
-			.Games
-			.Select(g => g.AppId)
-			.Chunk(IgdbDefaults.IgdbMaxEntityLimit);
-
-		var queryBuilders = new List<IIgdbQueryBuilder>();
-
-		foreach (var steamGameIdChunk in steamGameIdChunks)
-		{
-			var igdbQueryBuilder = new IgdbQueryBuilder<IgdbExternalGame>();
-			igdbQueryBuilder = igdbQueryBuilder
-				.SetFields(_gameSyncFields)
-				.AddFilter(new ListFilter<IgdbExternalGame, int>(eg => eg.Uid, QueryType.InOr, steamGameIdChunk))
-				.AddFilter(new ScalarFilter<IgdbExternalGame, ulong>(eg => eg.ExternalGameSource, QueryType.Equal,
-					ExternalGameSourceConst.Steam.Id))
-				.SetLimit(steamGameIdChunk.Length);
-
-			queryBuilders.AddRange(igdbQueryBuilder);
 		}
 
-		var igdbResults = await igdbClient.ChunkedQueryAsync<IgdbExternalGame>(queryBuilders);
-		
-		var savedGames = new List<Game.Models.Game>();
-		
-		var igdbSavedGames= await gameService.CreateManyFromIgdbGamesAsync(igdbResults);
-		
-		savedGames.AddRange(igdbSavedGames);
-		
+		var steamGameIds = steamGames.Games.Select(g => g.AppId.ToString()).ToList();
+		var localGamesOnSteam = await gameOnStorefrontService.GetLocalGamesFromOutsideGameIdListAsync(steamGameIds);
+		var localGameIds = localGamesOnSteam.Select(g => g.GameId);
 
-		if (igdbResults.Count != steamGames.GameCount)
+		var steamGameIdsToSearch =
+			(await userOwnedGameOnStorefrontService.FilterGamesSavedToUserAsync(
+				localGameIds,
+				storefrontConnection.UserId,
+				Storefronts.Steam
+			)).ToList();
+		
+		logger.LogDebug("We already had {Count} games saved from Steam. Requesting {NewGameCount} new games.", steamGameIds.Count - steamGameIdsToSearch.Count, steamGameIdsToSearch.Count);
+		
+		logger.LogDebug("Requesting games from igdb");
+		var igdbResults = await igdbGameService.GetGamesAsync(steamGameIdsToSearch);
+
+		List<Game.Models.Game> gamesToSave = IgdbExternalGameToGameMapper.MapMany(igdbResults.FoundGames).ToList();
+
+		if (igdbResults.NotFoundGameIds.Any())
 		{
-			var foundGames = igdbResults.Select(g => ulong.Parse(g.Uid!));
-			IEnumerable<SteamGameDto> gamesNotFoundInIgdb = steamGames.Games.Where(g => !foundGames.Contains((ulong)g.AppId));
+			List<SteamGameDto> steamGamesNotFoundInIgdb =
+				steamGames.Games.Where(g => !igdbResults.NotFoundGameIds.Contains(g.AppId)).ToList();
+			
+			logger.LogDebug("We found {Count} games on Steam that are not in IGDB. Saving them.", steamGamesNotFoundInIgdb.Count);
 
-			IEnumerable<Game.Models.Game> gamesToSave = gamesNotFoundInIgdb.Select(g => new Game.Models.Game
-			{
-				Name = g.Name!
-			});
-
-			var steamGamesWithoutIgdbRecord = await gameService.CreateManyFromUnknownSource(gamesToSave);
-			savedGames.AddRange(steamGamesWithoutIgdbRecord);
+			gamesToSave.AddRange(SteamGameToGameMapper.MapMany(steamGamesNotFoundInIgdb));
 		}
 
-		ApplicationUser currentUser = (await sessionService.GetCurrentUserAsync())!;
+		List<Game.Models.Game> savedGames = (await gameService.CreateManyAsync(gamesToSave)).ToList();
+		logger.LogDebug("Saved {Count} games", savedGames.Count);
 
-		IEnumerable<UserOwnedGameOnStorefront> userOwnedGameOnStorefront = savedGames.Select(sg => new UserOwnedGameOnStorefront
-		{
-			UserId = currentUser.Id,
-			GameId = sg.Id,
-			StorefrontId = Storefronts.Steam
-		});
-		
-		await userOwnedGameOnStorefrontService.CreateManyAsync(userOwnedGameOnStorefront);
+		Dictionary<string, long> steamGameIdToGameIdMap =
+			SteamGameIdToGameIdMapper.MapMany(steamGames.Games, savedGames);
+		logger.LogDebug("Saving games to Steam storefront");
+		await gameOnStorefrontService.SaveGamesToStorefrontAsync(steamGameIdToGameIdMap, Storefronts.Steam);
+
+		logger.LogDebug("Saving games to user");
+		await userOwnedGameOnStorefrontService.SaveToCurrentUserAsync(savedGames, Storefronts.Steam);
 	}
 }

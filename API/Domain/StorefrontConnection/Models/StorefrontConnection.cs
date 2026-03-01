@@ -17,7 +17,7 @@ public class StorefrontConnection : BaseEntity
     [ForeignKey(nameof(UserId))]
     public ApplicationUser User { get; set; } = null!;
 
-    public int StorefrontId { get; set; }
+    public long StorefrontId { get; set; }
 
     [ForeignKey(nameof(StorefrontId))]
     public Storefront.Models.Storefront Storefront { get; set; } = null!;

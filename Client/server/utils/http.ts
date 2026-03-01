@@ -1,6 +1,7 @@
 import axios from 'axios'
-import { getCookie, useRuntimeConfig } from "#imports";
+import { useRuntimeConfig } from "#imports";
 import { CookieNames } from "~/lib/constants/CookieNames";
+import {getCookie} from 'h3'
 
 export type ApiError = {
 	message: string;
@@ -28,6 +29,23 @@ export function createHttp(event?: any) {
 		
 		return config;
 	})
+
+	http.interceptors.response.use(
+		response => response,
+		async error => {
+			const originalRequest = error.config;
+			if (error.response?.status === 401 && !originalRequest._retry) {
+				originalRequest._retry = true;
+				try {
+					await axios.post('/api/auth/refresh', {}, { withCredentials: true });
+					return http(originalRequest);
+				} catch {
+					// refresh failed, redirect to login
+				}
+			}
+			return Promise.reject(error);
+		}
+	);
 
 	return http;
 }

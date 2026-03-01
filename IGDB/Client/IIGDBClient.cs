@@ -4,7 +4,7 @@ namespace IGDB.Client;
 
 public interface IIgdbClient
 {
-	public Task<List<TEntity>> QueryAsync<TEntity>(IIgdbQueryBuilder query) where TEntity : BaseIgdbEntity;
+	public Task<IEnumerable<TEntity>> QueryAsync<TEntity>(IIgdbQueryBuilder query) where TEntity : BaseIgdbEntity;
 
-	public Task<List<TEntity>> ChunkedQueryAsync<TEntity>(List<IIgdbQueryBuilder> queries) where TEntity : BaseIgdbEntity;
+	public Task<IEnumerable<TEntity>> ChunkedQueryAsync<TEntity>(IEnumerable<IIgdbQueryBuilder> queries) where TEntity : BaseIgdbEntity;
 }

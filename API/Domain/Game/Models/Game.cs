@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using API.Domain.Game.Subdomain.GameOnStorefront.Models;
 using API.Domain.Game.Subdomain.GameScreenshot.Models;
 using DbCommon.BaseModels;
 using IGDB.Models.ConstantTables;
@@ -24,19 +25,24 @@ public class Game : BaseEntity
 	[Column(TypeName = "text")]
 	public string? Summary { get; set; }
 	
-	public ulong[] GenreIds { get; set; } = [];
+	public long[] GenreIds { get; set; } = [];
+	
+	[NotMapped]
 	public List<Genre> Genres => GenreConst.All.Where(g => GenreIds.Contains(g.Id)).ToList();
 	
-	public ulong? GameTypeId { get; set; }
+	public long? GameTypeId { get; set; }
+	
+	[NotMapped]
 	public GameType? GameType => GameTypeConst.All.FirstOrDefault(gt => gt.Id == GameTypeId);
 	
 	[MaxLength(64)]
 	public string? CoverId { get; set; }
-	
 	public List<LanguageSupport> LanguageSupports { get; set; } = [];
 	
-	public ulong[] ThemeIds { get; set; } = [];
+	public long[] ThemeIds { get; set; } = [];
 	public IEnumerable<Theme> Themes => ThemeConst.All.Where(t => ThemeIds.Contains(t.Id));
 	
-	public IEnumerable<GameScreenshot> Screenshots { get; set; } = [];
+	public ICollection<GameScreenshot> Screenshots { get; set; } = [];
+	
+	public ICollection<GameOnStorefront> GameOnStorefronts { get; set; } = [];
 }

@@ -5,7 +5,7 @@ namespace API.Domain.Game.Subdomain.GameScreenshot.Models;
 
 public class GameScreenshot : BaseEntity
 {
-	public int GameId { get; set; }
+	public long GameId { get; set; }
 	public Game.Models.Game Game { get; set; } = null!;
 
 	[MaxLength(64)]

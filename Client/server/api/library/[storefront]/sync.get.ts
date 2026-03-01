@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
 	if(requestParams.success === false) {
 		return sendError(event, useGenericErrorHandler({
 			statusCode: HTTPStatusCode.BAD_REQUEST,
-			statusMessage: "Unsupported storefront: " + (requestParams.error.issues[0].input as string ?? "unknown"), // TODO: i18n support
+			statusMessage: "Unsupported storefront: " + (requestParams.error.issues[0].input as string ?? "unknown"), // TODO: i18n
 		}));
 	}
 

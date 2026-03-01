@@ -2,6 +2,6 @@ namespace API.Domain.Storefront;
 
 public static class Storefronts
 {
-    public const int All = 0;
-    public const int Steam = 1;
+    public const long All = 0;
+    public const long Steam = 1;
 }

@@ -5,7 +5,7 @@ namespace API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 public sealed class SteamGameDto
 {
 	[JsonPropertyName("appid")]
-	public int AppId { get; init; }
+	public long AppId { get; init; }
 	
 	[JsonPropertyName("name")]
 	public string? Name { get; init; }

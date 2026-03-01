@@ -12,7 +12,7 @@ export default defineEventHandler(async (event): Promise<void> => {
 	if(refreshToken === undefined) {
 		throw createError({
 			statusCode: HTTPStatusCode.BAD_REQUEST,
-			statusMessage: "Refresh token not set on request",
+			statusMessage: "Refresh token not set on request", //TODO: i18n
 		});
 	}
 	
