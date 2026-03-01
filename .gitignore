@@ -9,3 +9,5 @@ riderModule.iml
 
 API/bin\\Debug/
 API/obj/*
+
+**/bin\\Debug/
