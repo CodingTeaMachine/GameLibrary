@@ -7,6 +7,6 @@ public static class StorefrontToDtoConverter
 {
     public static StorefrontResponseDto Convert(Storefront storefront)
     {
-        return new StorefrontResponseDto(storefront.Id, storefront.Name);
+        return new StorefrontResponseDto(storefront.Id, storefront.Name, storefront.UrlName);
     }
 }

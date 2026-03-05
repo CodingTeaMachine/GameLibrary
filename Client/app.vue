@@ -32,7 +32,7 @@ setupZodValidationLocaleClient($i18n.t);
 				</div>
 			</header>
 
-			<div class="min-h-[calc(100svh-5rem)]">
+			<div class="min-h-[calc(100svh-5rem)] px-5">
 				<NuxtPage/>
 			</div>
 		</SidebarInset>

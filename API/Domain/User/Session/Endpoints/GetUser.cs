@@ -29,17 +29,17 @@ public sealed class GetUser : IEndpoint
 	{
 		try
 		{
-			var getServiceResponse = await getUserService.Handle();
+			var user = await getUserService.Handle();
 
 			return TypedResults.Ok(new Output
 			(
-				UserId: getServiceResponse.UserId,
-				FirstName: getServiceResponse.FirstName,
-				LastName: getServiceResponse.LastName,
-				UserName: getServiceResponse.UserName,
-				Email: getServiceResponse.Email,
-				Avatar: getServiceResponse.Avatar,
-				ConnectedStorefronts: getServiceResponse.ConnectedStorefronts
+				UserId: user.UserId,
+				FirstName: user.FirstName,
+				LastName: user.LastName,
+				UserName: user.UserName,
+				Email: user.Email,
+				Avatar: user.Avatar,
+				ConnectedStorefronts: user.ConnectedStorefronts
 			));
 		}
 		catch (UnauthorizedAccessException)

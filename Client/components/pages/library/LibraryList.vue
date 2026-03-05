@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { StorefrontName } from "~/lib/constants/Storefront";
-import type { GameListResult } from "~/lib/domain/game/types/GameListResult";
+import { Storefront, type StorefrontName } from "~/lib/constants/Storefront";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
 import { useApi } from "#imports";
-import { Button } from "~/components/shadcn/ui/button";
-import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
+import SyncGamesButton from "~/components/pages/library/SyncGamesButton.vue";
+import { storefrontSidebarMenuOptions } from "~/lib/constants/pages/Library/StorefrontMenuOptions";
 
-const { $i18n, $api } = useNuxtApp();
+//TOD: i18n
+const { $i18n } = useNuxtApp();
 
 type Props = {
 	storefront: StorefrontName
@@ -14,32 +14,37 @@ type Props = {
 
 const props = defineProps<Props>();
 
-const {data: gamesFromApi} = useApi<ListGameResponse>(`/api/library/${props.storefront}/list`, {method: 'POST'});
+const {
+	data: gamesFromApi,
+	refresh: refreshGameList
+} = useApi<ListGameResponse>(`/api/library/${ props.storefront }/list`, { method: "POST" });
 
 const gameList = computed(() => (gamesFromApi.value as ListGameResponse)?.Games ?? []);
 
-async function syncGames() {
-	try {
-		await $api(`/api/library/${props.storefront}/sync`, {method: "GET"});
-	} catch (error) {
-		useGenericErrorHandler().handleError(error);
+const currentStorefrontPage = computed(() => storefrontSidebarMenuOptions.find(s => s.url.endsWith(props.storefront)) ?? { meta: { StorefrontId: Storefront.All }});
+
+const reloadGameList = (storefrontId: number) => {
+	if(currentStorefrontPage.value.meta!.StorefrontId === storefrontId ) {
+		refreshGameList();
 	}
-}
+};
 
 </script>
 
 <template>
 	<ClientOnly>
-		<div> Currently on: {{ storefront }}</div>
 		
-		<Button @click="syncGames">
-			Sync games
-		</Button>
+		<div class="flex flex-col gap-4">
+			
+			<SyncGamesButton @reloadList="reloadGameList"/>
+			
+			<div>Total: {{ gameList.length }}</div>
+
+			<ul v-for="game in gameList" :key="game.Id">
+				<li>{{ game.Id }} {{ game.Name }}</li>
+			</ul>
+		</div>
 		
-		<div>Total: {{gameList.length}}</div>
-		
-		<ul v-for="game in gameList" :key="game.Id">
-			<li>{{game.Id}} {{game.Name}}</li>
-		</ul>
+
 	</ClientOnly>
 </template>
