@@ -8,9 +8,6 @@ using API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 using API.Domain.Storefront.Providers.S_Steam.Services.SteamAPI;
 using API.Domain.Storefront.Services;
 using API.Domain.User.OwnedGames.Services;
-using API.Domain.User.Session.Services;
-using API.Domain.User.SyncLibraryEvent.Models;
-using API.Domain.User.SyncLibraryEvent.Services;
 using IGDB.Models.ConstantTables;
 using IGDB.Services.Games;
 

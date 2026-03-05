@@ -7,5 +7,6 @@ public class SyncLibraryEventService(GameLibraryDbContext dbContext) : ISyncLibr
 	public async Task CreateAsync(Models.SyncLibraryEvent syncLibraryEvent)
 	{
 		await dbContext.SyncLibraryEvents.AddAsync(syncLibraryEvent);
+		await dbContext.SaveChangesAsync();
 	}
 }
