@@ -2,5 +2,5 @@ namespace API.Domain.Storefront.Services;
 
 public interface ISyncLibraryService
 {
-	public Task SyncAsync();
+	public Task SyncAsync(string authToken);
 }

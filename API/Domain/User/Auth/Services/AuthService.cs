@@ -1,6 +1,5 @@
 using API.Data;
 using API.Domain.User.Auth.Models.Dto;
-using API.Domain.User.Detail;
 using API.Domain.User.Detail.Models.Dto;
 using API.Domain.User.Detail.Services;
 using API.Exceptions.HttpError;
@@ -49,8 +48,8 @@ public class AuthService(
         {
             var userDetail = await userDetailService.CreateAsync(userDetailToCreate);
 
-            user.UserDetailId = userDetail.Id;
-
+            userDetail.UserId = user.Id;
+            
             await dbContext.SaveChangesAsync();
             await transaction.CommitAsync();
         }

@@ -48,5 +48,9 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 			NotFoundGameIds = notFoundGameIds
 		};
 	}
-	
+
+	public Task<string> GetCoverImageAsync(string gameId)
+	{
+		throw new NotImplementedException();
+	}
 }

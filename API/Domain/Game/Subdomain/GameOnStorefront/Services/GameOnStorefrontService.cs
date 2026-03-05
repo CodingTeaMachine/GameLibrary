@@ -1,11 +1,10 @@
 using API.Data;
-using DbCommon.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Domain.Game.Subdomain.GameOnStorefront.Services;
 
 public class GameOnStorefrontService
-	(GenericRepository<Models.GameOnStorefront, GameLibraryDbContext> repository, GameLibraryDbContext dbContext)
+	(GameLibraryDbContext dbContext)
 	: IGameOnStorefrontService
 {
 	public async Task SaveGamesToStorefrontAsync(Dictionary<string, long> gameIdMap, long storefrontId)
@@ -20,12 +19,14 @@ public class GameOnStorefrontService
 					StorefrontId = storefrontId
 				}).ToList();
 
-		await repository.InsertManyAsync(gamesOnStoreFrontToSave);
+		await dbContext.GameOnStorefronts.AddRangeAsync(gamesOnStoreFrontToSave);
 	}
 
 	public async Task<IEnumerable<Models.GameOnStorefront>> GetLocalGamesFromOutsideGameIdListAsync(IEnumerable<string> outsideGameIds)
 	{
-		return await repository.ListAsync(filter: gos => outsideGameIds.Contains(gos.OutsideGameId));
+		return await dbContext.GameOnStorefronts
+			.Where(gos => outsideGameIds.Contains(gos.OutsideGameId))
+			.ToListAsync();
 	}
 
 	public async Task<IEnumerable<string>> FilterAlreadySyncedOutsiderGameIdsAsync(List<string> outsideGameIds, long storefrontId)

@@ -3,6 +3,7 @@ using API.Data.Seeders;
 using API.Domain.Game.Models;
 using API.Domain.Game.Subdomain.GameOnStorefront.Models;
 using API.Domain.Game.Subdomain.GameScreenshot.Models;
+using API.Domain.Game.Subdomain.GameSource.Models;
 using API.Domain.Game.Subdomain.LanguageSupport.Models;
 using API.Domain.Storefront.Models;
 using API.Domain.StorefrontConnection.Models;
@@ -10,6 +11,7 @@ using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.Detail.Models;
 using API.Domain.User.OwnedGames.Models;
 using API.Domain.User.Session;
+using API.Domain.User.SyncLibraryEvent.Models;
 using DbCommon.BaseContext;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,24 +29,20 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 	public DbSet<LanguageSupport> LanguageSupports { get; set; }
 	public DbSet<GameScreenshot> GameScreenshots { get; set; }
 	public DbSet<GameOnStorefront> GameOnStorefronts { get; set; }
-	
-	
-	//TODO: Split configuration by domain
+	public DbSet<GameSource> GameSources { get; set; }
+	public DbSet<SyncLibraryEvent> SyncLibraryEvents { get; set; }
+
+
 	protected override void OnModelCreating(ModelBuilder builder)
 	{
 		base.OnModelCreating(builder);
 
-		// UserDetail - ApplicationUser
+		// UserDetail -> ApplicationUser (dependent holds FK, configured once)
 		builder.Entity<UserDetail>()
 			.HasOne(ud => ud.User)
 			.WithOne(u => u.UserDetail)
-			.HasForeignKey<UserDetail>(ud => ud.UserId);
-
-		// ApplicationUser - UserDetail
-		builder.Entity<ApplicationUser>()
-			.HasOne(u => u.UserDetail)
-			.WithOne(u => u.User)
-			.HasForeignKey<ApplicationUser>(u => u.UserDetailId);
+			.HasForeignKey<UserDetail>(ud => ud.UserId)
+			.OnDelete(DeleteBehavior.Cascade);
 
 		// InvalidatedRefreshToken -> ApplicationUser
 		builder.Entity<InvalidatedRefreshToken>()
@@ -52,54 +50,35 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			.WithMany(u => u.InvalidatedRefreshTokens)
 			.HasForeignKey(irt => irt.UserId);
 
-		// StorefrontConnection -> ApplicationUser
-		builder.Entity<StorefrontConnection>()
-			.HasOne(storefrontConnection => storefrontConnection.User)
-			.WithMany(u => u.StorefrontConnections)
-			.HasForeignKey(storefrontConnection => storefrontConnection.UserId);
+		// StorefrontConnection -> ApplicationUser + Storefront
+		builder.Entity<StorefrontConnection>(e =>
+		{
+			e.HasOne(sc => sc.User)
+				.WithMany(u => u.StorefrontConnections)
+				.HasForeignKey(sc => sc.UserId);
 
-		// StorefrontConnection -> Storefront
-		builder.Entity<StorefrontConnection>()
-			.HasOne(storefrontConnection => storefrontConnection.Storefront)
-			.WithMany(storefront => storefront.StorefrontConnections)
-			.HasForeignKey(storefrontConnection => storefrontConnection.StorefrontId);
+			e.HasOne(sc => sc.Storefront)
+				.WithMany(s => s.StorefrontConnections)
+				.HasForeignKey(sc => sc.StorefrontId);
+		});
 
-		builder.Entity<Storefront>()
-			.Property(storefront => storefront.CreatedAt)
-			.HasDefaultValueSql("CURRENT_TIMESTAMP");
-
-		builder.Entity<Storefront>()
-			.Property(storefront => storefront.UpdatedAt)
-			.HasDefaultValueSql("CURRENT_TIMESTAMP");
-
-		// Storefront data
+		// Storefront seed data
 		builder.Entity<Storefront>()
 			.HasData(StorefrontSeeder.StorefrontSeed);
 
-		// User -> Game -> Storefront
-		builder.Entity<UserOwnedGameOnStorefront>()
-			.HasIndex(x => new { x.UserId, x.GameId, x.StorefrontId })
-			.IsUnique();
+		// UserOwnedGameOnStorefront -> User, Game, Storefront
+		builder.Entity<UserOwnedGameOnStorefront>(e =>
+		{
+			e.HasIndex(x => new { x.UserId, x.GameId, x.StorefrontId }).IsUnique();
 
-		builder.Entity<UserOwnedGameOnStorefront>()
-			.HasOne(x => x.User)
-			.WithMany()
-			.HasForeignKey(x => x.UserId);
+			e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId);
+			e.HasOne(x => x.Game).WithMany().HasForeignKey(x => x.GameId);
+			e.HasOne(x => x.Storefront).WithMany().HasForeignKey(x => x.StorefrontId);
+		});
 
-		builder.Entity<UserOwnedGameOnStorefront>()
-			.HasOne(x => x.Game)
-			.WithMany()
-			.HasForeignKey(x => x.GameId);
-
-		builder.Entity<UserOwnedGameOnStorefront>()
-			.HasOne(x => x.Storefront)
-			.WithMany()
-			.HasForeignKey(x => x.StorefrontId);
-
+		// LanguageSupport -> Game
 		builder.Entity<LanguageSupport>(e =>
 		{
-			e.HasKey(ls => ls.Id);
-
 			e.HasOne(ls => ls.Game)
 				.WithMany(g => g.LanguageSupports)
 				.HasForeignKey(ls => ls.GameId);
@@ -108,27 +87,56 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			e.Ignore(ls => ls.LanguageSupportType);
 		});
 
+		// GameScreenshot -> Game
 		builder.Entity<GameScreenshot>()
-			.HasOne(screenshot => screenshot.Game)
+			.HasOne(gs => gs.Game)
 			.WithMany(g => g.Screenshots)
-			.HasForeignKey(screenshot => screenshot.GameId);
+			.HasForeignKey(gs => gs.GameId);
 
+		// Game ignores
 		builder.Entity<Game>(e =>
 		{
 			e.Ignore(g => g.Genres);
 			e.Ignore(g => g.Themes);
 		});
 
+		// GameOnStorefront -> Game + Storefront
 		builder.Entity<GameOnStorefront>(e =>
 		{
 			e.HasOne(go => go.Game)
-				.WithMany(g => g.GameOnStorefronts);
+				.WithMany(g => g.GameOnStorefronts)
+				.HasForeignKey(go => go.GameId);
 
 			e.HasOne(go => go.Storefront)
-				.WithMany(s => s.GameOnStorefronts);
+				.WithMany(s => s.GameOnStorefronts)
+				.HasForeignKey(go => go.StorefrontId);
 
-			e.HasIndex(go => new { go.OutsideGameId, go.GameId, go.StorefrontId })
-				.IsUnique();
+			e.HasIndex(go => new { go.OutsideGameId, go.GameId, go.StorefrontId }).IsUnique();
+		});
+
+		// GameSource -> Game (1-1, cascade) + Storefront
+		builder.Entity<GameSource>(e =>
+		{
+			e.HasOne(gs => gs.Game)
+				.WithOne(g => g.GameSource)
+				.HasForeignKey<GameSource>(gs => gs.GameId)
+				.OnDelete(DeleteBehavior.Cascade);
+
+			e.HasOne(gs => gs.Storefront)
+				.WithMany(s => s.GamesFromStorefront)
+				.HasForeignKey(gs => gs.StorefrontId);
+		});
+
+		builder.Entity<SyncLibraryEvent>(e =>
+		{
+			e.HasOne(sle => sle.User)
+				.WithMany(u => u.SyncLibraryEvents)
+				.HasForeignKey(sle => sle.UserId)
+				.OnDelete(DeleteBehavior.Cascade);
+
+			e.HasOne(sle => sle.Storefront)
+				.WithMany(s => s.SyncLibraryEvents)
+				.HasForeignKey(sle => sle.StorefrontId);
 		});
 	}
 }

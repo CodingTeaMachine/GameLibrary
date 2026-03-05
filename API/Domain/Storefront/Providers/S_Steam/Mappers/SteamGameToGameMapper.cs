@@ -1,4 +1,5 @@
 using API.Domain.Game.Models.Sync;
+using API.Domain.Game.Subdomain.GameSource.Models;
 using API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 
 namespace API.Domain.Storefront.Providers.S_Steam.Mappers;
@@ -9,7 +10,12 @@ public static class SteamGameToGameMapper
 	{
 		var game =  new Game.Models.Game
 		{
-			Name = steamGameDto.Name!
+			Name = steamGameDto.Name!,
+			GameSource = new GameSource
+			{
+				SourceType = GameSourceType.StorefrontSync,
+				StorefrontId = Storefronts.Steam,
+			}
 		};
 		
 		return new OutsideGameMapResult(game, steamGameDto.AppId.ToString());

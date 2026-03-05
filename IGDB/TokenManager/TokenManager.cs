@@ -1,18 +1,18 @@
-using DbCommon.Repositories;
 using DotNetEnv;
 using IGDB.Database;
 using IGDB.Models.Auth;
 using IGDB.Services.Auth;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace IGDB.TokenManager;
 
-public class TokenManager(GenericRepository<IgdbToken, IgdbDbContext> tokenRepository, IIgdbAuthService authService, ILogger<TokenManager> logger)
+public class TokenManager(IgdbDbContext dbContext, IIgdbAuthService authService, ILogger<TokenManager> logger)
 	: ITokenManager
 {
 	public async Task<string> GetTokenAsync()
 	{
-		var activeToken = await tokenRepository.FirstAsync(t => t.ExpiresAt > DateTime.UtcNow);
+		var activeToken = await dbContext.IgdbTokens.FirstOrDefaultAsync(t => t.ExpiresAt > DateTime.UtcNow);
 
 		if (activeToken != null)
 		{
@@ -34,12 +34,12 @@ public class TokenManager(GenericRepository<IgdbToken, IgdbDbContext> tokenRepos
 	public void InvalidateToken(IgdbToken token)
 	{
 		logger.LogDebug("IGDB.TokenManager: Invalidating token. {Token}", token.Token);
-		tokenRepository.Delete(token);
+		dbContext.IgdbTokens.Remove(token);
 	}
 
 	public async Task SaveTokenAsync(LoginOutput loginOutput)
 	{
-		var activeToken = await tokenRepository.FirstAsync(t => t.ExpiresAt > DateTime.UtcNow);
+		var activeToken = await dbContext.IgdbTokens.FirstOrDefaultAsync(t => t.ExpiresAt > DateTime.UtcNow);
 
 		if (activeToken != null)
 		{
@@ -56,7 +56,7 @@ public class TokenManager(GenericRepository<IgdbToken, IgdbDbContext> tokenRepos
 		
 		logger.LogDebug("IGDB.TokenManager: Saving new token. {Token}", dataToSave.Token);
 
-		await tokenRepository.InsertAsync(dataToSave);
-		await tokenRepository.SaveChangesAsync();
+		await dbContext.IgdbTokens.AddAsync(dataToSave);
+		await dbContext.SaveChangesAsync();
 	}
 }

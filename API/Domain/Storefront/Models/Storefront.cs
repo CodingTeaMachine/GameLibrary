@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using API.Domain.Game.Subdomain.GameOnStorefront.Models;
+using API.Domain.Game.Subdomain.GameSource.Models;
+using API.Domain.User.SyncLibraryEvent.Models;
 using DbCommon.BaseModels;
 
 namespace API.Domain.Storefront.Models;
@@ -19,4 +21,9 @@ public class Storefront : BaseEntity
 	public StorefrontType LibraryType { get; set; } = StorefrontType.ManualOnly;
 	
 	public ICollection<GameOnStorefront> GameOnStorefronts { get; set; } = [];
+	
+	public ICollection<GameSource> GamesFromStorefront { get; set; } = [];
+	
+	public ICollection<SyncLibraryEvent> SyncLibraryEvents { get; set; } = [];
+
 }

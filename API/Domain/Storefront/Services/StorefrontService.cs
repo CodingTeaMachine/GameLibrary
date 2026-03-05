@@ -1,17 +1,17 @@
 using API.Data;
-using DbCommon.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace API.Domain.Storefront.Services;
 
-public class StorefrontService(GenericRepository<Models.Storefront, GameLibraryDbContext> repository) : IStorefrontService
+public class StorefrontService(GameLibraryDbContext dbContext) : IStorefrontService
 {
-    public Task<List<Models.Storefront>> ListAsync()
+    public async Task<List<Models.Storefront>> ListAsync()
     {
-        return repository.ListAsync();
+        return await dbContext.Storefronts.ToListAsync();
     }
 
-    public Task<bool> ExistsByUrlNameAsync(string urlName)
+    public async Task<bool> ExistsByUrlNameAsync(string urlName)
     {
-        return repository.AnyAsync(lp => lp.UrlName == urlName);
+        return await dbContext.Storefronts.AnyAsync(lp => lp.UrlName == urlName);
     }
 }

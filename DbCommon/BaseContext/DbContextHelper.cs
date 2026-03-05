@@ -7,17 +7,6 @@ namespace DbCommon.BaseContext;
 
 public static class DbContextHelper
 {
-	public static void ApplySoftDeleteFilters(ModelBuilder builder)
-	{
-		foreach (var entityType in builder.Model.GetEntityTypes())
-		{
-			if (typeof(ISoftDelete).IsAssignableFrom(entityType.ClrType))
-			{
-				builder.Entity(entityType.ClrType)
-					.HasQueryFilter(BuildSoftDeleteFilter(entityType.ClrType));
-			}
-		}
-	}
 
 	public static void AddTimestamps(ChangeTracker changeTracker)
 	{

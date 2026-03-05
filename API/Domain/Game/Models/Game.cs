@@ -1,7 +1,9 @@
+
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using API.Domain.Game.Subdomain.GameOnStorefront.Models;
 using API.Domain.Game.Subdomain.GameScreenshot.Models;
+using API.Domain.Game.Subdomain.GameSource.Models;
 using DbCommon.BaseModels;
 using IGDB.Models.ConstantTables;
 using IGDB.Models.IgdbEntities;
@@ -11,6 +13,7 @@ namespace API.Domain.Game.Models;
 
 public class Game : BaseEntity
 {
+	
 	[Required]
 	[MaxLength(255)]
 	public required string Name { get; set; }
@@ -19,6 +22,7 @@ public class Game : BaseEntity
 
 	[MaxLength(255)]
 	public string? Slug { get; set; }
+	
 	[Column(TypeName = "text")]
 	public string? Storyline { get; set; }
 	
@@ -45,4 +49,8 @@ public class Game : BaseEntity
 	public ICollection<GameScreenshot> Screenshots { get; set; } = [];
 	
 	public ICollection<GameOnStorefront> GameOnStorefronts { get; set; } = [];
+	
+	public required GameSource GameSource { get; set; }
+	
+	public long? IgdbId { get; set; }
 }
