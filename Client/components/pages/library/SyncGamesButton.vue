@@ -1,5 +1,5 @@
 <script setup lang="ts">
-
+import { RefreshCw } from 'lucide-vue-next'
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -8,52 +8,43 @@ import {
 } from "~/components/shadcn/ui/dropdown-menu";
 import { Button } from "~/components/shadcn/ui/button";
 import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
-import { storefrontSidebarMenuOptions } from "~/lib/constants/pages/Library/StorefrontMenuOptions";
 import type { Storefront } from "~/lib/domain/storefront/types/Storefront";
-import { Storefront as StorefrontEnum } from "~/lib/constants/Storefront";
+import {
+	Storefront as StorefrontEnum,
+	StorefrontIcons,
+	useSupportedStorefronts
+} from "~/lib/constants/Storefront";
 
 const userStore = useUserStore();
 
 //TOD: i18n
 const { $i18n, $api } = useNuxtApp();
 
+const supportedStorefronts = useSupportedStorefronts();
+const supportedStorefrontNames = computed<{[key: number]: string}>(() => {
+	const result: {[key: number]: string} = {};
+
+	supportedStorefronts.forEach(storefront => 
+		result[storefront.Id] = storefront.Name
+	);
+	
+	return result;
+})
+
 type Emits = {
-	(e: 'reloadList', storefrontId: number): void
+	(e: 'reloadList'): void
 }
 
 const emit = defineEmits<Emits>();
 
 async function syncGames(storefrontId: number) {
 	try {
-		
-		const storefront = getStorefrontById(storefrontId);
-		
-		await $api(`/api/library/${storefront.UrlName}/sync`, {method: "GET"});
-		emit('reloadList', storefront.Id);
+		await $api(`/api/library/sync`, {method: "POST", body: {StorefrontId: storefrontId}});
+		emit('reloadList');
 	} catch (error) {
 		useGenericErrorHandler().handleError(error);
 	}
 }
-
-const libraryProviderList = computed(() => {
-	const connectedStorefrontIds = userStore.userSession?.ConnectedStorefronts.map(connectedStorefront => connectedStorefront.Id) ?? [];
-	return storefrontSidebarMenuOptions.filter(libraryProvider => connectedStorefrontIds.includes(libraryProvider.meta!.StorefrontId));
-});
-
-const getStorefrontById = (StorefrontId: number): Storefront => {
-	
-	if(StorefrontId === StorefrontEnum.All) {
-		return {
-			Id: StorefrontEnum.All,
-			UrlName: "all",
-			Name: "All",
-		} as Storefront	
-	}
-	
-	return userStore.userSession!.ConnectedStorefronts
-		.find(connectedStorefront => connectedStorefront.Id === StorefrontId)!;
-}
-
 
 </script>
 
@@ -61,19 +52,25 @@ const getStorefrontById = (StorefrontId: number): Storefront => {
 	<DropdownMenu>
 		<DropdownMenuTrigger as-child>
 			<Button class="w-fit self-end">
+				<RefreshCw/>
 				Sync games
 			</Button>
 		</DropdownMenuTrigger>
 		<DropdownMenuContent>
 			
-			<DropdownMenuItem @click="syncGames(StorefrontEnum.All)">
+			<DropdownMenuItem @click="() => syncGames(StorefrontEnum.All)">
+				<RefreshCw/>
 				All
 			</DropdownMenuItem>
 			
-			<DropdownMenuItem v-for="connectedStorefront in libraryProviderList" @click="syncGames(connectedStorefront.meta!.StorefrontId)">
-				<Icon v-if="typeof connectedStorefront.icon === 'string'" :name="connectedStorefront.icon"/>
-				<component v-else :is="connectedStorefront.icon"/>
-				{{$i18n.t(connectedStorefront.title)}}
+			<DropdownMenuItem v-for="connectedStorefront in userStore.userSession!.ConnectedStorefronts" @click="syncGames(connectedStorefront.Id)">
+				
+				<template v-if="connectedStorefront.Id in StorefrontIcons">
+					<Icon v-if="typeof StorefrontIcons[connectedStorefront.Id] === 'string'" :name="StorefrontIcons[connectedStorefront.Id] as string"/>
+					<component v-else :is="StorefrontIcons[connectedStorefront.Id]"/>
+				</template>
+
+				{{supportedStorefrontNames[connectedStorefront.Id]!}}
 			</DropdownMenuItem>
 		</DropdownMenuContent>
 	</DropdownMenu>

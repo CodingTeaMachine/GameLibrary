@@ -24,12 +24,6 @@ export function createHttp(event?: any) {
 			const cookies = parseCookies(event);
 			const accessToken = cookies[CookieNames.AccessToken];
 			
-			if(accessToken === undefined) {
-				console.log("no accessToken", { accessToken, url: config.url });
-			} else {
-				console.log("has accessToken", { accessToken, url: config.url });
-			}
-			
 			if (accessToken) {
 				config.headers.set("Authorization", `Bearer ${accessToken}`);
 			}

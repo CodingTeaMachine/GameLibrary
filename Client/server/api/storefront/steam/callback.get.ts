@@ -23,7 +23,7 @@ export default defineEventHandler(async (event): Promise<void> => {
 			Token: steamId,
 		});
 
-		sendRedirect(event, Routes.LibraryAll);
+		sendRedirect(event, Routes.Library);
 	} catch (error) {
 		return sendError(event, useGenericErrorHandler(error as AxiosError<ApiError>));
 	}

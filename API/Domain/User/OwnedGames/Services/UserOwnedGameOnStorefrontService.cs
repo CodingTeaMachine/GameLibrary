@@ -1,4 +1,5 @@
 using API.Data;
+using API.Domain.Storefront;
 using API.Domain.User.OwnedGames.Models;
 using API.Domain.User.Session.Services;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,8 @@ public class UserOwnedGameOnStorefrontService(
 	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId)
 	{
 		return await dbContext.UserOwnedGamesOnStorefronts
-			.Where(ugos => ugos.UserId == userId && ugos.StorefrontId == storefrontId)
+			.Where(ugos => ugos.UserId == userId)
+			.Where(ugos => storefrontId == Storefronts.All || ugos.StorefrontId == storefrontId)
 			.Include(ugos => ugos.Game)
 			.ToListAsync();
 	}

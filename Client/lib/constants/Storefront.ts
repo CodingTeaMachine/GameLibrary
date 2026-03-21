@@ -1,14 +1,28 @@
 import {z} from 'zod';
+import { type LucideIcon } from 'lucide-vue-next'
+
+import type { Storefront as StorefrontType } from "~/lib/domain/storefront/types/Storefront";
+
 
 export enum Storefront {
 	All = 0,
 	Steam = 1,
 }
 
-export type StorefrontName = Lowercase<keyof typeof Storefront>;
+export const storefrontIdSchema = z.coerce.number().pipe(z.enum(Storefront));
 
-const providerNames = Object.keys(Storefront)
-	.filter((key) => Number.isNaN(Number(key)))
-	.map((key) => key.toLowerCase()) as [string, ...string[]];
+export const useSupportedStorefronts = (): StorefrontType[] => {
+	const {$i18n} = useNuxtApp();
+	
+	return [
+		{
+			Id: Storefront.Steam,
+			Name: $i18n.t('brands.steam'),
+			UrlName: "steam",
+		}
+	]
+};
 
-export const storefrontNameSchema = z.enum(providerNames);
+export const StorefrontIcons: Record<number, string|LucideIcon> = {
+	[Storefront.Steam]: 'fa6-brands-steam-symbol',
+}

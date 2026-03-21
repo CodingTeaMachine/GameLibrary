@@ -2,34 +2,24 @@
 
 import { CircleQuestionMark } from 'lucide-vue-next';
 
-import { Storefront, type StorefrontName } from "~/lib/constants/Storefront";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
 import { useApi } from "#imports";
 import SyncGamesButton from "~/components/pages/library/SyncGamesButton.vue";
-import { storefrontSidebarMenuOptions } from "~/lib/constants/pages/Library/StorefrontMenuOptions";
+import { Storefront } from "~/lib/constants/Storefront";
 
 //TOD: i18n
 const { $i18n } = useNuxtApp();
 
-type Props = {
-	storefront: StorefrontName
-}
-
-const props = defineProps<Props>();
-
 const {
 	data: gamesFromApi,
 	refresh: refreshGameList
-} = useApi<ListGameResponse>(`/api/library/${ props.storefront }/list`, { method: "POST" });
+} = useApi<ListGameResponse>("/api/library/list", { method: "POST", body: {StorefrontId: Storefront.All} });
 
 const gameList = computed(() => (gamesFromApi.value as ListGameResponse)?.Games ?? []);
 
-const currentStorefrontPage = computed(() => storefrontSidebarMenuOptions.find(s => s.url.endsWith(props.storefront)) ?? { meta: { StorefrontId: Storefront.All }});
 
-const reloadGameList = (storefrontId: number) => {
-	if(currentStorefrontPage.value.meta!.StorefrontId === storefrontId ) {
-		refreshGameList();
-	}
+const reloadGameList = () => {
+	refreshGameList();
 };
 
 </script>

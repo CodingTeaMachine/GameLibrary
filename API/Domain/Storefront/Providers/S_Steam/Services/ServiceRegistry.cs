@@ -1,3 +1,4 @@
+using API.Domain.Game.Services;
 using API.Domain.Storefront.Providers.S_Steam.Helpers;
 using API.Domain.Storefront.Providers.S_Steam.Services.SteamAPI;
 using API.Domain.Storefront.Services;
@@ -16,7 +17,7 @@ public class ServiceRegistry : IServiceRegistry
 	{
 		registry.AddScoped<ILoginSteamService, LoginSteamService>();
 		registry.AddScoped<OpenIdVerifier>();
-		registry.AddKeyedScoped<ISyncLibraryService, SyncLibraryService>("steam");
+		registry.AddScoped<ISyncLibraryService, SyncLibraryService>();
 		registry.AddScoped<ISteamApiService, SteamApiService>();
 	}
 }

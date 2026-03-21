@@ -1,7 +1,7 @@
 import {z} from 'zod'
 
-import { storefrontNameSchema } from "~/lib/constants/Storefront";
+import { storefrontIdSchema } from "~/lib/constants/Storefront";
 
 export const StorefrontParamSchema = z.object({
-	storefront: storefrontNameSchema,
+	StorefrontId: storefrontIdSchema,
 })

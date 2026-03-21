@@ -2,7 +2,7 @@ import { type AxiosError } from "axios";
 
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
-import { getValidatedRouterParams } from "#imports";
+import { readValidatedBody } from "#imports";
 import { useGenericErrorHandler } from "~/server/utils/UseGenericErrorHandler";
 import { StorefrontParamSchema } from "~/server/utils/schemas/storefront/storefrontParam";
 import { createHttp } from "~/server/utils/http";
@@ -10,7 +10,7 @@ import { createHttp } from "~/server/utils/http";
 
 export default defineEventHandler(async (event): Promise<ListGameResponse | void> => {
 	
-	const requestParams = await getValidatedRouterParams(event, StorefrontParamSchema.safeParse);
+	const requestParams = await readValidatedBody(event, StorefrontParamSchema.safeParse);
 	
 	if(requestParams.success === false) {
 		return sendError(event, useGenericErrorHandler({
@@ -21,11 +21,10 @@ export default defineEventHandler(async (event): Promise<ListGameResponse | void
 	
 	try {
 		const http = createHttp(event);
-		const {data} = await http.post<ListGameResponse>(`/api/games/${requestParams.data.storefront}/list`, {});
+		const {data} = await http.post<ListGameResponse>("/api/games/list", {StorefrontId: requestParams.data.StorefrontId});
 		return data;
 	} catch (error) {
 		const axiosError = error as AxiosError<ApiError>;
-		console.log({error: axiosError.config.headers});
-		return sendError(event, useGenericErrorHandler(error as AxiosError<ApiError>));
+		return sendError(event, useGenericErrorHandler(axiosError));
 	}
 });

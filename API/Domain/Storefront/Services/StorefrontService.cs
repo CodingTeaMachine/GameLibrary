@@ -10,8 +10,8 @@ public class StorefrontService(GameLibraryDbContext dbContext) : IStorefrontServ
         return await dbContext.Storefronts.ToListAsync();
     }
 
-    public async Task<bool> ExistsByUrlNameAsync(string urlName)
+    public async Task<bool> ExistsByIdAsync(long id)
     {
-        return await dbContext.Storefronts.AnyAsync(lp => lp.UrlName == urlName);
+        return await dbContext.Storefronts.AnyAsync(lp => lp.Id == id);
     }
 }

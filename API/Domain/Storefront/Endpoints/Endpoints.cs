@@ -8,9 +8,13 @@ public class Endpoints : IEndpointProvider
 {
 	public void RegisterEndpoints(IEndpointRouteBuilder builder)
 	{
-		var endpoint = builder.MapGroup("/storefront");
+		var group = builder.MapGroup("/storefront");
 
-		endpoint.MapAuthorizedGroup()
+		group.MapAuthorizedGroup()
 			.MapEndpoint<GetList>();
+		
+				
+		group.MapAuthorizedGroup()
+			.MapEndpoint<PostSync>();
 	}
 }

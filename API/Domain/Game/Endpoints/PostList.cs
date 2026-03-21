@@ -1,5 +1,6 @@
 using API.Data.Seeders;
 using API.Domain.Game.Services;
+using API.Domain.Storefront;
 using API.Domain.Storefront.Services;
 using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.OwnedGames.Services;
@@ -14,25 +15,24 @@ namespace API.Domain.Game.Endpoints;
 
 public sealed class PostList : IEndpoint
 {
-	public static void Map(IEndpointRouteBuilder app) => app.MapPost("/{providerName}/list", Handle)
+	public static void Map(IEndpointRouteBuilder app) => app.MapPost("/list", Handle)
 		.AddEndpointFilter<InputFilter>();
 
-	private sealed record Input(string ProviderName);
+	private sealed record Input(long StorefrontId);
 	
 	private sealed record Output(IEnumerable<GameListResult> Games);
 
 	private sealed record GameListResult(long Id, string Name, long StorefrontId, string?CoverUrl = null); 
 	
 	private static async Task<Ok<Output>> Handle(
-		[FromRoute] string providerName, 
+		[FromBody] Input request, 
 		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
 		[FromServices] ISessionService sessionService,
 		[FromServices] IServer server)
 	{
 		ApplicationUser user = (await sessionService.GetCurrentUserAsync())!;
-		Storefront.Models.Storefront storefront = StorefrontSeeder.StorefrontSeed.First(sf => sf.UrlName == providerName);
 		
-		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, storefront.Id);
+		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, request.StorefrontId);
 		
 		//TODO: Move to Mapper
 		var output = new Output(Games: games.Select(ugos => new GameListResult(
@@ -50,12 +50,12 @@ public sealed class PostList : IEndpoint
 	{
 		public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
 		{
-			var providerName = (string)context.Arguments[0]!;
+			var storefrontId = context.Arguments.OfType<Input>().First().StorefrontId;
 			
-			if(providerName.Equals("all"))
+			if(storefrontId == Storefronts.All)
 				return await next(context);
 
-			var lpExistsByUrlName = await storefrontService.ExistsByUrlNameAsync(providerName);
+			var lpExistsByUrlName = await storefrontService.ExistsByIdAsync(storefrontId);
 
 			if (!lpExistsByUrlName)
 				return Results.BadRequest("Unsupported Storefront"); // TODO: i18n

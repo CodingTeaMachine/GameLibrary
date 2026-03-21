@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookAIcon, ChevronRightIcon, HouseIcon, LibraryBigIcon } from "lucide-vue-next";
+import { ChevronRightIcon, HouseIcon, LibraryBigIcon } from "lucide-vue-next";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, } from "@/components/shadcn/ui/collapsible";
 import {
 	SidebarGroup,
@@ -14,7 +14,6 @@ import {
 } from "@/components/shadcn/ui/sidebar";
 import type { SidebarItem } from "~/lib/types/ui/Sidebar";
 import { Routes } from "~/lib/Routes";
-import { storefrontSidebarMenuOptions } from "~/lib/constants/pages/Library/StorefrontMenuOptions";
 
 const { $i18n } = useNuxtApp();
 
@@ -33,21 +32,8 @@ const pages = computed<SidebarItem[]>(() => ([
 		url: Routes.Library,
 		icon: LibraryBigIcon,
 		protected: true,
-		children: [
-			{
-				title: "page_titles.library_subpages.all",
-				url: Routes.LibraryAll,
-				icon: BookAIcon,
-			},
-			...libraryProviderList.value,
-		],
 	},
 ]));
-
-const libraryProviderList = computed(() => {
-	const connectedStorefrontIds = userStore.userSession?.ConnectedStorefronts.map(connectedStorefront => connectedStorefront.Id) ?? [];
-	return storefrontSidebarMenuOptions.filter(libraryProvider => connectedStorefrontIds.includes(libraryProvider.meta!.StorefrontId));
-});
 
 </script>
 

@@ -10,9 +10,7 @@ export enum Routes {
 	Account = '/account',
 
 	//Library
-	Library = "/library/all",
-	LibraryAll = '/library/all',
-	LibrarySteam = '/library/steam',
+	Library = "/library",
 
 	//Extra
 	Support = '/support',
@@ -36,15 +34,7 @@ export const RouteNames = Object.freeze({
 	},
 	library: {
 		translationKey: "page_titles.library",
-		link: Routes.LibraryAll,
-	},
-	all: {
-		translationKey: "page_titles.library_subpages.all",
-		link: Routes.LibraryAll,
-	},
-	steam: {
-		translationKey: "page_titles.library_subpages.steam",
-		link: Routes.LibrarySteam,
+		link: Routes.Library,
 	},
 	support: {
 		translationKey: "page_titles.support",

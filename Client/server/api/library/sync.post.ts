@@ -3,9 +3,10 @@ import type {AxiosError} from 'axios'
 import { useGenericErrorHandler } from "~/server/utils/UseGenericErrorHandler";
 import { StorefrontParamSchema } from "~/server/utils/schemas/storefront/storefrontParam";
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
+import { readValidatedBody } from "#imports";
 
 export default defineEventHandler(async (event) => {
-	const requestParams = await getValidatedRouterParams(event, StorefrontParamSchema.safeParse);
+	const requestParams = await readValidatedBody(event, StorefrontParamSchema.safeParse);
 
 	if(requestParams.success === false) {
 		return sendError(event, useGenericErrorHandler({
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
 
 	try {
 		const http = createHttp(event);
-		await http.get(`/api/storefront/${requestParams.data.storefront}/sync`);
+		await http.post(`/api/storefront/sync`, {StorefrontId: requestParams.data.StorefrontId});
 	} catch (error) {
 		return sendError(event, useGenericErrorHandler(error as AxiosError<ApiError>));
 	}

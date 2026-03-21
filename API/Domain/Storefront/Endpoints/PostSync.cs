@@ -1,5 +1,5 @@
 using API.Data.EndpointFilters;
-using API.Domain.Storefront.Services;
+using API.Domain.Game.Services;
 using API.Domain.User.Session.Services;
 using API.Domain.User.SyncLibraryEvent.Models;
 using API.Domain.User.SyncLibraryEvent.Services;
@@ -7,22 +7,33 @@ using ApiCommon;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
-namespace API.Domain.Storefront.Providers.S_Steam.Endpoints;
+namespace API.Domain.Storefront.Endpoints;
 
-public class GetSync : IEndpoint
+public class PostSync : IEndpoint
 {
-	public static void Map(IEndpointRouteBuilder app) => app.MapGet("/sync", Handle)
-		.AddEndpointFilter(new StorefrontConnectionFilter(Storefronts.Steam));
+	public static void Map(IEndpointRouteBuilder app) => app.MapPost("/sync", Handle)
+		.AddEndpointFilter<StorefrontConnectionFilter>();
+	
+	public sealed record Input(int StorefrontId);
 
-	private static async Task<Results<Ok, UnauthorizedHttpResult, InternalServerError<string>>> Handle(
-		[FromKeyedServices("steam")] ISyncLibraryService syncLibraryService,
+	private static async Task<Results<Ok, UnauthorizedHttpResult, BadRequest, InternalServerError<string>>> Handle(
+		[FromBody] Input request,
+		[FromServices] IEnumerable<ISyncLibraryService> syncLibraryServiceList,
 		[FromServices] ISessionService sessionService,
-		[FromServices] ISyncLibraryEventService syncLibraryEventService
-		)
+		[FromServices] ISyncLibraryEventService syncLibraryEventService,
+		[FromServices] ILogger<PostSync> logger)
 	{
 		
 		var user = await sessionService.GetCurrentUserAsync();
 		ArgumentNullException.ThrowIfNull(user);
+		
+		ISyncLibraryService? syncLibraryService = syncLibraryServiceList.FirstOrDefault(s => s.StorefrontId == request.StorefrontId);
+
+		if (syncLibraryService == null)
+		{
+			logger.LogWarning("No sync library service found for storefront id: {StorefrontId}", request.StorefrontId);
+			return TypedResults.BadRequest();
+		}
 
 		var syncEvent = new SyncLibraryEvent
 		{

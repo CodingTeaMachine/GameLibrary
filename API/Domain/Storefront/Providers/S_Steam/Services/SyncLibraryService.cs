@@ -8,7 +8,6 @@ using API.Domain.Game.Subdomain.GameOnStorefront.Services;
 using API.Domain.Storefront.Providers.S_Steam.Mappers;
 using API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 using API.Domain.Storefront.Providers.S_Steam.Services.SteamAPI;
-using API.Domain.Storefront.Services;
 using API.Domain.User.OwnedGames.Services;
 using IGDB.Models.ConstantTables;
 using IGDB.Services.Games;
@@ -29,6 +28,8 @@ public class SyncLibraryService(
 {
     private static readonly ParallelOptions ParallelOptions = new() { MaxDegreeOfParallelism = 5 };
     private string CoverImagesPath => imageStorageConfiguration.Value.CoverImages;
+    
+    public long StorefrontId => Storefronts.Steam;
 
     public async Task SyncAsync(string authToken)
     {

@@ -1,18 +1,19 @@
 <script setup lang="ts">
-
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/shadcn/ui/card";
 import { Button } from "~/components/shadcn/ui/button";
-import { storefrontSidebarMenuOptions } from "~/lib/constants/pages/Library/StorefrontMenuOptions";
-import { Storefront } from "~/lib/constants/Storefront";
+import { Storefront, StorefrontIcons, useSupportedStorefronts } from "~/lib/constants/Storefront";
 import { useSteam } from "~/composables/useSteam";
 
 const { $i18n } = useNuxtApp();
+
+const supportedStorefronts = useSupportedStorefronts();
 
 const connectStorefront = (storefront: Storefront) => {
 	if (storefront === Storefront.Steam) {
 		useSteam().linkSteamAccount();
 	}
 };
+
 
 </script>
 
@@ -27,12 +28,16 @@ const connectStorefront = (storefront: Storefront) => {
 					<div class="flex flex-col gap-2">
 						<div class="text-center mb-4"> {{ $i18n.t("pages.library.connect-your-library") }}</div>
 
-						<template v-for="libraryProvider in storefrontSidebarMenuOptions" :key="libraryProvider.title">
-							<Button class="w-2/3 mx-auto"
-									@click="() => connectStorefront(libraryProvider.meta!.StorefrontId)">
-								<Icon v-if="typeof libraryProvider.icon === 'string'" :name="libraryProvider.icon"/>
-								<component v-else :is="libraryProvider.icon"/>
-								{{ $i18n.t(libraryProvider.title) }}
+						<template v-for="connectedStorefront in supportedStorefronts" :key="connectedStorefront.title">
+							<Button class="w-2/3 mx-auto" @click="() => connectStorefront(connectedStorefront.Id)">
+								
+								<template v-if="connectedStorefront.Id in StorefrontIcons">
+									<Icon v-if="typeof StorefrontIcons[connectedStorefront.Id] === 'string'" :name="StorefrontIcons[connectedStorefront.Id] as string"/>
+									<component v-else :is="StorefrontIcons[connectedStorefront.Id]"/>
+								</template>
+								
+								{{ connectedStorefront.Name }}
+								
 							</Button>
 						</template>
 
