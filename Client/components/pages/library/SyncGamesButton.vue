@@ -8,16 +8,15 @@ import {
 } from "~/components/shadcn/ui/dropdown-menu";
 import { Button } from "~/components/shadcn/ui/button";
 import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
-import type { Storefront } from "~/lib/domain/storefront/types/Storefront";
 import {
 	Storefront as StorefrontEnum,
 	StorefrontIcons,
 	useSupportedStorefronts
 } from "~/lib/constants/Storefront";
+import SyncGameProgressDialog from "~/components/pages/library/SyncGameProgressDialog.vue";
 
 const userStore = useUserStore();
 
-//TOD: i18n
 const { $i18n, $api } = useNuxtApp();
 
 const supportedStorefronts = useSupportedStorefronts();
@@ -37,30 +36,39 @@ type Emits = {
 
 const emit = defineEmits<Emits>();
 
+const syncRunning = ref(false);
+
 async function syncGames(storefrontId: number) {
 	try {
+		syncRunning.value = true;
 		await $api(`/api/library/sync`, {method: "POST", body: {StorefrontId: storefrontId}});
 		emit('reloadList');
 	} catch (error) {
 		useGenericErrorHandler().handleError(error);
+	} finally {
+		syncRunning.value = false;
 	}
 }
 
 </script>
 
 <template>
+	
+	<SyncGameProgressDialog :open="syncRunning"/>
+	
+	
 	<DropdownMenu>
 		<DropdownMenuTrigger as-child>
 			<Button class="w-fit self-end">
 				<RefreshCw/>
-				Sync games
+				{{$i18n.t("pages.library.sync_games")}}
 			</Button>
 		</DropdownMenuTrigger>
 		<DropdownMenuContent>
 			
 			<DropdownMenuItem @click="() => syncGames(StorefrontEnum.All)">
 				<RefreshCw/>
-				All
+				{{$i18n.t("library_providers.all")}}
 			</DropdownMenuItem>
 			
 			<DropdownMenuItem v-for="connectedStorefront in userStore.userSession!.ConnectedStorefronts" @click="syncGames(connectedStorefront.Id)">

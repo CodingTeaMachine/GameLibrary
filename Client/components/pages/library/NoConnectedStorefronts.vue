@@ -22,11 +22,11 @@ const connectStorefront = (storefront: Storefront) => {
 		<div class="flex min-h-full flex-col items-center justify-center">
 			<Card>
 				<CardHeader class="text-center">
-					<CardTitle class="text-xl"> {{ $i18n.t("pages.library.no-libraries-connected") }}</CardTitle>
+					<CardTitle class="text-xl"> {{ $i18n.t("pages.library.no_libraries_connected") }}</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<div class="flex flex-col gap-2">
-						<div class="text-center mb-4"> {{ $i18n.t("pages.library.connect-your-library") }}</div>
+						<div class="text-center mb-4"> {{ $i18n.t("pages.library.connect_your_library") }}</div>
 
 						<template v-for="connectedStorefront in supportedStorefronts" :key="connectedStorefront.title">
 							<Button class="w-2/3 mx-auto" @click="() => connectStorefront(connectedStorefront.Id)">

@@ -1,6 +1,7 @@
 {
 	"app_title": "Game Library",
-	"brands": {
+	"library_providers": {
+		"all": "All",
 		"steam": "Steam"
 	},
 	"common": {
@@ -37,10 +38,6 @@
 		"forgot_password": "Forgot password",
 		"home": "Home",
 		"library": "Library",
-		"library_subpages": {
-			"all": "All",
-			"steam": "Steam"
-		},
 		"login": "Login",
 		"logout": "Log out",
 		"privacy_policy": "Privacy Policy",
@@ -51,8 +48,12 @@
 	},
 	"pages": {
 		"library": {
-			"no-libraries-connected": "You don't have any of libraries connected yet!",
-			"connect-your-library": "Connect one of your libraries to browse your games!"
+			"no_libraries_connected": "You don't have any of libraries connected yet!",
+			"connect_your_library": "Connect one of your libraries to browse your games!",
+			"sync_games": "Sync games",
+			"sync_games_dialog": {
+				"title": "Syncing games..."
+			}
 		},
 		"login": {
 			"dont_have_an_account": "Don't have an account?",
@@ -69,7 +70,7 @@
 	},
 	"utilities": {
 		"pages": "Pages",
-		"toggle-sidebar": "Toggle sidebar"
+		"toggle_sidebar": "Toggle sidebar"
 	},
 	"validation": {
 		"error": "Error",

@@ -17,7 +17,7 @@ export const useSupportedStorefronts = (): StorefrontType[] => {
 	return [
 		{
 			Id: Storefront.Steam,
-			Name: $i18n.t('brands.steam'),
+			Name: $i18n.t('library_providers.steam'),
 			UrlName: "steam",
 		}
 	]

@@ -4,5 +4,5 @@ public interface ISyncLibraryService
 {
 	public long StorefrontId { get; }
 	
-	public Task SyncAsync(string authToken);
+	public Task SyncAsync();
 }

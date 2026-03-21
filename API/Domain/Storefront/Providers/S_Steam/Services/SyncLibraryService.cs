@@ -9,6 +9,7 @@ using API.Domain.Storefront.Providers.S_Steam.Mappers;
 using API.Domain.Storefront.Providers.S_Steam.Models.SteamAPI;
 using API.Domain.Storefront.Providers.S_Steam.Services.SteamAPI;
 using API.Domain.User.OwnedGames.Services;
+using API.Domain.User.Session.Services;
 using IGDB.Models.ConstantTables;
 using IGDB.Services.Games;
 using Microsoft.Extensions.Options;
@@ -21,6 +22,7 @@ public class SyncLibraryService(
     IGameService gameService,
     IGameOnStorefrontService gameOnStorefrontService,
     IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
+    ISessionService sessionService,
     GameLibraryDbContext dbContext,
     IOptions<ImageStorageConfiguration> imageStorageConfiguration,
     ILogger<SyncLibraryService> logger
@@ -31,13 +33,22 @@ public class SyncLibraryService(
     
     public long StorefrontId => Storefronts.Steam;
 
-    public async Task SyncAsync(string authToken)
+    public async Task SyncAsync()
     {
         #region GET GAMES FROM STEAM
 
+        var storefrontConnection = await sessionService.GetStorefrontConnectionAsync(StorefrontId);
+
+        if (storefrontConnection == null)
+        {
+            logger.LogWarning("User is not logged into Steam");
+            throw new UnauthorizedAccessException("User is not logged into Steam"); // TODO: i18n
+        }
+
+        
         logger.LogDebug("Requesting games from steam");
         GetOwnedGamesOutput steamGames = await steamApiService.GetOwnedGamesAsync(new GetOwnedGamesInput
-            { SteamId = authToken, IncludePlayedFreeGames = false, IncludeAppInfo = true });
+            { SteamId = storefrontConnection.Token, IncludePlayedFreeGames = false, IncludeAppInfo = true });
 
         if (steamGames.GameCount == 0)
         {

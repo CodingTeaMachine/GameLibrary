@@ -25,6 +25,6 @@ const {$i18n} = useNuxtApp()
     @click="toggleSidebar"
   >
     <PanelLeft />
-    <span class="sr-only">{{$i18n.t("utilities.toggle-sidebar")}}</span>
+    <span class="sr-only">{{$i18n.t("utilities.toggle_sidebar")}}</span>
   </Button>
 </template>

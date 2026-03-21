@@ -1,6 +1,7 @@
 {
 	"app_title": "Game Library",
-	"brands": {
+	"library_providers": {
+		"all": "Összes",
 		"steam": "Steam"
 	},
 	"common": {
@@ -37,10 +38,6 @@
 		"forgot_password": "Elfelejtett jelszó",
 		"home": "Főoldal",
 		"library": "Könyvtár",
-		"library_subpages": {
-			"all": "Mind",
-			"steam": "Steam"
-		},
 		"login": "Bejelentkezés",
 		"logout": "Kijelentkezés",
 		"privacy_policy": "Adatvédelmi tájékoztató",
@@ -51,8 +48,12 @@
 	},
 	"pages": {
 		"library": {
-			"no-libraries-connected": "Még egyetlen könyvtár sincs csatlakoztatva!",
-			"connect-your-library": "Csatlakoztasd az egyik könyvtárad a játékaid böngészéséhez!"
+			"no_libraries_connected": "Még egyetlen könyvtár sincs csatlakoztatva!",
+			"connect_your_library": "Csatlakoztasd az egyik könyvtárad a játékaid böngészéséhez!",
+			"sync_games": "Játékok szinkronizálása",
+			"sync_games_dialog": {
+				"title": "Játékok szinkronizálása folyamatban..."
+			}
 		},
 		"login": {
 			"dont_have_an_account": "Még nincs fiókód?",
@@ -69,7 +70,7 @@
 	},
 	"utilities": {
 		"pages": "Oldalak",
-		"toggle-sidebar": "Oldalsáv be-/kikapcsolása"
+		"toggle_sidebar": "Oldalsáv be-/kikapcsolása"
 	},
 	"validation": {
 		"error": "Hiba",

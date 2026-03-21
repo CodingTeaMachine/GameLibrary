@@ -26,14 +26,6 @@ public class PostSync : IEndpoint
 		
 		var user = await sessionService.GetCurrentUserAsync();
 		ArgumentNullException.ThrowIfNull(user);
-		
-		ISyncLibraryService? syncLibraryService = syncLibraryServiceList.FirstOrDefault(s => s.StorefrontId == request.StorefrontId);
-
-		if (syncLibraryService == null)
-		{
-			logger.LogWarning("No sync library service found for storefront id: {StorefrontId}", request.StorefrontId);
-			return TypedResults.BadRequest();
-		}
 
 		var syncEvent = new SyncLibraryEvent
 		{
@@ -44,8 +36,35 @@ public class PostSync : IEndpoint
 		
 		try
 		{
-			var storefrontConnection = await sessionService.GetStorefrontConnectionAsync(Storefronts.Steam);
-			await syncLibraryService.SyncAsync(storefrontConnection!.Token);
+
+			if (request.StorefrontId == Storefronts.All)
+			{
+				try
+				{
+					foreach (var syncLibraryService in syncLibraryServiceList)
+					{
+						await syncLibraryService.SyncAsync();
+					}
+				}
+				catch (Exception)
+				{
+					// Ignore
+				}
+			}
+			else
+			{
+				ISyncLibraryService? syncLibraryService = syncLibraryServiceList.FirstOrDefault(s => s.StorefrontId == request.StorefrontId);
+
+				if (syncLibraryService == null)
+				{
+					logger.LogWarning("No sync library service found for storefront id: {StorefrontId}", request.StorefrontId);
+					return TypedResults.BadRequest();
+				}
+				
+				await syncLibraryService.SyncAsync();
+			}
+			
+		
 			
 			syncEvent.EndTime = DateTime.UtcNow;
 			syncEvent.SyncResult = SyncResult.Succeeded;
