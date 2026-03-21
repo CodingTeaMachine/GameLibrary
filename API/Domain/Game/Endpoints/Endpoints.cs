@@ -10,5 +10,8 @@ public class Endpoints : IEndpointProvider
 
 		groups.MapAuthorizedGroup()
 			.MapEndpoint<PostList>();
+			
+		groups.MapPublicGroup()
+			.MapEndpoint<GetCoverImage>();
 	}
 }

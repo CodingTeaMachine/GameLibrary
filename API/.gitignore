@@ -1,7 +1,8 @@
 # Custom
 
 .env
-
+appsettings.Development.json
+/Data/Images/GameCovers
 
 # Created by https://www.toptal.com/developers/gitignore/api/dotnetcore,csharp,rider
 # Edit at https://www.toptal.com/developers/gitignore?templates=dotnetcore,csharp,rider

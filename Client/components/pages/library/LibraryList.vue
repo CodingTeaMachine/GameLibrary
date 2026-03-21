@@ -1,4 +1,7 @@
 <script setup lang="ts">
+
+import { CircleQuestionMark } from 'lucide-vue-next';
+
 import { Storefront, type StorefrontName } from "~/lib/constants/Storefront";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
 import { useApi } from "#imports";
@@ -33,18 +36,44 @@ const reloadGameList = (storefrontId: number) => {
 
 <template>
 	<ClientOnly>
-		
 		<div class="flex flex-col gap-4">
-			
 			<SyncGamesButton @reloadList="reloadGameList"/>
-			
+
 			<div>Total: {{ gameList.length }}</div>
 
-			<ul v-for="game in gameList" :key="game.Id">
-				<li>{{ game.Id }} {{ game.Name }}</li>
-			</ul>
-		</div>
-		
+			<div class="grid gap-4 justify-center" style="grid-template-columns: repeat(auto-fill, 264px)">
+				<div v-for="game in gameList" :key="game.Id" class="flex flex-col gap-2">
 
+					<img
+						v-if="game.CoverUrl"
+						:src="game.CoverUrl"
+						:alt="game.Name"
+						class="w-[264px] h-[352px] object-contain bg-stone-800 rounded"
+					/>
+					<div
+						v-else
+						class="w-[264px] h-[352px] bg-stone-800 rounded border-dashed border-2 border-stone-600"
+					>
+						<div class="flex flex-col items-center justify-center h-full">
+							<CircleQuestionMark />
+						</div>
+					</div>
+
+					<div class="text-center">{{ game.Name }}</div>
+				</div>
+			</div>
+		</div>
 	</ClientOnly>
 </template>
+
+<style scoped>
+
+.cover-image-placeholder,
+.cover-image {
+	width: 264px;
+	height: 352px;
+	flex-shrink: 0;
+	object-fit: scale-down;
+}
+
+</style>

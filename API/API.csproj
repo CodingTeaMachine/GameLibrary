@@ -28,6 +28,7 @@
 
     <ItemGroup>
         <Folder Include="./Logs"/>
+        <Folder Include="Data\Images\GameCovers\" />
         <Folder Include="Domain\StorefrontConnection\"/>
         <Folder Include="Domain\User\Auth\Models\"/>
         <Folder Include="Logs\"/>

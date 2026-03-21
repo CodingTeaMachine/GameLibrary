@@ -6,28 +6,10 @@ using Common.JsonConverters;
 namespace IGDB.Models.IgdbEntities;
 
 [IgdbEndpoint("event_logos")]
-public sealed class EventLogo : BaseIgdbEntity
+public sealed class EventLogo : BaseIgdbImageEntity
 {
     [JsonPropertyName("event")]
     public Event? Event { get; set; }
-
-    [JsonPropertyName("alpha_channel")]
-    public bool? AlphaChannel { get; set; }
-
-    [JsonPropertyName("animated")]
-    public bool? Animated { get; set; }
-
-    [JsonPropertyName("height")]
-    public int? Height { get; set; }
-
-    [JsonPropertyName("image_id")]
-    public string? ImageId { get; set; }
-
-    [JsonPropertyName("url")]
-    public string? Url { get; set; }
-
-    [JsonPropertyName("width")]
-    public int? Width { get; set; }
 
     [JsonPropertyName("updated_at")]
     [JsonConverter(typeof(UnixTimestampConverter))]

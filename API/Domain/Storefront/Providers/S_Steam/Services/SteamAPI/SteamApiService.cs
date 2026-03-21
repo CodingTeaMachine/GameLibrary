@@ -40,6 +40,35 @@ public class SteamApiService(HttpClient httpClient, ILogger<SteamApiService> log
 		return result.Response;
 	}
 
+	public Task<Stream> GetCoverImageAsync(string gameId)
+	{
+		
+		var urlBuilder = new UriBuilder
+		{
+			Scheme = "https",
+			Host = "cdn.cloudflare.steamstatic.com",
+			Path = $"steam/apps/{gameId}/library_600x900.jpg",
+		};
+		
+		logger.LogInformation("Requesting games cover from Steam: {Url}", urlBuilder.ToString());
+		
+		return httpClient.GetStreamAsync(urlBuilder.ToString());
+	}
+
+	public Task<Stream> GetHeaderImageAsync(string gameId)
+	{
+		var urlBuilder = new UriBuilder
+		{
+			Scheme = "https",
+			Host = "shared.fastly.steamstatic.com",
+			Path = $"store_item_assets/steam/apps/{gameId}/header.jpg",
+		};
+		
+		logger.LogInformation("Requesting games cover from Steam: {Url}", urlBuilder.ToString());
+		
+		return httpClient.GetStreamAsync(urlBuilder.ToString());
+	}
+
 	private string GetSteamKey()
 	{
 		var steamKey = Environment.GetEnvironmentVariable("STEAM_KEY");

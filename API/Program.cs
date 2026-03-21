@@ -3,6 +3,7 @@ using System.Text;
 using API;
 using ApiCommon;
 using API.Data;
+using API.Data.Converters.Configuration;
 using API.Domain.User.ApplicationUser;
 using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.Auth;
@@ -21,12 +22,15 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Scalar.AspNetCore;
 using Serilog;
+using Serilog.Filters;
 
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.Configure<ImageStorageConfiguration>(builder.Configuration.GetSection("ImageStorage"));
 
 builder.Services.AddDbContext<GameLibraryDbContext>(options =>
     options.UseNpgsql(ConnectionBuilder.GetConnectionString()));
@@ -151,7 +155,12 @@ builder.Services.AddHttpLogging(logging =>
     logging.ResponseBodyLogLimit = 4096;
 });
 
-var logger = new LoggerConfiguration().ReadFrom.Configuration(builder.Configuration).CreateLogger();
+var logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .Filter.ByExcluding(
+        Matching.WithProperty<string>("RequestPath", v => v.Contains("/image/cover"))    
+    )
+    .CreateLogger();
 Log.Logger = logger;
 
 builder.Host.UseSerilog();
@@ -161,7 +170,6 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.PropertyNamingPolicy = null;
 });
 
-// END Logging
 
 var app = builder.Build();
 

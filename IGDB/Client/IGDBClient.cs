@@ -5,16 +5,19 @@ using System.Text;
 using DotNetEnv;
 using IGDB.Attributes;
 using IGDB.Models;
+using IGDB.Models.Helpers;
 using IGDB.TokenManager;
 
 namespace IGDB.Client;
 
-public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
+public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient, IDisposable
 {
 	
 	private const string IgdbEndpoint = "https://api.igdb.com/v4/"; // TODO: Move into a config file instead of a constant string
+	private const string IgdbImageEndpoint = "https://images.igdb.com/igdb/image/upload/"; // TODO: Move into a config file instead of a constant string
 
-	private readonly HttpClient _httpClient = new();
+	private readonly HttpClient _httpClient = new(); 
+	private readonly HttpClient _imageHttpClient = GetImageClient();
 
 	public async Task<IEnumerable<TEntity>> QueryAsync<TEntity>(IIgdbQueryBuilder query) where TEntity : BaseIgdbEntity
 	{
@@ -32,6 +35,11 @@ public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
 			throw new InvalidOperationException($"The given query returned a null result for /{endpoint}"); // TODO: i18n
 		
 		return result;
+	}
+
+	public async Task<Stream> GetImageStreamAsync(string imageId, ImageSize imageSize)
+	{
+		return await _imageHttpClient.GetStreamAsync($"t_{imageSize.Name}/{imageId}.jpg");
 	}
 
 	public async Task<IEnumerable<TEntity>> ChunkedQueryAsync<TEntity>(IEnumerable<IIgdbQueryBuilder> queries) where TEntity : BaseIgdbEntity
@@ -72,10 +80,19 @@ public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
 			_httpClient.DefaultRequestHeaders.Add("Client-ID", Env.GetString("CLIENT_ID"));
 		}
 
-		_httpClient.DefaultRequestHeaders.Authorization = 
+		_httpClient.DefaultRequestHeaders.Authorization ??=
 			new AuthenticationHeaderValue("Bearer", await tokenManager.GetTokenAsync());
 
 		return _httpClient;
+	}
+
+	private static HttpClient GetImageClient()
+	{
+		var httpClient = new HttpClient();
+		
+		httpClient.BaseAddress = new Uri(IgdbImageEndpoint);
+		
+		return httpClient;
 	}
 	
 	
@@ -87,5 +104,11 @@ public sealed class IgdbClient(ITokenManager tokenManager) : IIgdbClient
 			throw new InvalidOperationException($"The given type doesn't have it's endpoint mapped. ({typeof(T).Name})"); //TODO: i18n
 
 		return endpoint.EndpointName;
+	}
+
+	public void Dispose()
+	{
+		_httpClient.Dispose();
+		_imageHttpClient.Dispose();
 	}
 }

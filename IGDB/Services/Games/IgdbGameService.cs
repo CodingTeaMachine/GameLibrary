@@ -1,6 +1,7 @@
 using IGDB.Client;
 using IGDB.Client.Filters;
 using IGDB.Models.ConstantTables;
+using IGDB.Models.Helpers;
 using IGDB.Models.IgdbEntities;
 using IGDB.Models.Sync;
 
@@ -49,8 +50,8 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 		};
 	}
 
-	public Task<string> GetCoverImageAsync(string gameId)
+	public Task<Stream> GetCoverImageAsync(string imageId)
 	{
-		throw new NotImplementedException();
+		return igdbClient.GetImageStreamAsync(imageId, ImageSizeConst.CoverBig);
 	}
 }

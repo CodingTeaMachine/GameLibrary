@@ -5,6 +5,8 @@ using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.OwnedGames.Services;
 using API.Domain.User.Session.Services;
 using ApiCommon;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,12 +21,13 @@ public sealed class PostList : IEndpoint
 	
 	private sealed record Output(IEnumerable<GameListResult> Games);
 
-	private sealed record GameListResult(long Id, string Name, long StorefrontId); 
+	private sealed record GameListResult(long Id, string Name, long StorefrontId, string?CoverUrl = null); 
 	
 	private static async Task<Ok<Output>> Handle(
 		[FromRoute] string providerName, 
 		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
-		[FromServices] ISessionService sessionService)
+		[FromServices] ISessionService sessionService,
+		[FromServices] IServer server)
 	{
 		ApplicationUser user = (await sessionService.GetCurrentUserAsync())!;
 		Storefront.Models.Storefront storefront = StorefrontSeeder.StorefrontSeed.First(sf => sf.UrlName == providerName);
@@ -35,8 +38,9 @@ public sealed class PostList : IEndpoint
 		var output = new Output(Games: games.Select(ugos => new GameListResult(
 			Id: ugos.GameId, 
 			Name: ugos.Game.Name, 
-			StorefrontId: ugos.StorefrontId)
-		));
+			StorefrontId: ugos.StorefrontId,
+			CoverUrl: ugos.Game.CoverId != null ? GetImageUrl(server, ugos.Game.CoverId!) : null
+		)));
 		
 		return TypedResults.Ok(output);
 	}
@@ -59,5 +63,13 @@ public sealed class PostList : IEndpoint
 			return await next(context);
 
 		}
+	}
+
+	private static string GetImageUrl(IServer server, string imageId)
+	{
+		var addresses = server.Features.Get<IServerAddressesFeature>();
+		var baseUrl = addresses?.Addresses.FirstOrDefault();
+		
+		return $"{baseUrl}/api/games/image/cover/{imageId}";
 	}
 }
