@@ -1,5 +1,6 @@
 using API.Data.EndpointFilters;
 using API.Domain.Game.Services;
+using API.Domain.Game.Services.Sync;
 using API.Domain.User.Session.Services;
 using API.Domain.User.SyncLibraryEvent.Models;
 using API.Domain.User.SyncLibraryEvent.Services;
@@ -13,17 +14,16 @@ public class PostSync : IEndpoint
 {
 	public static void Map(IEndpointRouteBuilder app) => app.MapPost("/sync", Handle)
 		.AddEndpointFilter<StorefrontConnectionFilter>();
-	
+
 	public sealed record Input(int StorefrontId);
 
 	private static async Task<Results<Ok, UnauthorizedHttpResult, BadRequest, InternalServerError<string>>> Handle(
 		[FromBody] Input request,
-		[FromServices] IEnumerable<ISyncLibraryService> syncLibraryServiceList,
+		[FromServices] ISyncLibraryService syncLibraryService,
 		[FromServices] ISessionService sessionService,
 		[FromServices] ISyncLibraryEventService syncLibraryEventService,
 		[FromServices] ILogger<PostSync> logger)
 	{
-		
 		var user = await sessionService.GetCurrentUserAsync();
 		ArgumentNullException.ThrowIfNull(user);
 
@@ -31,40 +31,31 @@ public class PostSync : IEndpoint
 		{
 			UserId = user.Id,
 			StartTime = DateTime.UtcNow,
-			StorefrontId = Storefronts.Steam
+			StorefrontId = request.StorefrontId
 		};
-		
+
 		try
 		{
-
-			if (request.StorefrontId == Storefronts.All)
+			try
 			{
-				try
+				if (request.StorefrontId == Storefronts.All)
 				{
-					foreach (var syncLibraryService in syncLibraryServiceList)
+					foreach (var storefrontId in SupportedStorefronts.StorefrontIdList)
 					{
-						await syncLibraryService.SyncAsync();
+						logger.LogInformation("Syncing all games for storefront {StorefrontId}", storefrontId);
+						await syncLibraryService.SyncAsync(storefrontId);
 					}
 				}
-				catch (Exception)
+				else
 				{
-					// Ignore
+					logger.LogInformation("Syncing games for storefront {StorefrontId}", request.StorefrontId);
+					await syncLibraryService.SyncAsync(request.StorefrontId);
 				}
 			}
-			else
+			catch (Exception ex)
 			{
-				ISyncLibraryService? syncLibraryService = syncLibraryServiceList.FirstOrDefault(s => s.StorefrontId == request.StorefrontId);
-
-				if (syncLibraryService == null)
-				{
-					logger.LogWarning("No sync library service found for storefront id: {StorefrontId}", request.StorefrontId);
-					return TypedResults.BadRequest();
-				}
-				
-				await syncLibraryService.SyncAsync();
+				logger.LogError("Error syncing games: {Message} \n {StackTrace}", ex.Message, ex.StackTrace);
 			}
-			
-		
 			
 			syncEvent.EndTime = DateTime.UtcNow;
 			syncEvent.SyncResult = SyncResult.Succeeded;
@@ -84,8 +75,7 @@ public class PostSync : IEndpoint
 			await syncLibraryEventService.CreateAsync(syncEvent);
 			return TypedResults.InternalServerError(e.Message);
 		}
-		
+
 		return TypedResults.Ok();
-	
 	}
 }

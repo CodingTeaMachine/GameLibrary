@@ -14,7 +14,7 @@ public class GameOnStorefrontService
 			.Select(gameIdKvp =>
 				new Models.GameOnStorefront
 				{
-					OutsideGameId = gameIdKvp.Key,
+					StorefrontGameId = gameIdKvp.Key,
 					GameId = gameIdKvp.Value,
 					StorefrontId = storefrontId
 				}).ToList();
@@ -25,15 +25,15 @@ public class GameOnStorefrontService
 	public async Task<IEnumerable<Models.GameOnStorefront>> GetLocalGamesFromOutsideGameIdListAsync(IEnumerable<string> outsideGameIds)
 	{
 		return await dbContext.GameOnStorefronts
-			.Where(gos => outsideGameIds.Contains(gos.OutsideGameId))
+			.Where(gos => outsideGameIds.Contains(gos.StorefrontGameId))
 			.ToListAsync();
 	}
 
 	public async Task<IEnumerable<string>> FilterAlreadySyncedOutsiderGameIdsAsync(List<string> outsideGameIds, long storefrontId)
 	{
 		var existingIds = await dbContext.GameOnStorefronts
-			.Where(x => outsideGameIds.Contains(x.OutsideGameId))
-			.Select(x => x.OutsideGameId)
+			.Where(x => outsideGameIds.Contains(x.StorefrontGameId))
+			.Select(x => x.StorefrontGameId)
 			.ToListAsync();
 		
 		return outsideGameIds.Except(existingIds).ToList();

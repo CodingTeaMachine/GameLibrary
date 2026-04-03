@@ -1,4 +1,4 @@
-using API.Domain.Game.Endpoints;
+using API.Domain.Storefront;
 using API.Domain.Storefront.Endpoints;
 using API.Domain.User.Session.Services;
 
@@ -11,6 +11,11 @@ public class StorefrontConnectionFilter : IEndpointFilter
 		var sessionService = context.HttpContext.RequestServices.GetRequiredService<ISessionService>();
 		
 		var storefrontId = context.GetArgument<PostSync.Input>(0).StorefrontId;
+		
+		// TODO: i18n
+		if(!SupportedStorefronts.StorefrontIdList.Contains(storefrontId))
+			return TypedResults.Problem("The requested storefront is not yet supported.", statusCode: 401);
+		
 		var connection = await sessionService.GetStorefrontConnectionAsync(storefrontId);
 		
 		// TODO: i18n

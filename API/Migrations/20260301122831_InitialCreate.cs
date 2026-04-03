@@ -461,7 +461,7 @@ namespace API.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_GameOnStorefronts_OutsideGameId_GameId_StorefrontId",
                 table: "GameOnStorefronts",
-                columns: new[] { "OutsideGameId", "GameId", "StorefrontId" },
+                columns: new[] { "StorefrontGameId", "GameId", "StorefrontId" },
                 unique: true);
 
             migrationBuilder.CreateIndex(

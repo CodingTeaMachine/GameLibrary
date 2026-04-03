@@ -21,19 +21,18 @@ public class UserOwnedGameOnStorefrontService(
 			.ToListAsync();
 	}
 
-	public async Task SaveToCurrentUserAsync(IEnumerable<Game.Models.Game> savedGames, long storefrontId)
+	public async Task SaveToCurrentUserAsync(IEnumerable<string> storefrontGameIdList, long storefrontId)
 	{
 		ApplicationUser.Models.ApplicationUser currentUser = (await sessionService.GetCurrentUserAsync())!;
-		var savedGameArray = savedGames as Game.Models.Game[] ?? savedGames.ToArray();
-		var savedGameIds = savedGameArray.Select(sg => sg.Id);
+		var savedGameIds = GetGameIdFromStorefrontGameId(storefrontGameIdList.ToList(), storefrontId);
 		
 		var gameIdsNotYetSavedToUser = await FilterGamesSavedToUserAsync(savedGameIds, currentUser.Id, storefrontId);
-		var gamesNotYetSavedToUser = savedGameArray.Where(sg => gameIdsNotYetSavedToUser.Contains(sg.Id));
+		var gamesNotYetSavedToUser = savedGameIds.Where(gameIdsNotYetSavedToUser.Contains);
 
-		IEnumerable<UserOwnedGameOnStorefront> userOwnedGameOnStorefront = gamesNotYetSavedToUser.Select(sg => new UserOwnedGameOnStorefront
+		IEnumerable<UserOwnedGameOnStorefront> userOwnedGameOnStorefront = gamesNotYetSavedToUser.Select(savedGameId => new UserOwnedGameOnStorefront
 		{
 			UserId = currentUser.Id,
-			GameId = sg.Id,
+			GameId = savedGameId,
 			StorefrontId = storefrontId
 		});
 		
@@ -53,6 +52,12 @@ public class UserOwnedGameOnStorefrontService(
 		return gameIds.Except(gamesOwnedByUser.Select(ugos => ugos.GameId));
 	}
 
-
+	private List<long> GetGameIdFromStorefrontGameId(List<string> storefrontGameIdList, long storefrontId)
+	{
+		return dbContext.Games
+			.Where(g => g.GameOnStorefronts.Any(gos => gos.StorefrontId == storefrontId && storefrontGameIdList.Contains(gos.StorefrontGameId)))
+			.Select(g => g.Id)
+			.ToList();
+	}
 	
 }

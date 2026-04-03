@@ -6,5 +6,5 @@ public interface IUserOwnedGameOnStorefrontService
 {
 	public Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId);
 	
-	public Task SaveToCurrentUserAsync(IEnumerable<Game.Models.Game> savedGames, long storefrontId);
+	public Task SaveToCurrentUserAsync(IEnumerable<string> storefrontGameIdList, long storefrontId);
 }

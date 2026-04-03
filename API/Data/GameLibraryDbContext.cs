@@ -111,7 +111,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 				.WithMany(s => s.GameOnStorefronts)
 				.HasForeignKey(go => go.StorefrontId);
 
-			e.HasIndex(go => new { go.OutsideGameId, go.GameId, go.StorefrontId }).IsUnique();
+			e.HasIndex(go => new { OutsideGameId = go.StorefrontGameId, go.GameId, go.StorefrontId }).IsUnique();
 		});
 
 		// GameSource -> Game (1-1, cascade) + Storefront

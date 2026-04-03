@@ -6,7 +6,7 @@ namespace API.Domain.Game.Subdomain.GameOnStorefront.Models;
 public class GameOnStorefront : BaseEntity
 {
 	[MaxLength(255)]
-	public required string OutsideGameId { get; set; }
+	public required string StorefrontGameId { get; set; }
 	
 	public long StorefrontId { get; set; }
 	public Storefront.Models.Storefront Storefront { get; set; } = null!;
