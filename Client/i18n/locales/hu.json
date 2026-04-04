@@ -53,6 +53,9 @@
 			"sync_games": "Játékok szinkronizálása",
 			"sync_games_dialog": {
 				"title": "Játékok szinkronizálása folyamatban..."
+			},
+			"sort_fields": {
+				"name": "Cím"
 			}
 		},
 		"login": {

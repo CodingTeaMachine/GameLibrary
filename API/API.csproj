@@ -9,7 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DotNetEnv" Version="3.1.1"/>
+        <PackageReference Include="DotNetEnv" Version="3.1.1" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.3" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.3" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.3" />
@@ -19,27 +19,28 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
-        <PackageReference Include="Scalar.AspNetCore" Version="2.4.7"/>
-        <PackageReference Include="Serilog.AspNetCore" Version="9.0.0"/>
-        <PackageReference Include="Serilog.Settings.Configuration" Version="9.0.0"/>
-        <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0"/>
-        <PackageReference Include="Serilog.Sinks.File" Version="7.0.0"/>
+        <PackageReference Include="Scalar.AspNetCore" Version="2.4.7" />
+        <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+        <PackageReference Include="Serilog.Settings.Configuration" Version="9.0.0" />
+        <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+        <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+        <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.2" />
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="./Logs"/>
+        <Folder Include="./Logs" />
         <Folder Include="Data\Images\GameCovers\" />
-        <Folder Include="Domain\StorefrontConnection\"/>
-        <Folder Include="Domain\User\Auth\Models\"/>
-        <Folder Include="Logs\"/>
-        <Folder Include="Migrations\"/>
+        <Folder Include="Domain\StorefrontConnection\" />
+        <Folder Include="Domain\User\Auth\Models\" />
+        <Folder Include="Logs\" />
+        <Folder Include="Migrations\" />
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\ApiCommon\ApiCommon.csproj"/>
-        <ProjectReference Include="..\Common\Common.csproj"/>
-        <ProjectReference Include="..\DbCommon\DbCommon.csproj"/>
-        <ProjectReference Include="..\IGDB\IGDB.csproj"/>
+        <ProjectReference Include="..\ApiCommon\ApiCommon.csproj" />
+        <ProjectReference Include="..\Common\Common.csproj" />
+        <ProjectReference Include="..\DbCommon\DbCommon.csproj" />
+        <ProjectReference Include="..\IGDB\IGDB.csproj" />
     </ItemGroup>
 
     <!--Registered library providers-->

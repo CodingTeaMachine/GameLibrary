@@ -53,6 +53,9 @@
 			"sync_games": "Sync games",
 			"sync_games_dialog": {
 				"title": "Syncing games..."
+			},
+			"sort_fields": {
+				"name": "Title"
 			}
 		},
 		"login": {

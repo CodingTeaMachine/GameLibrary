@@ -1,4 +1,6 @@
 using API.Data;
+using API.Data.DataHandling;
+using API.Data.DataHandling.Filter;
 using API.Domain.Storefront;
 using API.Domain.User.OwnedGames.Models;
 using API.Domain.User.Session.Services;
@@ -12,13 +14,27 @@ public class UserOwnedGameOnStorefrontService(
 	) : IUserOwnedGameOnStorefrontService
 {
 
-	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId)
+	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId, SortOptions sort, FilterOptions[] filters)
 	{
-		return await dbContext.UserOwnedGamesOnStorefronts
+		var query = dbContext.UserOwnedGamesOnStorefronts
 			.Where(ugos => ugos.UserId == userId)
 			.Where(ugos => storefrontId == Storefronts.All || ugos.StorefrontId == storefrontId)
-			.Include(ugos => ugos.Game)
-			.ToListAsync();
+			.ApplyFilters(filters, UserOwnedGameOnStorefrontQueryOptions.Instance)
+			.ApplySort(sort, UserOwnedGameOnStorefrontQueryOptions.Instance)
+			.Include(ugos => ugos.Game);
+		
+		return await query.ToListAsync();
+	}
+	
+	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId)
+	{
+		var query = dbContext.UserOwnedGamesOnStorefronts
+			.Where(ugos => ugos.UserId == userId)
+			.Where(ugos => storefrontId == Storefronts.All || ugos.StorefrontId == storefrontId)
+			.Include(ugos => ugos.Game);
+		
+		
+		return await query.ToListAsync();
 	}
 
 	public async Task SaveToCurrentUserAsync(IEnumerable<string> storefrontGameIdList, long storefrontId)

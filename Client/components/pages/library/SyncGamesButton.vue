@@ -59,7 +59,7 @@ async function syncGames(storefrontId: number) {
 	
 	<DropdownMenu>
 		<DropdownMenuTrigger as-child>
-			<Button class="w-fit self-end">
+			<Button class="w-fit">
 				<RefreshCw/>
 				{{$i18n.t("pages.library.sync_games")}}
 			</Button>
