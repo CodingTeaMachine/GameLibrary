@@ -10,7 +10,7 @@ namespace API.Domain.Game;
 [Autoloaded]
 public class ServiceRegistry : IServiceRegistry
 {
-	public ServiceRegistryRegisterOrder Order { get; } = ServiceRegistryRegisterOrder.Service;
+	public ServiceRegistryRegisterOrder Order => ServiceRegistryRegisterOrder.Service;
 
 	public void RegisterServices(IServiceCollection registry)
 	{
@@ -20,5 +20,6 @@ public class ServiceRegistry : IServiceRegistry
 		registry.AddScoped<ISyncLibraryService, SyncLibraryService>();
 		registry.AddScoped<ISyncCoverImageService, SyncCoverImageService>();
 		registry.AddScoped<IgdbExternalGameToGameMapper>();
+		registry.AddScoped<ISyncGamesToUserUnit, SyncGamesToUserUnit>();
 	}
 }

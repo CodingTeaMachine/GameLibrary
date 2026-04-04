@@ -29,7 +29,7 @@ public class GameOnStorefrontService
 			.ToListAsync();
 	}
 
-	public async Task<IEnumerable<string>> FilterAlreadySyncedOutsiderGameIdsAsync(List<string> outsideGameIds, long storefrontId)
+	public async Task<List<string>> FilterAlreadySyncedOutsiderGameIdsAsync(List<string> outsideGameIds, long storefrontId)
 	{
 		var existingIds = await dbContext.GameOnStorefronts
 			.Where(x => outsideGameIds.Contains(x.StorefrontGameId))
