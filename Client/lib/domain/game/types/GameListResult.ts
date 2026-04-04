@@ -1,6 +1,6 @@
 export type GameListResult = {
 	Id: number,
 	Name: string,
-	StorefrontId: number,
+	StorefrontIdList: number[],
 	CoverUrl: string|null,
 }

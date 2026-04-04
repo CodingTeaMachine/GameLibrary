@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace API.Data.DataHandling;
+namespace API.Data.DataHandling.SortAndFilter;
 
 public abstract class AItemQueryOptions<TItem>
 {
@@ -19,7 +19,6 @@ public abstract class AItemQueryOptions<TItem>
 	}
 
 	public abstract HashSet<string> SortableFields { get; }
-	
+
 	public abstract HashSet<string> FilterableFields { get; }
-	
 }

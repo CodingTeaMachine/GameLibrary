@@ -1,15 +1,12 @@
-using API.Data.DataHandling;
-using API.Data.DataHandling.Filter;
-using API.Data.Seeders;
-using API.Domain.Game.Services;
+using API.Data.DataHandling.SortAndFilter;
+using API.Domain.Game.Mappers.OutputMappers;
+using API.Domain.Game.Models.Outputs;
 using API.Domain.Storefront;
 using API.Domain.Storefront.Services;
 using API.Domain.User.ApplicationUser.Models;
 using API.Domain.User.OwnedGames.Services;
 using API.Domain.User.Session.Services;
 using ApiCommon;
-using Microsoft.AspNetCore.Hosting.Server;
-using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,33 +17,21 @@ public sealed class PostList : IEndpoint
 	public static void Map(IEndpointRouteBuilder app) => app.MapPost("/list", Handle)
 		.AddEndpointFilter<InputFilter>();
 
-	private sealed record Input(
-		long StorefrontId,
-		SortOptions Sort,
-		FilterOptions[] Filters
-	);
+	private sealed record Input(long StorefrontId) : QueryableEntityInput;
 
 	private sealed record Output(IEnumerable<GameListResult> Games);
-
-	private sealed record GameListResult(long Id, string Name, long StorefrontId, string? CoverUrl = null);
 
 	private static async Task<Ok<Output>> Handle(
 		[FromBody] Input request,
 		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
 		[FromServices] ISessionService sessionService,
-		[FromServices] IServer server)
+		[FromServices] UserOwnedGameOnStorefrontToGameListResultMapper mapper)
 	{
 		ApplicationUser user = (await sessionService.GetCurrentUserAsync())!;
 
-		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, request.StorefrontId, request.Sort, request.Filters);
+		var games = await userOwnedGameOnStorefrontService.ListByUserIdAsync(user.Id, request.StorefrontId, request);
 
-		//TODO: Move to Mapper
-		var output = new Output(Games: games.Select(ugos => new GameListResult(
-			Id: ugos.GameId,
-			Name: ugos.Game.Name,
-			StorefrontId: ugos.StorefrontId,
-			CoverUrl: ugos.Game.CoverId != null ? GetImageUrl(server, ugos.Game.CoverId!) : null
-		)));
+		var output = new Output(Games: mapper.MapList(games));
 
 		return TypedResults.Ok(output);
 	}
@@ -69,13 +54,5 @@ public sealed class PostList : IEndpoint
 
 			return await next(context);
 		}
-	}
-
-	private static string GetImageUrl(IServer server, string imageId)
-	{
-		var addresses = server.Features.Get<IServerAddressesFeature>();
-		var baseUrl = addresses?.Addresses.FirstOrDefault();
-
-		return $"{baseUrl}/api/games/image/cover/{imageId}";
 	}
 }

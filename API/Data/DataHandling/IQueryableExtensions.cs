@@ -1,5 +1,7 @@
 using System.Linq.Dynamic.Core;
-using API.Data.DataHandling.Filter;
+using API.Data.DataHandling.SortAndFilter;
+using API.Data.DataHandling.SortAndFilter.Filter;
+using API.Data.DataHandling.SortAndFilter.Sort;
 
 namespace API.Data.DataHandling;
 
@@ -12,10 +14,9 @@ public static class IQueryableExtensions
 	{
 		foreach (var filter in filters)
 		{
-			
 			var property = options.FilterableFields.FirstOrDefault(p => p == filter.Field)
 			               ?? throw new ArgumentException($"Filtering on '{filter.Field}' is not allowed.");
-			
+
 			switch (filter.Value.Values.Length)
 			{
 				case 0:
@@ -28,9 +29,10 @@ public static class IQueryableExtensions
 					break;
 			}
 		}
+
 		return query;
 	}
-	
+
 	public static IQueryable<T> ApplySort<T>(
 		this IQueryable<T> query,
 		SortOptions sort,
@@ -39,12 +41,18 @@ public static class IQueryableExtensions
 	{
 		var property = options.SortableFields.FirstOrDefault(p => p == sort.Field)
 		               ?? throw new ArgumentException($"Sorting on '{sort.Field}' is not allowed.");
-		
+
 		return sort.Direction switch
 		{
-			SortDirection.Ascending  => query.OrderBy(property),
+			SortDirection.Ascending => query.OrderBy(property),
 			SortDirection.Descending => query.OrderBy($"{property} descending"),
 			_ => query
 		};
 	}
+
+	public static IQueryable<T> If<T>(
+		this IQueryable<T> query,
+		bool condition,
+		Func<IQueryable<T>, IQueryable<T>> transform)
+		=> condition ? transform(query) : query;
 }

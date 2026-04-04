@@ -1,4 +1,4 @@
-namespace API.Data.DataHandling;
+namespace API.Data.DataHandling.SortAndFilter.Sort;
 
 public enum SortDirection
 {

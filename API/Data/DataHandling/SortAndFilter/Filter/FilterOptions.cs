@@ -1,6 +1,4 @@
-using System.Text.Json.Serialization;
-
-namespace API.Data.DataHandling.Filter;
+namespace API.Data.DataHandling.SortAndFilter.Filter;
 
 public record FilterOptions
 {
