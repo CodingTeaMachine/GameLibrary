@@ -1,5 +1,5 @@
-import {z} from 'zod';
-import { type LucideIcon } from 'lucide-vue-next'
+import { z } from "zod";
+import { type LucideIcon } from "lucide-vue-next";
 
 import type { Storefront as StorefrontType } from "~/lib/domain/storefront/types/Storefront";
 
@@ -18,7 +18,6 @@ export const useSupportedStorefronts = (): StorefrontType[] => {
 		{
 			Id: Storefront.Steam,
 			Name: $i18n.t('library_providers.steam'),
-			UrlName: "steam",
 		}
 	]
 };

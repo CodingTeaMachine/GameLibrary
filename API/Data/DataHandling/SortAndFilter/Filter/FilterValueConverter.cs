@@ -9,14 +9,26 @@ public class FilterValueConverter : JsonConverter<FilterValue>
 	{
 		if (reader.TokenType == JsonTokenType.StartArray)
 		{
-			var values = JsonSerializer.Deserialize<string[]>(ref reader, options)!;
-			return new FilterValue(values);
+			var values = new List<string>();
+			while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+			{
+				values.Add(ReadScalar(ref reader));
+			}
+
+			return new FilterValue([.. values]);
 		}
 
-		// scalar — wrap it in an array internally
-		var value = reader.GetString()!;
-		return new FilterValue([value]);
+		return new FilterValue([ReadScalar(ref reader)]);
 	}
+
+	private static string ReadScalar(ref Utf8JsonReader reader) => reader.TokenType switch
+	{
+		JsonTokenType.String => reader.GetString()!,
+		JsonTokenType.Number => reader.GetInt64().ToString(),
+		JsonTokenType.True => "true",
+		JsonTokenType.False => "false",
+		_ => throw new JsonException($"Unexpected token type: {reader.TokenType}")
+	};
 
 	public override void Write(Utf8JsonWriter writer, FilterValue value, JsonSerializerOptions options)
 	{

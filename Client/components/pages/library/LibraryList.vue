@@ -7,13 +7,19 @@ import { Storefront } from "~/lib/constants/Storefront";
 import { type FilterAndSortInput, sortDirection } from "~/lib/domain/game/types/FilterAndSortInput";
 import SortButton from "~/components/pages/library/SortButton.vue";
 import GameCard from "~/components/pages/library/GameCard.vue";
+import StorefrontFitlerButton from "~/components/pages/library/StorefrontFitlerButton.vue";
 
 //TOD: i18n
 const { $i18n } = useNuxtApp();
 
 
 const filterAndSort = ref<FilterAndSortInput>({
-	filters: [],
+	filters: [
+		{
+			field: "StorefrontId",
+			value: [] as number[],
+		}
+	],
 	sort: {
 		field: "Name",
 		direction: sortDirection.Ascending
@@ -39,8 +45,9 @@ const reloadGameList = () => {
 		<div class="flex flex-col gap-4">
 
 			<div class="flex flex-row w-full justify-between">
-				<div class="sorting and filter">
+				<div id="sorting-and-filter" class="flex flex-row gap-2">
 					<SortButton v-model="filterAndSort.sort"/>
+					<StorefrontFitlerButton v-model="filterAndSort.filters[0]!.value as number[]"/>
 				</div>
 
 				<div id="search-bar">
@@ -65,13 +72,5 @@ const reloadGameList = () => {
 </template>
 
 <style scoped>
-
-.cover-image-placeholder,
-.cover-image {
-	width: 264px;
-	height: 352px;
-	flex-shrink: 0;
-	object-fit: scale-down;
-}
 
 </style>

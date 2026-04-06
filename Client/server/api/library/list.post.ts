@@ -19,13 +19,15 @@ export default defineEventHandler(async (event): Promise<ListGameResponse | void
 		}));
 	}
 
+	console.log(requestParams.data.filterAndSort);
+
 	try {
 		const http = createHttp(event);
 		const { data } = await http.post<ListGameResponse>("/api/games/list", {
 			StorefrontId:
 			requestParams.data.StorefrontId,
-			Filters: requestParams.data.filterAndSort.filters.map(filter => ({
-				Name: filter.name,
+			Filters: requestParams.data.filterAndSort.filters.filter(f => Object.keys(f).length !== 0).map(filter => ({
+				Field: filter.field,
 				Value: filter.value,
 			})),
 			Sort: {

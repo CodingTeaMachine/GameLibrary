@@ -5,7 +5,7 @@ namespace API.Domain.User.OwnedGames.Services;
 
 public interface IUserOwnedGameOnStorefrontService
 {
-	public Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId,
+	public Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId,
 		QueryableEntityInput queryInput);
 
 	public Task SaveToCurrentUserAsync(IEnumerable<string> storefrontGameIdList, long storefrontId);

@@ -13,12 +13,11 @@ public class UserOwnedGameOnStorefrontService(
 	ISessionService sessionService
 ) : IUserOwnedGameOnStorefrontService
 {
-	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId,
+	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId,
 		QueryableEntityInput queryInput)
 	{
 		return await dbContext.UserOwnedGamesOnStorefronts
 			.Where(ugos => ugos.UserId == userId)
-			.If(storefrontId != Storefronts.All, q => q.Where(ugos => ugos.StorefrontId == storefrontId))
 			.ApplyFilters(queryInput.Filters, UserOwnedGameOnStorefrontQueryOptions.Instance)
 			.If(queryInput.Sort is not null,
 				q => q.ApplySort(queryInput.Sort!, UserOwnedGameOnStorefrontQueryOptions.Instance))

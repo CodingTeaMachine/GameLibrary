@@ -19,8 +19,6 @@ public static class IQueryableExtensions
 
 			switch (filter.Value.Values.Length)
 			{
-				case 0:
-					continue;
 				case 1:
 					query = query.Where($"{property} == @0", filter.Value.Single);
 					break;

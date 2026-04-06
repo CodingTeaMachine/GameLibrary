@@ -6,7 +6,8 @@
 	},
 	"common": {
 		"error_messages": {
-			"unknown_error": "Ismeretnlen hiba történt"
+			"unknown_error": "Ismeretnlen hiba történt",
+			"no_items_found": "No items found"
 		},
 		"inputs": {
 			"email": "Email",
@@ -56,6 +57,10 @@
 			},
 			"sort_fields": {
 				"name": "Cím"
+			},
+			"filter_fields": {
+				"libraries": "Könyvtárak",
+				"select_libraries": "Könyvtárak kiválasztása..."
 			}
 		},
 		"login": {

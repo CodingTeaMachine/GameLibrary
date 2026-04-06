@@ -6,7 +6,8 @@
 	},
 	"common": {
 		"error_messages": {
-			"unknown_error": "An unknonwn error occured"
+			"unknown_error": "An unknown error occured",
+			"no_items_found": "No items found"
 		},
 		"inputs": {
 			"email": "Email",
@@ -56,6 +57,10 @@
 			},
 			"sort_fields": {
 				"name": "Title"
+			},
+			"filter_fields": {
+				"libraries": "Libraries",
+				"select_libraries": "Select libraries..."
 			}
 		},
 		"login": {

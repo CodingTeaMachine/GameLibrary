@@ -6,5 +6,5 @@ namespace API.Data.DataHandling.SortAndFilter;
 public record QueryableEntityInput
 {
 	public SortOptions? Sort { get; init; }
-	public FilterOptions[] Filters { get; init; } = [];
+	public List<FilterOptions> Filters { get; init; } = [];
 }

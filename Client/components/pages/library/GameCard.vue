@@ -39,3 +39,14 @@ const props = defineProps<Props>();
 		<div class="text-center">{{ game.Name }}</div>
 	</div>
 </template>
+
+<style scoped>
+.cover-image-placeholder,
+.cover-image {
+	width: 264px;
+	height: 352px;
+	flex-shrink: 0;
+	object-fit: scale-down;
+}
+
+</style>
