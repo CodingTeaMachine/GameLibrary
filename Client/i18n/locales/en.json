@@ -60,7 +60,8 @@
 			},
 			"filter_fields": {
 				"libraries": "Libraries",
-				"select_libraries": "Select libraries..."
+				"select_libraries": "Select libraries...",
+				"search_in_title": "Search in title..."
 			}
 		},
 		"login": {

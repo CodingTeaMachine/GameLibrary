@@ -60,7 +60,8 @@
 			},
 			"filter_fields": {
 				"libraries": "Könyvtárak",
-				"select_libraries": "Könyvtárak kiválasztása..."
+				"select_libraries": "Könyvtárak kiválasztása...",
+				"search_in_title": "Keresés címben..."
 			}
 		},
 		"login": {

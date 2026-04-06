@@ -8,28 +8,38 @@ import { type FilterAndSortInput, sortDirection } from "~/lib/domain/game/types/
 import SortButton from "~/components/pages/library/SortButton.vue";
 import GameCard from "~/components/pages/library/GameCard.vue";
 import StorefrontFitlerButton from "~/components/pages/library/StorefrontFitlerButton.vue";
+import SearchBar from "~/components/pages/library/SearchBar.vue";
+import { FilterOperator } from "~/lib/helpers/FilterOperator";
 
 //TOD: i18n
 const { $i18n } = useNuxtApp();
 
 
 const filterAndSort = ref<FilterAndSortInput>({
-	filters: [
+	Filters: [
 		{
-			field: "StorefrontId",
-			value: [] as number[],
+			Field: "StorefrontId",
+			Value: [] as number[],
+		},
+		{
+			Field: "Game.Name",
+			Value: "" as string,
+			Operator: FilterOperator.ContainsInsensitive
 		}
 	],
-	sort: {
-		field: "Name",
-		direction: sortDirection.Ascending
+	Sort: {
+		Field: "Name",
+		Direction: sortDirection.Ascending
 	}
 });
 
 const {
 	data: gamesFromApi,
 	refresh: refreshGameList
-} = useApi<ListGameResponse>("/api/library/list", { method: "POST", body: { StorefrontId: Storefront.All, filterAndSort } });
+} = useApi<ListGameResponse>("/api/library/list", {
+	method: "POST",
+	body: { StorefrontId: Storefront.All, FilterAndSort: filterAndSort }
+});
 
 const gameList = computed(() => (gamesFromApi.value as ListGameResponse)?.Games ?? []);
 
@@ -44,17 +54,17 @@ const reloadGameList = () => {
 	<ClientOnly>
 		<div class="flex flex-col gap-4">
 
-			<div class="flex flex-row w-full justify-between">
-				<div id="sorting-and-filter" class="flex flex-row gap-2">
-					<SortButton v-model="filterAndSort.sort"/>
-					<StorefrontFitlerButton v-model="filterAndSort.filters[0]!.value as number[]"/>
+			<div class="grid grid-cols-3 gap-4">
+				<div id="sorting-and-filter" class="flex flex-row gap-2 justify-self-start">
+					<SortButton v-model="filterAndSort.Sort"/>
+					<StorefrontFitlerButton v-model="filterAndSort.Filters[0]!.Value as number[]"/>
 				</div>
 
-				<div id="search-bar">
-
+				<div id="search-bar" class="justify-self-center">
+					<SearchBar v-model="filterAndSort.Filters[1]!.Value as string"/>
 				</div>
 
-				<div id="sync-button">
+				<div id="sync-button" class="justify-self-end">
 					<SyncGamesButton @reloadList="reloadGameList"/>
 				</div>
 			</div>

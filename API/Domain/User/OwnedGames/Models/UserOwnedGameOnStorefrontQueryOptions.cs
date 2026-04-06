@@ -13,6 +13,7 @@ public class UserOwnedGameOnStorefrontQueryOptions : AItemQueryOptions<UserOwned
 
 	public override HashSet<string> FilterableFields =>
 	[
-		F(x => x.StorefrontId)
+		F(x => x.StorefrontId),
+		F(x => x.Game.Name)
 	];
 }

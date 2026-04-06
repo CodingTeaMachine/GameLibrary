@@ -1,22 +1,24 @@
 import { z } from "zod";
 import { StorefrontParamSchema } from "~/server/utils/schemas/storefront/storefrontParam";
 import { sortDirection } from "~/lib/domain/game/types/FilterAndSortInput";
+import { FilterOperator } from "~/lib/helpers/FilterOperator";
 
 export const FilterSchema = z.object({
-	field: z.string(),
-	value: z.any(),
+	Field: z.string(),
+	Value: z.any(),
+	Operator: z.enum(FilterOperator).optional(),
 });
 
 export const SortSchema = z.object({
-	field: z.string(),
-	direction: z.nativeEnum(sortDirection)
+	Field: z.string(),
+	Direction: z.nativeEnum(sortDirection)
 });
 
 export const FilterAndSortSchema = z.object({
-	filters: z.array(FilterSchema),
-	sort: SortSchema
+	Filters: z.array(FilterSchema),
+	Sort: SortSchema
 });
 
 export const ListGamesSchema = StorefrontParamSchema.extend({
-	filterAndSort: FilterAndSortSchema
+	FilterAndSort: FilterAndSortSchema
 });

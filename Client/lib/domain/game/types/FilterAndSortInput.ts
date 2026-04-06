@@ -1,6 +1,8 @@
+import type { FilterOperator } from "~/lib/helpers/FilterOperator";
+
 export type FilterAndSortInput = {
-	sort: SortOptions,
-	filters: FilterOptions[],
+	Sort: SortOptions,
+	Filters: FilterOptions[],
 };
 
 export enum sortDirection {
@@ -9,8 +11,8 @@ export enum sortDirection {
 }
 
 export type SortOptions = {
-	field: string,
-	direction: sortDirection,
+	Field: string,
+	Direction: sortDirection,
 }
 
 export type SortOptionsListItem = {
@@ -19,6 +21,7 @@ export type SortOptionsListItem = {
 } & SortOptions;
 
 export type FilterOptions = {
-	field: string,
-	value: string | number | boolean | string[] | number[] | boolean[],
+	Field: string,
+	Value: string | number | boolean | string[] | number[] | boolean[],
+	Operator?: FilterOperator
 };

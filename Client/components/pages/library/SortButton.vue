@@ -15,26 +15,26 @@ const { $i18n } = useNuxtApp();
 const sortOptionsList: SortOptionsListItem[] = [
 	{
 		icon: "lucide-arrow-down-a-z",
-		field: "Game.Name",
+		Field: "Game.Name",
 		title: $i18n.t('pages.library.sort_fields.name'),
-		direction: sortDirection.Ascending,
+		Direction: sortDirection.Ascending,
 	},
 	{
 		icon: "lucide-arrow-down-z-a",
-		field: "Game.Name",
+		Field: "Game.Name",
 		title: $i18n.t('pages.library.sort_fields.name'),
-		direction: sortDirection.Descending,
+		Direction: sortDirection.Descending,
 	},
 ];
 
 function setSelectedSortOption(sortOption: SortOptionsListItem) {
 	model.value = {
-		field: sortOption.field,
-		direction: sortOption.direction
+		Field: sortOption.Field,
+		Direction: sortOption.Direction
 	}
 }
 
-const selectedSortOptionListItem = computed<SortOptionsListItem>(() => sortOptionsList.find(sortOption => sortOption.field === model.value?.field && sortOption.direction === model.value?.direction) ?? sortOptionsList[0]!);
+const selectedSortOptionListItem = computed<SortOptionsListItem>(() => sortOptionsList.find(sortOption => sortOption.Field === model.value?.Field && sortOption.Direction === model.value?.Direction) ?? sortOptionsList[0]!);
 
 onMounted(() => {
 	setSelectedSortOption(sortOptionsList[0]!)

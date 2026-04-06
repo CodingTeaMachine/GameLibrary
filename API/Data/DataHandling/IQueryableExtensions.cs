@@ -14,18 +14,20 @@ public static class IQueryableExtensions
 	{
 		foreach (var filter in filters)
 		{
+			// Validate that the field is allowed
 			var property = options.FilterableFields.FirstOrDefault(p => p == filter.Field)
 			               ?? throw new ArgumentException($"Filtering on '{filter.Field}' is not allowed.");
 
-			switch (filter.Value.Values.Length)
-			{
-				case 1:
-					query = query.Where($"{property} == @0", filter.Value.Single);
-					break;
-				default:
-					query = query.Where($"{property} in @0", filter.Value.Values);
-					break;
-			}
+			// Resolve the field type (you need a method in options)
+			var fieldType = options.GetFieldType(property);
+
+			// Determine the effective operator
+			var op = filter.Resolve(fieldType);
+
+			filter.Validate(fieldType, op);
+
+			// Delegate to the centralized FilterQueryBuilder
+			query = FilterQueryBuilder.ApplyFilter(query, property, filter.Value, op);
 		}
 
 		return query;
