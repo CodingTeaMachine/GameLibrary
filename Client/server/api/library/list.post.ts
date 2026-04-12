@@ -19,8 +19,6 @@ export default defineEventHandler(async (event): Promise<ListGameResponse | void
 		}));
 	}
 
-	console.log(requestParams.data.FilterAndSort);
-
 	try {
 		const http = createHttp(event);
 		const { data } = await http.post<ListGameResponse>("/api/games/list", {

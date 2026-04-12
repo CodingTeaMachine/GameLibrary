@@ -23,6 +23,11 @@ public class ServiceRegistry : IServiceRegistry
 		registry.AddScoped<IgdbExternalGameToGameMapper>();
 		registry.AddScoped<ISyncGamesToUserUnit, SyncGamesToUserUnit>();
 
-		registry.AddScoped<UserOwnedGameOnStorefrontToGameListResultMapper>();
+		registry
+			.AddScoped<IUserOwnedGameOnStorefrontToGameListResultMapper,
+				UserOwnedGameOnStorefrontToGameListResultMapper>();
+		registry.AddScoped<IGameToGetGameResultMapper, GameToGetGameResultMapper>();
+
+		registry.AddScoped<ICoverImageUrlResolver, CoverImageUrlResolver>();
 	}
 }

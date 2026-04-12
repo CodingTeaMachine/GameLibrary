@@ -11,6 +11,7 @@ export enum Routes {
 
 	//Library
 	Library = "/library",
+	Game = "/game/:id",
 
 	//Extra
 	Support = '/support',

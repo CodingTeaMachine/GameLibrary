@@ -13,8 +13,9 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-	<div class="flex flex-col gap-2">
-		<div class="relative w-[264px] h-[352px]">
+	<RouterLink :to="{name: 'game-id', params: {id: game.Id}}"
+	            class="flex flex-col items-center gap-2 rounded hover:bg-secondary duration-100 py-3">
+		<div class="relative w-[238px] h-[317px]">
 			<img
 				v-if="game.CoverUrl"
 				:src="game.CoverUrl"
@@ -36,8 +37,8 @@ const props = defineProps<Props>();
 			</div>
 		</div>
 
-		<div class="text-center">{{ game.Name }}</div>
-	</div>
+		<div>{{ game.Name }}</div>
+	</RouterLink>
 </template>
 
 <style scoped>

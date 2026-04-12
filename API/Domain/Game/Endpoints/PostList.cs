@@ -22,7 +22,7 @@ public sealed class PostList : IEndpoint
 		[FromBody] Input request,
 		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
 		[FromServices] ISessionService sessionService,
-		[FromServices] UserOwnedGameOnStorefrontToGameListResultMapper mapper)
+		[FromServices] IUserOwnedGameOnStorefrontToGameListResultMapper mapper)
 	{
 		ApplicationUser user = (await sessionService.GetCurrentUserAsync())!;
 

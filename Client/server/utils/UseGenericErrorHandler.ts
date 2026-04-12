@@ -1,7 +1,8 @@
-import { isAxiosError, type AxiosError } from "axios";
+import { type AxiosError, isAxiosError } from "axios";
 import { HTTPStatusCode } from "~/lib/HTTPStatusCode";
 
 export const useGenericErrorHandler = (error: AxiosError<ApiError> | {statusCode: HTTPStatusCode, statusMessage: string}) => {
+
 	if (isAxiosError(error)) {
 		return createError({
 			statusCode: error.status,
