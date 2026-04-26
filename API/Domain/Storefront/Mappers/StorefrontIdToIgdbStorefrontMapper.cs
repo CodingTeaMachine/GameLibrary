@@ -25,7 +25,7 @@ public class StorefrontIdToIgdbStorefrontMapper : IStorefrontIdToIgdbStorefrontM
 			Storefronts.Itchio => ExternalGameSourceConst.Itchio.Id,
 			Storefronts.XboxMarketplace => ExternalGameSourceConst.XboxMarketplace.Id,
 			Storefronts.Kartridge => ExternalGameSourceConst.Kartridge.Id,
-			Storefronts.PlaystationStoreUs => ExternalGameSourceConst.PlaystationStoreUs.Id,
+			Storefronts.PlaystationStore => ExternalGameSourceConst.PlaystationStoreUs.Id,
 			Storefronts.FocusEntertainment => ExternalGameSourceConst.FocusEntertainment.Id,
 			Storefronts.XboxGamePassUltimateCloud => ExternalGameSourceConst.XboxGamePassUltimateCloud.Id,
 			Storefronts.GameJolt => ExternalGameSourceConst.GameJolt.Id,
@@ -55,7 +55,7 @@ public class StorefrontIdToIgdbStorefrontMapper : IStorefrontIdToIgdbStorefrontM
 			var x when x == ExternalGameSourceConst.Itchio.Id => Storefronts.Itchio,
 			var x when x == ExternalGameSourceConst.XboxMarketplace.Id => Storefronts.XboxMarketplace,
 			var x when x == ExternalGameSourceConst.Kartridge.Id => Storefronts.Kartridge,
-			var x when x == ExternalGameSourceConst.PlaystationStoreUs.Id => Storefronts.PlaystationStoreUs,
+			var x when x == ExternalGameSourceConst.PlaystationStoreUs.Id => Storefronts.PlaystationStore,
 			var x when x == ExternalGameSourceConst.FocusEntertainment.Id => Storefronts.FocusEntertainment,
 			var x when x == ExternalGameSourceConst.XboxGamePassUltimateCloud.Id => Storefronts
 				.XboxGamePassUltimateCloud,

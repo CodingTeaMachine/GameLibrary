@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/shadcn/ui/card";
 import { Button } from "~/components/shadcn/ui/button";
-import { Storefront, StorefrontIcons, useSupportedStorefronts } from "~/lib/constants/Storefront";
+import { Storefront, useSyncSupportedStorefronts } from "~/lib/constants/Storefront";
 import { useSteam } from "~/composables/useSteam";
 
 const { $i18n } = useNuxtApp();
 
-const supportedStorefronts = useSupportedStorefronts();
+const supportedStorefronts = useSyncSupportedStorefronts();
 
 const connectStorefront = (storefront: Storefront) => {
 	if (storefront === Storefront.Steam) {
@@ -30,10 +30,11 @@ const connectStorefront = (storefront: Storefront) => {
 
 						<template v-for="connectedStorefront in supportedStorefronts" :key="connectedStorefront.title">
 							<Button class="w-2/3 mx-auto" @click="() => connectStorefront(connectedStorefront.Id)">
-								
-								<template v-if="connectedStorefront.Id in StorefrontIcons">
-									<Icon v-if="typeof StorefrontIcons[connectedStorefront.Id] === 'string'" :name="StorefrontIcons[connectedStorefront.Id] as string"/>
-									<component v-else :is="StorefrontIcons[connectedStorefront.Id]"/>
+
+								<template v-if="connectedStorefront.Icon !== undefined">
+									<Icon v-if="typeof connectedStorefront.Icon === 'string'"
+									      :name="connectedStorefront.Icon as string"/>
+									<component v-else :is="connectedStorefront.Icon"/>
 								</template>
 								
 								{{ connectedStorefront.Name }}

@@ -2,7 +2,28 @@
 	"app_title": "Game Library",
 	"library_providers": {
 		"all": "All",
-		"steam": "Steam"
+		"steam": "Steam",
+		"giant_bomb": "GiantBomb",
+		"gog": "GOG",
+		"youtube": "Youtube",
+		"microsoft": "Microsoft Store",
+		"apple": "Apple",
+		"twitch": "Twitch",
+		"android": "Android",
+		"amazon": "Amazon",
+		"amazon_luna": "Amazon Luna",
+		"amazon_adg": "Amazon ADG",
+		"epic_games_store": "Epic Games Store",
+		"oculus": "Oculus",
+		"utomik": "Utomik",
+		"itchio": "Itchio",
+		"xbox_marketplace": "Xbox Marketplace",
+		"kartridge": "Kartridge",
+		"playstation_store": "Playstation Store US",
+		"focus_entertainment": "Focus Entertainment",
+		"xbox_game_pass_ultimate_cloud": "Xbox Game Pass Ultimate Cloud",
+		"game_jolt": "GameJolt",
+		"igdb": "IGDB"
 	},
 	"common": {
 		"error_messages": {
@@ -39,6 +60,7 @@
 		"forgot_password": "Forgot password",
 		"home": "Home",
 		"library": "Library",
+		"view_game": "View Game",
 		"login": "Login",
 		"logout": "Log out",
 		"privacy_policy": "Privacy Policy",
@@ -63,6 +85,11 @@
 				"select_libraries": "Select libraries...",
 				"search_in_title": "Search in title..."
 			}
+		},
+		"view_game": {
+			"summary": "Summary",
+			"no_summary": "No summary available",
+			"available_on": "Available on"
 		},
 		"login": {
 			"dont_have_an_account": "Don't have an account?",

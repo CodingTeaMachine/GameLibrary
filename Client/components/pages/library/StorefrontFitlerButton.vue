@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useSupportedStorefronts } from "~/lib/constants/Storefront";
+import { useSyncSupportedStorefronts } from "~/lib/constants/Storefront";
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-vue-next";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/shadcn/ui/popover";
 import { Button } from "~/components/shadcn/ui/button";
@@ -23,7 +23,7 @@ const { $i18n } = useNuxtApp();
 
 const isOpen = ref(false);
 
-const supportedStorefronts = useSupportedStorefronts();
+const supportedStorefronts = useSyncSupportedStorefronts();
 
 const supportedStorefrontNames = computed<{ [key: number]: string }>(() => {
 	const result: { [key: number]: string } = {};

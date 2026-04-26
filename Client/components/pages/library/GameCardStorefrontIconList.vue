@@ -1,29 +1,25 @@
 <script setup lang="ts">
+import { getStorefront } from "~/lib/constants/Storefront";
+import { type Storefront } from "~/lib/domain/storefront/types/Storefront";
 
-import { StorefrontIcons } from "~/lib/constants/Storefront";
-
-type Props = {
+const props = defineProps<{
 	StorefrontIdList: number[]
-}
+}>();
 
-const props = defineProps<Props>();
-
+const storefronts = computed<(Storefront | undefined)[]>(() => props.StorefrontIdList.slice(0, 4).map(id => getStorefront(id)));
 </script>
 
 <template>
 	<div
-		v-for="storefrontId in StorefrontIdList.slice(0, 4)"
-		:key="storefrontId"
+		v-for="(storefront, index) in storefronts"
+		:key="index"
 		class="bg-background/90 rounded-sm w-5 h-5 flex items-center justify-center"
 	>
-		<template v-if="storefrontId in StorefrontIcons">
-			<Icon v-if="typeof StorefrontIcons[storefrontId] === 'string'"
-			      :name="StorefrontIcons[storefrontId] as string"/>
-			<Component v-else :is="StorefrontIcons[storefrontId]"/>
+		<template v-if="storefront">
+			<Icon v-if="typeof storefront.Icon === 'string'" :name="storefront.Icon"/>
+			<Component v-else :is="storefront.Icon"/>
 		</template>
-		<template v-else>
-			<span class="cursor-default">?</span>
-		</template>
+		<span v-else class="cursor-default">?</span>
 	</div>
 
 	<div
@@ -33,7 +29,3 @@ const props = defineProps<Props>();
 		<Icon name="lucide-ellipsis"/>
 	</div>
 </template>
-
-<style scoped>
-
-</style>

@@ -2,7 +2,28 @@
 	"app_title": "Game Library",
 	"library_providers": {
 		"all": "Összes",
-		"steam": "Steam"
+		"steam": "Steam",
+		"giant_bomb": "GiantBomb",
+		"gog": "GOG",
+		"youtube": "Youtube",
+		"microsoft": "Microsoft Store",
+		"apple": "Apple",
+		"twitch": "Twitch",
+		"android": "Android",
+		"amazon": "Amazon",
+		"amazon_luna": "Amazon Luna",
+		"amazon_adg": "Amazon ADG",
+		"epic_games_store": "Epic Games Store",
+		"oculus": "Oculus",
+		"utomik": "Utomik",
+		"itchio": "Itchio",
+		"xbox_marketplace": "Xbox Marketplace",
+		"kartridge": "Kartridge",
+		"playstation_store": "Playstation Store",
+		"focus_entertainment": "Focus Entertainment",
+		"xbox_game_pass_ultimate_cloud": "Xbox Game Pass Ultimate Cloud",
+		"game_jolt": "GameJolt",
+		"igdb": "IGDB"
 	},
 	"common": {
 		"error_messages": {
@@ -39,6 +60,7 @@
 		"forgot_password": "Elfelejtett jelszó",
 		"home": "Főoldal",
 		"library": "Könyvtár",
+		"view_game": "Játék megtekintése",
 		"login": "Bejelentkezés",
 		"logout": "Kijelentkezés",
 		"privacy_policy": "Adatvédelmi tájékoztató",
@@ -63,6 +85,11 @@
 				"select_libraries": "Könyvtárak kiválasztása...",
 				"search_in_title": "Keresés címben..."
 			}
+		},
+		"view_game": {
+			"summary": "Összegzés",
+			"no_summary": "Összegzés nem található",
+			"available_on": "Elérhető"
 		},
 		"login": {
 			"dont_have_an_account": "Még nincs fiókód?",

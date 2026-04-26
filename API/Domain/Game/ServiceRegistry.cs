@@ -1,5 +1,7 @@
+using API.Data.Converters;
 using API.Domain.Game.Mappers;
 using API.Domain.Game.Mappers.OutputMappers;
+using API.Domain.Game.Models.Outputs;
 using API.Domain.Game.Resolvers;
 using API.Domain.Game.Services;
 using API.Domain.Game.Services.Sync;
@@ -26,7 +28,8 @@ public class ServiceRegistry : IServiceRegistry
 		registry
 			.AddScoped<IUserOwnedGameOnStorefrontToGameListResultMapper,
 				UserOwnedGameOnStorefrontToGameListResultMapper>();
-		registry.AddScoped<IGameToGetGameResultMapper, GameToGetGameResultMapper>();
+
+		registry.AddScoped<IMapper<Models.Game, GetGameResult>, GameToGetGameResultMapper>();
 
 		registry.AddScoped<ICoverImageUrlResolver, CoverImageUrlResolver>();
 	}

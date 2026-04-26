@@ -37,6 +37,10 @@ export const RouteNames = Object.freeze({
 		translationKey: "page_titles.library",
 		link: Routes.Library,
 	},
+	"view-game": {
+		translationKey: "page_titles.view_game",
+		link: Routes.Game,
+	},
 	support: {
 		translationKey: "page_titles.support",
 		link: Routes.Support,

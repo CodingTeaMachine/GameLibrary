@@ -1,6 +1,7 @@
 import type { UserSession } from "~/lib/domain/user/types/UserSession";
 import type { LoginData } from "~/lib/domain/user/types/Login";
 import { CookieNames } from "~/lib/constants/CookieNames";
+import { getStorefront } from "~/lib/constants/Storefront";
 
 export const useUserStore = defineStore('user', () => {
 	
@@ -45,6 +46,9 @@ export const useUserStore = defineStore('user', () => {
 				return;
 			
 			userSession.value = user.value;
+
+			userSession.value.ConnectedStorefronts = userSession.value.ConnectedStorefronts.map(s => getStorefront(s.Id)!);
+			
 		} catch (err) {
 			userSession.value = null;
 		}

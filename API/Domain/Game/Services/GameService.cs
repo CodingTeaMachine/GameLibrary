@@ -30,4 +30,11 @@ public class GameService(GameLibraryDbContext dbContext) : IGameService
 	{
 		return await dbContext.Games.FindAsync(id) ?? throw new KeyNotFoundException("Game not found."); // TODO: i18n
 	}
+
+	public async Task<Models.Game> GetByIdForViewAsync(long id)
+	{
+		return await dbContext.Games
+			.Include(g => g.GameOnStorefronts)
+			.FirstOrDefaultAsync(g => g.Id == id) ?? throw new KeyNotFoundException("Game not found."); // TODO: i18n
+	}
 }

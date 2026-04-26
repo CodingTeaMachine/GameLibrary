@@ -11,7 +11,7 @@ public class GetUserService(
 	[FromServices] IApplicationUserService applicationUserService,
 	[FromServices] ISessionService sessionService,
 	[FromServices] ILogger<GetUserService> logger
-	) : IGetUserService
+) : IGetUserService
 {
 	public async Task<GetUserResponse> Handle()
 	{
@@ -22,15 +22,15 @@ public class GetUserService(
 			logger.LogWarning("User is not logged in");
 			throw new UnauthorizedAccessException("User is not logged in");
 		}
-		
+
 		var userDetail = await userDetailService.GetAsync(user.Id);
-		
+
 		if (userDetail == null)
 		{
 			logger.LogWarning("User detail is not found for user: {UserId}", user.Id);
 			throw new UnauthorizedAccessException("User is not logged in");
 		}
-		
+
 		var connectedStorefronts =
 			(await applicationUserService.GetConnectedStorefronts(user.Id))
 			.Select(StorefrontToDtoConverter.Convert)
@@ -39,12 +39,12 @@ public class GetUserService(
 		return new GetUserResponse
 		{
 			UserId = user.Id,
-			FirstName= userDetail.FirstName,
-			LastName= userDetail.LastName,
-			UserName= userDetail.UserName,
-			Email= user.Email!,
-			Avatar= null, //TODO: Add avatar support,
-			ConnectedStorefronts= connectedStorefronts
+			FirstName = userDetail.FirstName,
+			LastName = userDetail.LastName,
+			UserName = userDetail.UserName,
+			Email = user.Email!,
+			Avatar = null, //TODO: Add avatar support,
+			ConnectedStorefronts = connectedStorefronts
 		};
 	}
 }

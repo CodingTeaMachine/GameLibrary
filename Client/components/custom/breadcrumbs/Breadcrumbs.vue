@@ -8,25 +8,40 @@ import {
 	BreadcrumbSeparator
 } from "~/components/shadcn/ui/breadcrumb";
 
-import { RouteNames} from "~/lib/Routes";
-import {type Breadcrumb as BreadcrumbType} from '~/lib/types/ui/Breadcrumb'
+import { RouteNames } from "~/lib/Routes";
+import { type Breadcrumb as BreadcrumbType } from "~/lib/types/ui/Breadcrumb";
 
 const { $i18n } = useNuxtApp();
 
+const dynamicSegments: { pattern: RegExp; key: keyof typeof RouteNames }[] = [
+	{ pattern: /^game$/, key: "view-game" },
+];
+
 function getBreadcrumbParts(path: string): BreadcrumbType[] {
+	const segments = path.split("/").filter(Boolean);
 
-	//Get each segment in the path, filtering out the empty parts like '//' or the last '/'
-	const segments = path
-		.split('/')
-		.filter(Boolean);
-
-	//If no segments are present, we are on the home page
 	if (segments.length === 0) return [RouteNames.home];
 
-	//Map segment parts to breadcrumb labels.
-	//If a segment cannot me mapped, we return unknown
-	//@ts-ignore
-	return segments.map(segment => RouteNames[segment] ?? RouteNames.unknown);
+	const result: BreadcrumbType[] = [];
+	let i = 0;
+
+	while (i < segments.length) {
+		const segment = segments[i];
+
+		// Check if this segment starts a dynamic route (e.g. 'game' followed by an ID)
+		const dynamic = dynamicSegments.find(d => d.pattern.test(segment));
+
+		if (dynamic) {
+			result.push(RouteNames[dynamic.key]);
+			i += 2; // Skip the segment and its ID
+		} else {
+			// @ts-ignore
+			result.push(RouteNames[segment] ?? RouteNames.unknown);
+			i++;
+		}
+	}
+
+	return result;
 }
 
 const route = useRoute();

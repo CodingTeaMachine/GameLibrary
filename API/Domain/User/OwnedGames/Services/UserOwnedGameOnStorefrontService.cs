@@ -44,6 +44,13 @@ public class UserOwnedGameOnStorefrontService(
 		await CreateManyAsync(userOwnedGameOnStorefront);
 	}
 
+	public async Task<List<UserOwnedGameOnStorefront>> ListByUserIdAndGameIdAsync(string userId, long gameId)
+	{
+		return await dbContext.UserOwnedGamesOnStorefronts
+			.Where(ugos => ugos.UserId == userId && ugos.GameId == gameId)
+			.ToListAsync();
+	}
+
 	private async Task CreateManyAsync(IEnumerable<UserOwnedGameOnStorefront> userOwnedGameOnStorefronts)
 	{
 		await dbContext.UserOwnedGamesOnStorefronts.AddRangeAsync(userOwnedGameOnStorefronts);

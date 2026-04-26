@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RefreshCw } from 'lucide-vue-next'
+import { RefreshCw } from "lucide-vue-next";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -8,18 +8,15 @@ import {
 } from "~/components/shadcn/ui/dropdown-menu";
 import { Button } from "~/components/shadcn/ui/button";
 import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
-import {
-	Storefront as StorefrontEnum,
-	StorefrontIcons,
-	useSupportedStorefronts
-} from "~/lib/constants/Storefront";
+import { Storefront as StorefrontEnum, useSyncSupportedStorefronts } from "~/lib/constants/Storefront";
 import SyncGameProgressDialog from "~/components/pages/library/SyncGameProgressDialog.vue";
+import StorefrontIcon from "~/components/custom/misc/StorefrontIcon.vue";
 
 const userStore = useUserStore();
 
 const { $i18n, $api } = useNuxtApp();
 
-const supportedStorefronts = useSupportedStorefronts();
+const supportedStorefronts = useSyncSupportedStorefronts();
 const supportedStorefrontNames = computed<{[key: number]: string}>(() => {
 	const result: {[key: number]: string} = {};
 
@@ -50,6 +47,8 @@ async function syncGames(storefrontId: number) {
 	}
 }
 
+const userConnectedStorefronts = computed(() => userStore.userSession!.ConnectedStorefronts);
+
 </script>
 
 <template>
@@ -70,15 +69,13 @@ async function syncGames(storefrontId: number) {
 				<RefreshCw/>
 				{{$i18n.t("library_providers.all")}}
 			</DropdownMenuItem>
-			
-			<DropdownMenuItem v-for="connectedStorefront in userStore.userSession!.ConnectedStorefronts" @click="syncGames(connectedStorefront.Id)">
-				
-				<template v-if="connectedStorefront.Id in StorefrontIcons">
-					<Icon v-if="typeof StorefrontIcons[connectedStorefront.Id] === 'string'" :name="StorefrontIcons[connectedStorefront.Id] as string"/>
-					<component v-else :is="StorefrontIcons[connectedStorefront.Id]"/>
-				</template>
 
-				{{supportedStorefrontNames[connectedStorefront.Id]!}}
+			<DropdownMenuItem v-for="connectedStorefront in userConnectedStorefronts"
+			                  @click="syncGames(connectedStorefront.Id)">
+
+				<StorefrontIcon :StorefrontId="connectedStorefront.Id"/>
+
+				{{ connectedStorefront.Name }}
 			</DropdownMenuItem>
 		</DropdownMenuContent>
 	</DropdownMenu>
