@@ -1,7 +1,6 @@
 using IGDB.Client;
 using IGDB.Client.Filters;
 using IGDB.Client.Sorting;
-using IGDB.Models.ConstantTables;
 using IGDB.Models.Helpers;
 using IGDB.Models.IgdbEntities;
 using IGDB.Models.Sync;
@@ -20,6 +19,11 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 		"game.language_supports.language.id", "game.language_supports.language_support_type.id",
 		"game.themes.id",
 		"game.screenshots.image_id",
+		"game.involved_companies.developer", "game.involved_companies.publisher", "game.involved_companies.supporting",
+		"game.involved_companies.porting",
+		"game.involved_companies.company.name", "game.involved_companies.company.slug",
+		"game.involved_companies.company.websites.trusted", "game.involved_companies.company.websites.type.id",
+		"game.involved_companies.company.websites.url",
 		"external_game_source.id"
 	];
 

@@ -11,34 +11,39 @@ public class SyncIgdbHandler(
 	ISyncCoverImageService syncCoverImageService,
 	IStorefrontIdToIgdbStorefrontMapper storefrontIdToIgdbStorefrontMapper,
 	IgdbExternalGameToGameMapper igdbExternalGameToGameMapper
-	) : ISyncIgdbHandler
+) : ISyncIgdbHandler
 {
 	public async Task<IgdbGetGamesOutput> GetGamesAsync(List<string> outsideGameIds, long storefrontId)
 	{
 		var igdbStorefrontId = storefrontIdToIgdbStorefrontMapper.Map(storefrontId);
 		var igdbResults = await igdbGameService.GetGamesAsync(outsideGameIds, igdbStorefrontId);
-		var igdbExternalGames = await igdbGameService.GetGameSourcesAsync(igdbResults.FoundGames.Select(g => g.Game!.Id).ToList());
-		
+		var igdbExternalGames =
+			await igdbGameService.GetGameSourcesAsync(igdbResults.FoundGames.Select(g => g.Game!.Id).ToList());
+
 		return new IgdbGetGamesOutput
 		{
-			FoundGames = igdbExternalGameToGameMapper.MapList(igdbResults.FoundGames, igdbExternalGames).ToList(),
+			FoundGames = (await igdbExternalGameToGameMapper.MapListAsync(igdbResults.FoundGames, igdbExternalGames))
+				.ToList(),
 			FoundGameIds = igdbResults.FoundGameIds.ToList(),
-			NotFoundGameIds = igdbResults.NotFoundGameIds.ToList()
+			NotFoundGameIds = igdbResults.NotFoundGameIds.ToList(),
 		};
 	}
 
 	public async Task<List<OutsideGameMapResult>> SaveGameImagesAsync(List<OutsideGameMapResult> games)
 	{
-		List<Game.Models.Game> gamesWithSavedCovers = await syncCoverImageService.SaveCoverImagesAsync(games.Select(g => g.Game).ToList(), GetIgdbImageStreamAsync);
-		
-		foreach (var game in games.Where(g => !string.IsNullOrEmpty(g.Game.CoverId) && !gamesWithSavedCovers.Contains(g.Game)))
+		List<Game.Models.Game> gamesWithSavedCovers =
+			await syncCoverImageService.SaveCoverImagesAsync(games.Select(g => g.Game).ToList(),
+				GetIgdbImageStreamAsync);
+
+		foreach (var game in games.Where(g =>
+			         !string.IsNullOrEmpty(g.Game.CoverId) && !gamesWithSavedCovers.Contains(g.Game)))
 		{
 			game.Game.CoverId = null;
 		}
 
 		return games;
 	}
-	
+
 	private async Task<Stream> GetIgdbImageStreamAsync(Game.Models.Game game) =>
 		await igdbGameService.GetCoverImageAsync(game.CoverId!);
 }

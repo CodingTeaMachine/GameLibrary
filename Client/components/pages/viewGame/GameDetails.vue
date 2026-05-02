@@ -1,20 +1,23 @@
 <script setup lang="ts">
 
-import type { GetGameResponseGame } from "~/lib/domain/game/types/GetGameResponse";
+import type { GameViewDto } from "~/lib/domain/game/types/GetGameResponse";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/shadcn/ui/card";
 import CollapsibleDescription from "~/components/pages/viewGame/CollapsibleDescription.vue";
 import StorefrontBadges from "~/components/pages/viewGame/StorefrontBadges.vue";
+import GameMeta from "~/components/pages/viewGame/GameMeta.vue";
+
 
 const { $i18n } = useNuxtApp();
 
 type Props = {
-	game: GetGameResponseGame,
+	game: GameViewDto,
 	ownedOnStorefrontIds: number[]
 }
 
 const props = defineProps<Props>();
 
 const gameSummary = computed(() => props.game.Summary ?? $i18n.t("pages.view_game.no_summary"));
+
 
 </script>
 
@@ -25,12 +28,16 @@ const gameSummary = computed(() => props.game.Summary ?? $i18n.t("pages.view_gam
 		</CardHeader>
 		<CardContent class="flex flex-col gap-2">
 
-			<div class="font-bold">{{ $i18n.t("pages.view_game.summary") }}:</div>
-			<CollapsibleDescription :text="gameSummary" :max-lines="5"/>
+			<div class="font-bold">{{ $i18n.t("pages.view_game.details") }}</div>
 
-			<div class="font-bold">{{ $i18n.t("pages.view_game.available_on") }}:</div>
+			<GameMeta :game="game" class="px-4"/>
+
+			<div class="font-bold">{{ $i18n.t("pages.view_game.summary") }}</div>
+			<CollapsibleDescription :text="gameSummary" :max-lines="5" class="px-4"/>
+
+			<div class="font-bold">{{ $i18n.t("pages.view_game.available_on") }}</div>
 			<StorefrontBadges :availableOnStorefrontIds="game.AvailableStorefrontIds"
-			                  :ownedOnStorefrontIds="ownedOnStorefrontIds"/>
+			                  :ownedOnStorefrontIds="ownedOnStorefrontIds" class="px-4"/>
 		</CardContent>
 	</Card>
 </template>

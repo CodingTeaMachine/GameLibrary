@@ -87,6 +87,7 @@
 			}
 		},
 		"view_game": {
+			"details": "Részletek",
 			"summary": "Összegzés",
 			"no_summary": "Összegzés nem található",
 			"available_on": "Elérhető"

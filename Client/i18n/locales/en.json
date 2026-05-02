@@ -87,6 +87,7 @@
 			}
 		},
 		"view_game": {
+			"details": "Details",
 			"summary": "Summary",
 			"no_summary": "No summary available",
 			"available_on": "Available on"

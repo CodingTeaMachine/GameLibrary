@@ -1,4 +1,4 @@
 export type Breadcrumb = {
-	translationKey: string,
+	label: string,
 	link: string,
 }

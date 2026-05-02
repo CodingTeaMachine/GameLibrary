@@ -1,5 +1,5 @@
 using System.Net;
-using API.Data.Converters;
+using API.Domain.Game.Mappers;
 using API.Domain.Game.Models.Outputs;
 using API.Domain.Game.Services;
 using API.Domain.User.OwnedGames.Services;
@@ -18,29 +18,29 @@ public sealed class GetGame : IEndpoint
 	private sealed record Input(long Id);
 
 	private sealed record Output(
-		GetGameResult Game,
+		GameViewOutputDto Game,
 		List<long> OwnedOnStorefronts
 	);
 
 	private static async Task<Results<Ok<Output>, NotFound<ApiError>>> Handle(
 		[FromRoute] long id,
-		[FromServices] IGameService gameService,
+		[FromServices] IGameViewService gameService,
 		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
 		[FromServices] ISessionService sessionService,
-		[FromServices] IMapper<Models.Game, GetGameResult> mapper
+		[FromServices] GameToGameViewOutputDtoMapper mapper
 	)
 	{
 		try
 		{
 			var currentUser = await sessionService.GetCurrentUserAsync();
 
-			var game = await gameService.GetByIdForViewAsync(id);
+			var game = await gameService.GetByIdAsync(id);
 			var gameOwnedOnStorefronts =
 				await userOwnedGameOnStorefrontService.ListByUserIdAndGameIdAsync(currentUser!.Id, id);
 
 			return TypedResults.Ok(new Output
 			(
-				Game: mapper.Map(game),
+				Game: mapper.ToDto(game),
 				OwnedOnStorefronts: gameOwnedOnStorefronts.Select(ugos => ugos.StorefrontId).ToList()
 			));
 		}

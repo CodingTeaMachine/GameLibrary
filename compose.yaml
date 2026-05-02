@@ -1,0 +1,15 @@
+﻿services:
+    generator.csharptotsconstanttable:
+        user: "${UID}:${GID}"
+        
+        build:
+            context: .
+            dockerfile: Generator.CsharpToTSConstantTable/Dockerfile
+        
+        environment:
+            INPUT_PATH: /workspace/IGDB/Models/ConstantTables
+            OUTPUT_PATH: /workspace/Client/lib/types/Igdb/ConstantTables
+        
+        volumes:
+            - ./IGDB:/workspace/IGDB
+            - ./Client:/workspace/Client

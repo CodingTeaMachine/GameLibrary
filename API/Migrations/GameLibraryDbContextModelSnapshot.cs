@@ -22,6 +22,94 @@ namespace API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("API.Domain.Company.Models.Company", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("IgdbId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IgdbId")
+                        .IsUnique();
+
+                    b.ToTable("Companies");
+                });
+
+            modelBuilder.Entity("API.Domain.CompanyWebsite.Models.CompanyWebsite", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CompanyId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("IgdbId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("Trusted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(1024)
+                        .HasColumnType("character varying(1024)");
+
+                    b.Property<long?>("WebsiteTypeId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("IgdbId")
+                        .IsUnique();
+
+                    b.ToTable("CompanyWebsites");
+                });
+
             modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
                 {
                     b.Property<long>("Id")
@@ -79,6 +167,9 @@ namespace API.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IgdbId")
+                        .IsUnique();
 
                     b.ToTable("Games");
                 });
@@ -236,6 +327,53 @@ namespace API.Migrations
                     b.ToTable("LanguageSupports");
                 });
 
+            modelBuilder.Entity("API.Domain.InvolvedCompany.Models.InvolvedCompany", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CompanyId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("GameId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeveloper")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsPorter")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsPublisher")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsSupporter")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("GameId");
+
+                    b.ToTable("InvolvedCompany");
+                });
+
             modelBuilder.Entity("API.Domain.Storefront.Models.Storefront", b =>
                 {
                     b.Property<long>("Id")
@@ -320,7 +458,7 @@ namespace API.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
                             LibraryType = 0,
-                            Name = "Microsoft",
+                            Name = "Microsoft Store",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UrlName = "microsoft"
                         },
@@ -450,9 +588,9 @@ namespace API.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
                             LibraryType = 0,
-                            Name = "Playstation Store US",
+                            Name = "Playstation Store",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            UrlName = "playstation-store-us"
+                            UrlName = "playstation-store"
                         },
                         new
                         {
@@ -910,6 +1048,17 @@ namespace API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("API.Domain.CompanyWebsite.Models.CompanyWebsite", b =>
+                {
+                    b.HasOne("API.Domain.Company.Models.Company", "Company")
+                        .WithMany("Websites")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
             modelBuilder.Entity("API.Domain.Game.Subdomain.GameOnStorefront.Models.GameOnStorefront", b =>
                 {
                     b.HasOne("API.Domain.Game.Models.Game", "Game")
@@ -964,6 +1113,25 @@ namespace API.Migrations
                         .HasForeignKey("GameId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("API.Domain.InvolvedCompany.Models.InvolvedCompany", b =>
+                {
+                    b.HasOne("API.Domain.Company.Models.Company", "Company")
+                        .WithMany("InvolvedCompanies")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("API.Domain.Game.Models.Game", "Game")
+                        .WithMany("InvolvedCompanies")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
 
                     b.Navigation("Game");
                 });
@@ -1110,12 +1278,21 @@ namespace API.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("API.Domain.Company.Models.Company", b =>
+                {
+                    b.Navigation("InvolvedCompanies");
+
+                    b.Navigation("Websites");
+                });
+
             modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
                 {
                     b.Navigation("GameOnStorefronts");
 
                     b.Navigation("GameSource")
                         .IsRequired();
+
+                    b.Navigation("InvolvedCompanies");
 
                     b.Navigation("LanguageSupports");
 

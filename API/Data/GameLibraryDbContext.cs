@@ -1,10 +1,12 @@
-using System.Linq.Expressions;
 using API.Data.Seeders;
+using API.Domain.Company.Models;
+using API.Domain.CompanyWebsite.Models;
 using API.Domain.Game.Models;
 using API.Domain.Game.Subdomain.GameOnStorefront.Models;
 using API.Domain.Game.Subdomain.GameScreenshot.Models;
 using API.Domain.Game.Subdomain.GameSource.Models;
 using API.Domain.Game.Subdomain.LanguageSupport.Models;
+using API.Domain.InvolvedCompany.Models;
 using API.Domain.Storefront.Models;
 using API.Domain.StorefrontConnection.Models;
 using API.Domain.User.ApplicationUser.Models;
@@ -31,6 +33,9 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 	public DbSet<GameOnStorefront> GameOnStorefronts { get; set; }
 	public DbSet<GameSource> GameSources { get; set; }
 	public DbSet<SyncLibraryEvent> SyncLibraryEvents { get; set; }
+
+	public DbSet<Company> Companies { get; set; }
+	public DbSet<CompanyWebsite> CompanyWebsites { get; set; }
 
 
 	protected override void OnModelCreating(ModelBuilder builder)
@@ -93,13 +98,6 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			.WithMany(g => g.Screenshots)
 			.HasForeignKey(gs => gs.GameId);
 
-		// Game ignores
-		builder.Entity<Game>(e =>
-		{
-			e.Ignore(g => g.Genres);
-			e.Ignore(g => g.Themes);
-		});
-
 		// GameOnStorefront -> Game + Storefront
 		builder.Entity<GameOnStorefront>(e =>
 		{
@@ -127,6 +125,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 				.HasForeignKey(gs => gs.StorefrontId);
 		});
 
+		// SyncLibraryEvent -> ApplicationUser + Storefront
 		builder.Entity<SyncLibraryEvent>(e =>
 		{
 			e.HasOne(sle => sle.User)
@@ -138,5 +137,30 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 				.WithMany(s => s.SyncLibraryEvents)
 				.HasForeignKey(sle => sle.StorefrontId);
 		});
+
+		// Company <-> Game
+		builder.Entity<InvolvedCompany>(e =>
+		{
+			e.HasOne(ic => ic.Company)
+				.WithMany(c => c.InvolvedCompanies)
+				.OnDelete(DeleteBehavior.Cascade);
+
+			e.HasOne(ic => ic.Game)
+				.WithMany(g => g.InvolvedCompanies)
+				.OnDelete(DeleteBehavior.Cascade);
+			;
+		});
+
+		// Company -> Company website
+		builder.Entity<Company>()
+			.HasMany(c => c.Websites)
+			.WithOne(w => w.Company)
+			.HasForeignKey(w => w.CompanyId)
+			.OnDelete(DeleteBehavior.Cascade);
+
+		//Game configuration
+		builder.Entity<Game>()
+			.HasIndex(g => g.IgdbId)
+			.IsUnique();
 	}
 }

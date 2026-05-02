@@ -1,0 +1,9 @@
+// Auto-generated from IGDB proto file. Do not edit manually.
+import type { BaseIgdbEntity } from "./base";
+import type { WebsiteType } from "./WebsiteType";
+
+export interface CompanyWebsite extends BaseIgdbEntity {
+	trusted?: boolean | null;
+	url?: string | null;
+	type?: WebsiteType | null;
+}

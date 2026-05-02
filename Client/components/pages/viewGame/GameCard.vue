@@ -2,10 +2,10 @@
 import { CircleQuestionMark } from "lucide-vue-next";
 
 import { Card, CardContent } from "~/components/shadcn/ui/card";
-import type { GetGameResponseGame } from "~/lib/domain/game/types/GetGameResponse";
+import type { GameViewDto } from "~/lib/domain/game/types/GetGameResponse";
 
 type Props = {
-	game: GetGameResponseGame
+	game: GameViewDto
 }
 
 const props = defineProps<Props>();

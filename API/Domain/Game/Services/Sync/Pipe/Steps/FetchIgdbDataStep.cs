@@ -2,9 +2,9 @@ using API.Domain.Storefront.Providers.S_Igdb.Handlers;
 
 namespace API.Domain.Game.Services.Sync.Pipe.Steps;
 
-public partial class FetchIgdbGamesStep(
+public partial class FetchIgdbDataStep(
 	ISyncIgdbHandler syncIgdbHandler,
-	ILogger<FetchIgdbGamesStep> logger
+	ILogger<FetchIgdbDataStep> logger
 ) : ISyncPipelineStep
 {
 	public int Order => 4;
@@ -16,11 +16,13 @@ public partial class FetchIgdbGamesStep(
 		context.GamesToSave.AddRange(gamesWithCoverIdSet);
 		context.IgdbNotFoundGameIds = igdbResult.NotFoundGameIds.ToList();
 
-		LogIgdbRequestResult(context.UnsyncedGameIds.Count, igdbResult.FoundGameIds.Count(), igdbResult.NotFoundGameIds.Count());
+		LogIgdbRequestResult(context.UnsyncedGameIds.Count, igdbResult.FoundGameIds.Count(),
+			igdbResult.NotFoundGameIds.Count());
 
 		return context;
 	}
 
-	[LoggerMessage(LogLevel.Information, "Total requested from IGDB: {Total}, Found on IGDB: {Found}, Not found on IGDB: {NotFound}")]
+	[LoggerMessage(LogLevel.Information,
+		"Total requested from IGDB: {Total}, Found on IGDB: {Found}, Not found on IGDB: {NotFound}")]
 	partial void LogIgdbRequestResult(int total, int found, int notFound);
 }
