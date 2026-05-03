@@ -1,6 +1,7 @@
 using API.Data.Seeders;
 using API.Domain.Company.Models;
 using API.Domain.CompanyWebsite.Models;
+using API.Domain.Franchise.Models;
 using API.Domain.Game.Models;
 using API.Domain.Game.Subdomain.GameOnStorefront.Models;
 using API.Domain.Game.Subdomain.GameScreenshot.Models;
@@ -36,6 +37,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 
 	public DbSet<Company> Companies { get; set; }
 	public DbSet<CompanyWebsite> CompanyWebsites { get; set; }
+	public DbSet<Franchise> Franchises { get; set; }
 
 
 	protected override void OnModelCreating(ModelBuilder builder)
@@ -148,7 +150,6 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			e.HasOne(ic => ic.Game)
 				.WithMany(g => g.InvolvedCompanies)
 				.OnDelete(DeleteBehavior.Cascade);
-			;
 		});
 
 		// Company -> Company website
@@ -159,8 +160,11 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			.OnDelete(DeleteBehavior.Cascade);
 
 		//Game configuration
-		builder.Entity<Game>()
-			.HasIndex(g => g.IgdbId)
-			.IsUnique();
+		builder.Entity<Game>(e =>
+		{
+			e.HasIndex(g => g.IgdbId).IsUnique();
+
+			e.HasOne(g => g.Franchise).WithMany(f => f.Games);
+		});
 	}
 }

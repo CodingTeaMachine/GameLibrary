@@ -25,22 +25,21 @@ const props = defineProps<Props>();
 		<div class="grid grid-rows-3 gap-2">
 			<div>
 				<div class="font-bold">Release date</div>
-				<div> {{ game.ReleaseDate ? formatDateTimeToDate(game.ReleaseDate) : "" }}</div>
+				<div> {{ game.ReleaseDate ? formatDateTimeToDate(game.ReleaseDate) : "Unknown" }}</div>
 			</div>
 			<div>
 				<div class="font-bold">Publisher(s)</div>
-				<div>
+				<div v-if="game.Publishers !== undefined &&  game.Publishers.length > 0">
 					<template v-for="(publisher, index) in game.Publishers" :key="publisher.Id">
-						<span>
-							{{ publisher.Name }}
-						</span>
+						<span>{{ publisher.Name }}</span>
 						<span v-if="index < game.Publishers.length - 1"> | </span>
 					</template>
 				</div>
+				<div v-else>Unknown</div>
 			</div>
 			<div>
 				<div class="font-bold">Developer(s)</div>
-				<div>
+				<div v-if="game.Developers !== undefined && game.Developers.length > 0">
 					<template v-for="(developer, index) in game.Developers" :key="developer.Id">
 						<span>
 							{{ developer.Name }}
@@ -48,16 +47,17 @@ const props = defineProps<Props>();
 						<span v-if="index < game.Developers.length - 1"> | </span>
 					</template>
 				</div>
+				<div v-else>Unknown</div>
 			</div>
 		</div>
 		<div class="grid grid-rows-3 gap-2">
 			<div>
-				<div class="font-bold">Franchise(s)</div>
-				<div> TODO</div>
+				<div class="font-bold">Franchise</div>
+				<div> {{ game.Franchise ? game.Franchise?.Name : "Unknown" }}</div>
 			</div>
 			<div>
 				<div class="font-bold">Genres</div>
-				<div>
+				<div v-if="game.Genres !== undefined && game.Genres.length > 0">
 					<template v-for="(genre, index) in game.Genres" :key="genre.Id">
 						<span>
 							{{ genre.Name }}
@@ -65,24 +65,25 @@ const props = defineProps<Props>();
 						<span v-if="index < game.Genres.length - 1"> | </span>
 					</template>
 				</div>
+				<div v-else>Unknown</div>
 			</div>
 			<div>
 				<div class="font-bold">Themes</div>
-				<div> TODO</div>
+				<div>TODO</div>
 			</div>
 		</div>
 		<div class="grid grid-rows-3 gap-2">
 			<div>
 				<div class="font-bold">Age ratings</div>
-				<div> TODO</div>
+				<div>TODO</div>
 			</div>
 			<div>
 				<div class="font-bold">Localizations</div>
-				<div> TODO</div>
+				<div>TODO</div>
 			</div>
 			<div>
 				<div class="font-bold">Associated websites</div>
-				<div> TODO</div>
+				<div>TODO</div>
 			</div>
 		</div>
 	</div>

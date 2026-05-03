@@ -24,6 +24,7 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 		"game.involved_companies.company.name", "game.involved_companies.company.slug",
 		"game.involved_companies.company.websites.trusted", "game.involved_companies.company.websites.type.id",
 		"game.involved_companies.company.websites.url",
+		"game.franchise.name", "game.franchise.slug",
 		"external_game_source.id"
 	];
 

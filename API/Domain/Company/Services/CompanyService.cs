@@ -5,7 +5,7 @@ namespace API.Domain.Company.Services;
 
 public class CompanyService(GameLibraryDbContext dbContext) : ICompanyService
 {
-	public async Task<List<Models.Company>> SaveManyAsync(List<Models.Company> companies)
+	public async Task<List<Models.Company>> CreateManyAsync(List<Models.Company> companies)
 	{
 		await dbContext.Companies.AddRangeAsync(companies);
 		await dbContext.SaveChangesAsync();

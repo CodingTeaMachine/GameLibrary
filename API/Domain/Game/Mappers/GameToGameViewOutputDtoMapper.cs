@@ -1,4 +1,5 @@
 using API.Domain.Company.Mappers;
+using API.Domain.Franchise.Mappers;
 using API.Domain.Game.Models.Outputs;
 using API.Domain.Game.Resolvers;
 using API.Domain.Genre.Mappers;
@@ -10,10 +11,14 @@ namespace API.Domain.Game.Mappers;
 public partial class GameToGameViewOutputDtoMapper(
 	ICoverImageUrlResolver coverImageUrlResolver,
 	CompanyToCompanyOutputDtoMapper companyMapper,
-	GenreToGenreOutputDtoMapper genreMapper)
+	GenreToGenreOutputDtoMapper genreMapper,
+	FranchiseToFranchiseOutputDtoMapper franchiseMapper)
 {
 	[UseMapper]
 	private readonly GenreToGenreOutputDtoMapper _genreMapper = genreMapper;
+
+	[UseMapper]
+	private readonly FranchiseToFranchiseOutputDtoMapper _franchiseMapper = franchiseMapper;
 
 	[MapperIgnoreSource(nameof(Models.Game.Slug))]
 	[MapperIgnoreSource(nameof(Models.Game.Storyline))]
@@ -28,11 +33,11 @@ public partial class GameToGameViewOutputDtoMapper(
 	[MapperIgnoreSource(nameof(Models.Game.ThemeIds))]
 	[MapperIgnoreSource(nameof(Models.Game.IgdbId))]
 	[MapperIgnoreSource(nameof(Models.Game.CoverId))]
+	[MapperIgnoreSource(nameof(Models.Game.FranchiseId))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.CoverUrl))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.AvailableStorefrontIds))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.Publishers))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.Developers))]
-	[MapperIgnoreTarget(nameof(GameViewOutputDto.Franchises))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.AgeRatings))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.Localizations))]
 	[MapperIgnoreTarget(nameof(GameViewOutputDto.Websites))]

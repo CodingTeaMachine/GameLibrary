@@ -2,6 +2,7 @@ import type { ISODateString } from "~/lib/types/Date";
 import type { BaseDbEntity } from "~/lib/types/BaseDbEntity";
 import type { Company } from "~/lib/domain/company/types/Company";
 import type { Genre } from "~/lib/domain/genre/types/Genre";
+import type { Franchise } from "~/lib/domain/franchise/types/Franchise";
 
 export type GetGameResponse = {
 	Game: GameViewDto,
@@ -19,4 +20,5 @@ export type GameViewDto = {
 	Publishers: Company[],
 	Developers: Company[],
 	Genres: Genre[],
+	Franchise: Franchise | null,
 } & BaseDbEntity

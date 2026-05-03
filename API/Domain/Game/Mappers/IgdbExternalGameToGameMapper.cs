@@ -1,6 +1,8 @@
 using API.Data.Converters;
 using API.Domain.Company.Filters;
 using API.Domain.Company.Services;
+using API.Domain.Franchise.Filters;
+using API.Domain.Franchise.Services;
 using API.Domain.Game.Models.Sync;
 using API.Domain.Game.Subdomain.GameOnStorefront.Models;
 using API.Domain.Game.Subdomain.GameSource.Models;
@@ -14,12 +16,16 @@ namespace API.Domain.Game.Mappers;
 public class IgdbExternalGameToGameMapper(
 	IStorefrontIdToIgdbStorefrontMapper storefrontMapper,
 	IAlreadySyncedCompanyFilter companyFilter,
+	IAlreadySyncedFranchiseFilter franchiseFilter,
 	ICompanyService companyService,
+	IFranchiseService franchiseService,
 	IMapper<IGDB.Models.IgdbEntities.InvolvedCompany, InvolvedCompany.Models.InvolvedCompany> involvedCompanyMapper,
-	IMapper<IGDB.Models.IgdbEntities.Company, Company.Models.Company> companyMapper
+	IMapper<IGDB.Models.IgdbEntities.Company, Company.Models.Company> companyMapper,
+	IMapper<IGDB.Models.IgdbEntities.Franchise, Franchise.Models.Franchise> franchiseMapper
 )
 {
 	private readonly Dictionary<long, long> _igdbCompanyIdToCompanyIdMap = new();
+	private readonly Dictionary<long, long> _igdbFranchiseIdToFranchiseIdMap = new();
 
 	public async Task<IEnumerable<OutsideGameMapResult>> MapListAsync(IEnumerable<ExternalGame> igdbGames,
 		List<GameWithExternalSources> externalSourceList)
@@ -27,11 +33,16 @@ public class IgdbExternalGameToGameMapper(
 		var externalGames = igdbGames as ExternalGame[] ?? igdbGames.ToArray();
 
 		await SetCompanyDict(externalGames);
+		await SetFranchiseDict(externalGames);
 
-		return externalGames.Select(g => Map(g, externalSourceList.First(es => es.GameId == g.Game!.Id)));
+		var tasks = externalGames.Select(g =>
+			MapAsync(g, externalSourceList.First(es => es.GameId == g.Game!.Id))
+		);
+
+		return await Task.WhenAll(tasks);
 	}
 
-	private OutsideGameMapResult Map(ExternalGame igdbGame, GameWithExternalSources externalSources)
+	private async Task<OutsideGameMapResult> MapAsync(ExternalGame igdbGame, GameWithExternalSources externalSources)
 	{
 		var game = new Models.Game()
 		{
@@ -47,6 +58,9 @@ public class IgdbExternalGameToGameMapper(
 			InvolvedCompanies = igdbGame.Game.InvolvedCompanies != null
 				? GetInvolvedCompaniesAsync(igdbGame.Game.InvolvedCompanies).ToList()
 				: [],
+			FranchiseId = igdbGame.Game.Franchise?.Id != null
+				? GetFranchiseId(igdbGame.Game.Franchise.Id)
+				: null,
 		};
 
 		if (igdbGame.Game.Genres is not null)
@@ -115,6 +129,26 @@ public class IgdbExternalGameToGameMapper(
 		}
 	}
 
+	private async Task SetFranchiseDict(IEnumerable<ExternalGame> externalGames)
+	{
+		var franchises = externalGames
+			.Where(x => x.Game!.Franchise != null)
+			.Select(g => g.Game!.Franchise!)
+			.ToList();
+
+		await CreateMissingFranchises(franchises);
+
+		var savedFranchises = await franchiseService.ListAsync(franchises.Select(x => x.Id).ToList());
+
+		foreach (var savedFranchise in savedFranchises)
+		{
+			if (_igdbFranchiseIdToFranchiseIdMap.ContainsKey(savedFranchise.IgdbId!.Value))
+				continue;
+
+			_igdbFranchiseIdToFranchiseIdMap.Add(savedFranchise.IgdbId!.Value, savedFranchise.Id);
+		}
+	}
+
 	private async Task CreateMissingCompanies(List<IGDB.Models.IgdbEntities.InvolvedCompany> involvedCompanies)
 	{
 		var missingIgdbCompanies = await companyFilter
@@ -123,6 +157,20 @@ public class IgdbExternalGameToGameMapper(
 				.ToList());
 
 		var companiesToCreate = missingIgdbCompanies.Select(companyMapper.Map).ToList();
-		await companyService.SaveManyAsync(companiesToCreate);
+		await companyService.CreateManyAsync(companiesToCreate);
+	}
+
+	private async Task CreateMissingFranchises(List<IGDB.Models.IgdbEntities.Franchise> franchises)
+	{
+		var missingIgdbFranchises = await franchiseFilter
+			.Filler(franchises.DistinctBy(x => x.Id).ToList());
+
+		var franchisesToCreate = missingIgdbFranchises.Select(franchiseMapper.Map).ToList();
+		await franchiseService.CreateManyAsync(franchisesToCreate);
+	}
+
+	private long GetFranchiseId(long igdbFranchiseId)
+	{
+		return _igdbFranchiseIdToFranchiseIdMap[igdbFranchiseId];
 	}
 }

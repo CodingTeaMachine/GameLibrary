@@ -1,4 +1,5 @@
 using API.Domain.Company.Models;
+using API.Domain.Franchise.Models;
 using API.Domain.Genre.Models;
 using DbCommon.BaseModels;
 using IGDB.Models.IgdbEntities;
@@ -16,7 +17,7 @@ public record GameViewOutputDto : BaseDbEntityDto
 	public DateTimeOffset? ReleaseDate { get; init; }
 	public List<CompanyOutputDto> Publishers { get; init; } = [];
 	public List<CompanyOutputDto> Developers { get; init; } = [];
-	public List<Franchise> Franchises { get; init; } = [];
+	public FranchiseOutputDto? Franchise { get; init; }
 	public List<GenreOutputDto> Genres { get; init; } = [];
 	public List<Theme> Themes { get; init; } = [];
 	public List<AgeRating> AgeRatings { get; init; } = [];

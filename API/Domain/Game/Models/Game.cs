@@ -45,6 +45,9 @@ public class Game : BaseEntity, IIGdbRelatedRecord
 
 	public List<InvolvedCompany.Models.InvolvedCompany> InvolvedCompanies { get; set; } = [];
 
+	public long? FranchiseId { get; set; }
+	public Franchise.Models.Franchise? Franchise { get; set; }
+
 	// These are fields where the model is not actually stored in the database, just in a const object
 
 	public long[] GenreIds { get; set; } = [];

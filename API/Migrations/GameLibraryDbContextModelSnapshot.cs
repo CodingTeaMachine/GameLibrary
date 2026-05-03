@@ -110,6 +110,44 @@ namespace API.Migrations
                     b.ToTable("CompanyWebsites");
                 });
 
+            modelBuilder.Entity("API.Domain.Franchise.Models.Franchise", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("IgdbId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Franchises");
+                });
+
             modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
                 {
                     b.Property<long>("Id")
@@ -130,6 +168,9 @@ namespace API.Migrations
 
                     b.Property<DateTimeOffset?>("FirstReleaseDate")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<long?>("FranchiseId")
+                        .HasColumnType("bigint");
 
                     b.Property<long?>("GameTypeId")
                         .HasColumnType("bigint");
@@ -167,6 +208,8 @@ namespace API.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("FranchiseId");
 
                     b.HasIndex("IgdbId")
                         .IsUnique();
@@ -1059,6 +1102,15 @@ namespace API.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
+                {
+                    b.HasOne("API.Domain.Franchise.Models.Franchise", "Franchise")
+                        .WithMany("Games")
+                        .HasForeignKey("FranchiseId");
+
+                    b.Navigation("Franchise");
+                });
+
             modelBuilder.Entity("API.Domain.Game.Subdomain.GameOnStorefront.Models.GameOnStorefront", b =>
                 {
                     b.HasOne("API.Domain.Game.Models.Game", "Game")
@@ -1283,6 +1335,11 @@ namespace API.Migrations
                     b.Navigation("InvolvedCompanies");
 
                     b.Navigation("Websites");
+                });
+
+            modelBuilder.Entity("API.Domain.Franchise.Models.Franchise", b =>
+                {
+                    b.Navigation("Games");
                 });
 
             modelBuilder.Entity("API.Domain.Game.Models.Game", b =>
