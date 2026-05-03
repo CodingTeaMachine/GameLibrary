@@ -1,6 +1,7 @@
 using API.Domain.Company.Models;
 using API.Domain.Franchise.Models;
 using API.Domain.Genre.Models;
+using API.Domain.Theme.Models;
 using DbCommon.BaseModels;
 using IGDB.Models.IgdbEntities;
 
@@ -19,7 +20,7 @@ public record GameViewOutputDto : BaseDbEntityDto
 	public List<CompanyOutputDto> Developers { get; init; } = [];
 	public FranchiseOutputDto? Franchise { get; init; }
 	public List<GenreOutputDto> Genres { get; init; } = [];
-	public List<Theme> Themes { get; init; } = [];
+	public List<ThemeOutputDto> Themes { get; init; } = [];
 	public List<AgeRating> AgeRatings { get; init; } = [];
 	public List<GameLocalization> Localizations { get; init; } = [];
 	public List<Website> Websites { get; init; } = [];

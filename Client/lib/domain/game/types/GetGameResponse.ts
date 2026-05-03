@@ -3,6 +3,7 @@ import type { BaseDbEntity } from "~/lib/types/BaseDbEntity";
 import type { Company } from "~/lib/domain/company/types/Company";
 import type { Genre } from "~/lib/domain/genre/types/Genre";
 import type { Franchise } from "~/lib/domain/franchise/types/Franchise";
+import type { Theme } from "~/lib/domain/theme/types/Theme";
 
 export type GetGameResponse = {
 	Game: GameViewDto,
@@ -17,8 +18,9 @@ export type GameViewDto = {
 
 	// META
 	ReleaseDate: ISODateString | null,
+	Franchise: Franchise | null,
 	Publishers: Company[],
 	Developers: Company[],
 	Genres: Genre[],
-	Franchise: Franchise | null,
+	Themes: Theme[]
 } & BaseDbEntity

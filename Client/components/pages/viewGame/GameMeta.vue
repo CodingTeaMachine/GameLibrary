@@ -68,8 +68,16 @@ const props = defineProps<Props>();
 				<div v-else>Unknown</div>
 			</div>
 			<div>
-				<div class="font-bold">Themes</div>
-				<div>TODO</div>
+				<div class="font-bold">Theme(s)</div>
+				<div v-if="game.Themes !== undefined && game.Themes.length > 0">
+					<template v-for="(theme, index) in game.Themes" :key="theme.Id">
+						<span>
+							{{ theme.Name }}
+						</span>
+						<span v-if="index < game.Themes.length - 1"> | </span>
+					</template>
+				</div>
+				<div v-else>Unknown</div>
 			</div>
 		</div>
 		<div class="grid grid-rows-3 gap-2">

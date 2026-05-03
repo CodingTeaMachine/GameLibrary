@@ -63,5 +63,5 @@ public class Game : BaseEntity, IIGdbRelatedRecord
 	public long[] ThemeIds { get; set; } = [];
 
 	[NotMapped]
-	public IEnumerable<Theme> Themes => ThemeConst.All.Where(t => ThemeIds.Contains(t.Id));
+	public IEnumerable<IGDB.Models.IgdbEntities.Theme> Themes => ThemeConst.All.Where(t => ThemeIds.Contains(t.Id));
 }

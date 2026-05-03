@@ -3,6 +3,7 @@ using API.Domain.Franchise.Mappers;
 using API.Domain.Game.Models.Outputs;
 using API.Domain.Game.Resolvers;
 using API.Domain.Genre.Mappers;
+using API.Domain.Theme.Mappers;
 using Riok.Mapperly.Abstractions;
 
 namespace API.Domain.Game.Mappers;
@@ -12,13 +13,17 @@ public partial class GameToGameViewOutputDtoMapper(
 	ICoverImageUrlResolver coverImageUrlResolver,
 	CompanyToCompanyOutputDtoMapper companyMapper,
 	GenreToGenreOutputDtoMapper genreMapper,
-	FranchiseToFranchiseOutputDtoMapper franchiseMapper)
+	FranchiseToFranchiseOutputDtoMapper franchiseMapper,
+	ThemeToThemeOutputDtoMapper themeMapper)
 {
 	[UseMapper]
 	private readonly GenreToGenreOutputDtoMapper _genreMapper = genreMapper;
 
 	[UseMapper]
 	private readonly FranchiseToFranchiseOutputDtoMapper _franchiseMapper = franchiseMapper;
+
+	[UseMapper]
+	private readonly ThemeToThemeOutputDtoMapper _themeMapper = themeMapper;
 
 	[MapperIgnoreSource(nameof(Models.Game.Slug))]
 	[MapperIgnoreSource(nameof(Models.Game.Storyline))]

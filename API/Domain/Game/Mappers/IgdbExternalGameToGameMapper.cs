@@ -68,6 +68,10 @@ public class IgdbExternalGameToGameMapper(
 			game.GenreIds = igdbGame.Game.Genres.Select(g => g.Id).ToArray();
 		}
 
+		if (igdbGame.Game.Themes is not null)
+		{
+			game.ThemeIds = igdbGame.Game.Themes.Select(t => t.Id).ToArray();
+		}
 
 		if (igdbGame.Game.LanguageSupports is not null)
 		{
