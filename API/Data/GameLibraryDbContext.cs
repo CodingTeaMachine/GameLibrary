@@ -1,13 +1,15 @@
 using API.Data.Seeders;
+using API.Domain.AgeRating.Models;
 using API.Domain.Company.Models;
 using API.Domain.CompanyWebsite.Models;
 using API.Domain.Franchise.Models;
 using API.Domain.Game.Models;
-using API.Domain.Game.Subdomain.GameOnStorefront.Models;
-using API.Domain.Game.Subdomain.GameScreenshot.Models;
-using API.Domain.Game.Subdomain.GameSource.Models;
-using API.Domain.Game.Subdomain.LanguageSupport.Models;
+using API.Domain.GameOnStorefront.Models;
+using API.Domain.GameScreenshot.Models;
+using API.Domain.GameSource.Models;
+using API.Domain.GameWebsite.Models;
 using API.Domain.InvolvedCompany.Models;
+using API.Domain.LanguageSupport.Models;
 using API.Domain.Storefront.Models;
 using API.Domain.StorefrontConnection.Models;
 using API.Domain.User.ApplicationUser.Models;
@@ -28,6 +30,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 	public DbSet<Storefront> Storefronts { get; set; }
 	public DbSet<StorefrontConnection> StorefrontLogins { get; set; }
 	public DbSet<Game> Games { get; set; }
+	public DbSet<GameWebsite> GameWebsites { get; set; }
 	public DbSet<UserOwnedGameOnStorefront> UserOwnedGamesOnStorefronts { get; set; }
 	public DbSet<LanguageSupport> LanguageSupports { get; set; }
 	public DbSet<GameScreenshot> GameScreenshots { get; set; }
@@ -38,6 +41,8 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 	public DbSet<Company> Companies { get; set; }
 	public DbSet<CompanyWebsite> CompanyWebsites { get; set; }
 	public DbSet<Franchise> Franchises { get; set; }
+	public DbSet<AgeRating> AgeRatings { get; set; }
+	public DbSet<InvolvedCompany> InvolvedCompanies { get; set; }
 
 
 	protected override void OnModelCreating(ModelBuilder builder)
@@ -165,6 +170,10 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			e.HasIndex(g => g.IgdbId).IsUnique();
 
 			e.HasOne(g => g.Franchise).WithMany(f => f.Games);
+
+			e.HasMany(g => g.AgeRatings).WithOne(ar => ar.Game).OnDelete(DeleteBehavior.Cascade);
+
+			e.HasMany(g => g.Websites).WithOne(w => w.Game).OnDelete(DeleteBehavior.Cascade);
 		});
 	}
 }

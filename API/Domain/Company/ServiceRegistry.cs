@@ -15,6 +15,6 @@ public class ServiceRegistry : IServiceRegistry
 
 		registry.AddScoped<ICompanyService, CompanyService>();
 
-		registry.AddSingleton<CompanyToCompanyOutputDtoMapper>();
+		registry.AddScoped<CompanyToCompanyOutputDtoMapper>();
 	}
 }

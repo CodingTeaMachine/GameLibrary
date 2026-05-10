@@ -1,13 +1,9 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using API.Domain.Game.Subdomain.GameOnStorefront.Models;
-using API.Domain.Game.Subdomain.GameScreenshot.Models;
-using API.Domain.Game.Subdomain.GameSource.Models;
 using DbCommon.BaseModels;
 using IGDB.Models.ConstantTables;
 using IGDB.Models.IgdbEntities;
 using Microsoft.EntityFrameworkCore;
-using LanguageSupport = API.Domain.Game.Subdomain.LanguageSupport.Models.LanguageSupport;
 
 namespace API.Domain.Game.Models;
 
@@ -34,19 +30,22 @@ public class Game : BaseEntity, IIGdbRelatedRecord
 	[MaxLength(64)]
 	public string? CoverId { get; set; }
 
+	public required GameSource.Models.GameSource GameSource { get; set; }
 
-	public required GameSource GameSource { get; set; }
+	public ICollection<LanguageSupport.Models.LanguageSupport> LanguageSupports { get; set; } = [];
 
-	public List<LanguageSupport> LanguageSupports { get; set; } = [];
+	public ICollection<GameScreenshot.Models.GameScreenshot> Screenshots { get; set; } = [];
 
-	public List<GameScreenshot> Screenshots { get; set; } = [];
+	public ICollection<GameOnStorefront.Models.GameOnStorefront> GameOnStorefronts { get; set; } = [];
 
-	public List<GameOnStorefront> GameOnStorefronts { get; set; } = [];
-
-	public List<InvolvedCompany.Models.InvolvedCompany> InvolvedCompanies { get; set; } = [];
+	public ICollection<InvolvedCompany.Models.InvolvedCompany> InvolvedCompanies { get; set; } = [];
 
 	public long? FranchiseId { get; set; }
 	public Franchise.Models.Franchise? Franchise { get; set; }
+
+	public ICollection<AgeRating.Models.AgeRating> AgeRatings { get; set; } = [];
+
+	public ICollection<GameWebsite.Models.GameWebsite> Websites { get; set; } = [];
 
 	// These are fields where the model is not actually stored in the database, just in a const object
 

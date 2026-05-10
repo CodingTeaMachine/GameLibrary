@@ -1,0 +1,13 @@
+using API.Domain.LanguageSupportType.Models;
+using Riok.Mapperly.Abstractions;
+
+namespace API.Domain.LanguageSupportType.Mappers;
+
+[Mapper]
+public partial class IgdbLanguageSupportTypeToLanguageSupportTypeOutputDtoMapper
+{
+	[MapperIgnoreSource(nameof(IGDB.Models.IgdbEntities.LanguageSupportType.CreatedAt))]
+	[MapperIgnoreSource(nameof(IGDB.Models.IgdbEntities.LanguageSupportType.UpdatedAt))]
+	[MapperIgnoreSource(nameof(IGDB.Models.IgdbEntities.LanguageSupportType.Checksum))]
+	public partial LanguageSupportTypeOutputDto ToDto(IGDB.Models.IgdbEntities.LanguageSupportType input);
+}

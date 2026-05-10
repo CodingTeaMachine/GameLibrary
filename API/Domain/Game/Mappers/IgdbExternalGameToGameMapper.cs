@@ -4,12 +4,10 @@ using API.Domain.Company.Services;
 using API.Domain.Franchise.Filters;
 using API.Domain.Franchise.Services;
 using API.Domain.Game.Models.Sync;
-using API.Domain.Game.Subdomain.GameOnStorefront.Models;
-using API.Domain.Game.Subdomain.GameSource.Models;
+using API.Domain.GameSource.Models;
 using API.Domain.Storefront.Mappers;
 using IGDB.Models.IgdbEntities;
 using IGDB.Models.Sync;
-using LanguageSupport = API.Domain.Game.Subdomain.LanguageSupport.Models.LanguageSupport;
 
 namespace API.Domain.Game.Mappers;
 
@@ -53,10 +51,12 @@ public class IgdbExternalGameToGameMapper(
 			GameTypeId = igdbGame.Game.GameType?.Id,
 			CoverId = igdbGame.Game.Cover?.ImageId,
 			IgdbId = igdbGame.Game.Id,
-			GameSource = new GameSource { SourceType = GameSourceType.IgdbSync },
+			GameSource = new GameSource.Models.GameSource { SourceType = GameSourceType.IgdbSync },
 			GameOnStorefronts = GetGameOnStorefrontList(externalSources.ExternalSourceList, igdbGame.Uid!),
+			AgeRatings = GetAgeRatings(igdbGame),
+			Websites = GetWebsites(igdbGame),
 			InvolvedCompanies = igdbGame.Game.InvolvedCompanies != null
-				? GetInvolvedCompaniesAsync(igdbGame.Game.InvolvedCompanies).ToList()
+				? GetInvolvedCompanies(igdbGame.Game.InvolvedCompanies)
 				: [],
 			FranchiseId = igdbGame.Game.Franchise?.Id != null
 				? GetFranchiseId(igdbGame.Game.Franchise.Id)
@@ -76,7 +76,7 @@ public class IgdbExternalGameToGameMapper(
 		if (igdbGame.Game.LanguageSupports is not null)
 		{
 			game.LanguageSupports = igdbGame.Game.LanguageSupports
-				.Select(ls => new LanguageSupport()
+				.Select(ls => new LanguageSupport.Models.LanguageSupport()
 				{
 					LanguageId = ls.Language!.Id,
 					LanguageSupportTypeId = ls.LanguageSupportType!.Id
@@ -87,7 +87,7 @@ public class IgdbExternalGameToGameMapper(
 		return new OutsideGameMapResult(game, igdbGame.Uid!);
 	}
 
-	private IEnumerable<InvolvedCompany.Models.InvolvedCompany> GetInvolvedCompaniesAsync(
+	private List<InvolvedCompany.Models.InvolvedCompany> GetInvolvedCompanies(
 		List<IGDB.Models.IgdbEntities.InvolvedCompany> involvedCompanies)
 	{
 		return involvedCompanies.Select(x =>
@@ -97,17 +97,17 @@ public class IgdbExternalGameToGameMapper(
 			involvedCompany.CompanyId = _igdbCompanyIdToCompanyIdMap[x.Company!.Id];
 
 			return involvedCompany;
-		});
+		}).ToList();
 	}
 
-	private List<GameOnStorefront> GetGameOnStorefrontList(
+	private List<GameOnStorefront.Models.GameOnStorefront> GetGameOnStorefrontList(
 		IEnumerable<GameExternalGameSource> gameExternalGameSourceList, string externalGameId)
 	{
 		return gameExternalGameSourceList.GroupBy(source => source.GameSourceId)
 			.Select(g => g.Count() > 1
 				? g.FirstOrDefault(source => source.Uid == externalGameId) ?? g.First()
 				: g.First())
-			.Select(source => new GameOnStorefront
+			.Select(source => new GameOnStorefront.Models.GameOnStorefront
 			{
 				StorefrontGameId = source.Uid,
 				StorefrontId = storefrontMapper.MapReverse(source.GameSourceId)
@@ -176,5 +176,55 @@ public class IgdbExternalGameToGameMapper(
 	private long GetFranchiseId(long igdbFranchiseId)
 	{
 		return _igdbFranchiseIdToFranchiseIdMap[igdbFranchiseId];
+	}
+
+	private List<AgeRating.Models.AgeRating> GetAgeRatings(ExternalGame igdbGame)
+	{
+		if (igdbGame.Game!.AgeRatings is null)
+			return [];
+
+		List<AgeRating.Models.AgeRating> output = [];
+
+		foreach (var igdbAgeRating in igdbGame.Game!.AgeRatings)
+		{
+			var ageRating = new AgeRating.Models.AgeRating
+			{
+				IgdbId = igdbAgeRating.Id,
+				Synopsis = igdbAgeRating.Synopsis,
+				AgeRatingOrganizationId = igdbAgeRating.Organization?.Id,
+				AgeRatingCategoryId = igdbAgeRating.RatingCategory?.Id,
+				DescriptionIds = igdbAgeRating.RatingContentDescriptions is not null
+					? igdbAgeRating.RatingContentDescriptions.Select(rcd => rcd.Id).ToList()
+					: []
+			};
+
+			output.Add(ageRating);
+		}
+
+		return output;
+	}
+
+	private List<GameWebsite.Models.GameWebsite> GetWebsites(ExternalGame igdbGame)
+	{
+		if (igdbGame.Game!.Websites is null)
+			return [];
+
+		List<GameWebsite.Models.GameWebsite> output = [];
+
+		foreach (var igdbWebsite in igdbGame.Game.Websites)
+		{
+			var website = new GameWebsite.Models.GameWebsite
+			{
+				IgdbId = igdbWebsite.Id,
+				Trusted = igdbWebsite.Trusted ?? false,
+				Url = igdbWebsite.Url!,
+				TypeId = igdbWebsite.Type!.Id,
+			};
+
+			output.Add(website);
+		}
+
+
+		return output;
 	}
 }

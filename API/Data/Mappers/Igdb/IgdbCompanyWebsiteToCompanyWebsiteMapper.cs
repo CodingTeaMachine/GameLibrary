@@ -14,7 +14,7 @@ public class
 			IgdbId = input.Id,
 			Trusted = input.Trusted ?? false,
 			Url = input.Url ?? "",
-			WebsiteTypeId = WebsiteTypeConst.All.Single(w => w.Id == input.Type!.Id).Id
+			TypeId = WebsiteTypeConst.All.Single(w => w.Id == input.Type!.Id).Id
 		};
 	}
 }

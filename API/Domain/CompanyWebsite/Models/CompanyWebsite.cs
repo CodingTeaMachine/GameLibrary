@@ -17,11 +17,11 @@ public class CompanyWebsite : BaseEntity, IIGdbRelatedRecord
 	[MaxLength(1024)]
 	public required string Url { get; set; }
 
-	public long? WebsiteTypeId { get; set; }
+	public long TypeId { get; set; }
 
 	[NotMapped]
-	public WebsiteType? WebsiteType => WebsiteTypeConst.All.FirstOrDefault(wt => wt.Id == WebsiteTypeId);
+	public WebsiteType? Type => WebsiteTypeConst.All.FirstOrDefault(wt => wt.Id == TypeId);
 
 	public long CompanyId { get; set; }
-	public Company.Models.Company Company { get; set; }
+	public Company.Models.Company Company { get; set; } = null!;
 }

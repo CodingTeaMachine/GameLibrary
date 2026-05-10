@@ -1,6 +1,5 @@
 using API.Domain.Game.Mappers;
-using API.Domain.Game.Subdomain.GameOnStorefront.Models;
-using API.Domain.Game.Subdomain.GameSource.Models;
+using API.Domain.GameSource.Models;
 using API.Domain.Storefront.Providers.Steam.Models.SteamAPI;
 
 namespace API.Domain.Storefront.Providers.Steam.Mappers;
@@ -13,18 +12,21 @@ public sealed class SteamGameToGameMapper : IStorefrontGameToGameMapper<SteamGam
 		{
 			Name = steamGameDto.Name!,
 			CoverId = steamGameDto.AppId.ToString(),
-			GameSource = new GameSource
+			GameSource = new GameSource.Models.GameSource
 			{
 				SourceType = GameSourceType.StorefrontSync,
 				StorefrontId = Storefronts.Steam,
 			},
-			GameOnStorefronts = [new GameOnStorefront
-			{
-				StorefrontId = Storefronts.Steam,
-				StorefrontGameId = steamGameDto.AppId.ToString()
-			}]
+			GameOnStorefronts =
+			[
+				new GameOnStorefront.Models.GameOnStorefront
+				{
+					StorefrontId = Storefronts.Steam,
+					StorefrontGameId = steamGameDto.AppId.ToString()
+				}
+			]
 		};
 	}
-	
+
 	public IEnumerable<Game.Models.Game> MapList(IEnumerable<SteamGameDto> steamGamesDto) => steamGamesDto.Select(Map);
 }
