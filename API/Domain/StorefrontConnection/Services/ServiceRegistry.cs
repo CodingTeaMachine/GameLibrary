@@ -10,6 +10,6 @@ public class ServiceRegistry : IServiceRegistry
 
 	public void RegisterServices(IServiceCollection registry)
 	{
-		registry.AddScoped<IStorefrontLoginService, StorefrontLoginService>();
+		registry.AddScoped<IStorefrontConnectionService, StorefrontConnectionService>();
 	}
 }

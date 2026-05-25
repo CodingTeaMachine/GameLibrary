@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { RefreshCw } from "lucide-vue-next";
+import { toast } from "vue-sonner";
+
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -7,25 +9,21 @@ import {
 	DropdownMenuTrigger
 } from "~/components/shadcn/ui/dropdown-menu";
 import { Button } from "~/components/shadcn/ui/button";
-import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
-import { Storefront as StorefrontEnum, useSyncSupportedStorefronts } from "~/lib/constants/Storefront";
-import SyncGameProgressDialog from "~/components/pages/library/SyncGameProgressDialog.vue";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "~/components/shadcn/ui/tooltip";
+import { Spinner } from "~/components/shadcn/ui/spinner";
+import { Toaster } from "~/components/shadcn/ui/sonner";
+
 import StorefrontIcon from "~/components/custom/misc/StorefrontIcon.vue";
+
+import { useGenericErrorHandler } from "~/lib/form/UseGenericErrorHandler";
+import { Storefront as StorefrontEnum } from "~/lib/constants/Storefront";
+import { SyncStatus } from "~/lib/types/sync/Sync";
+
+import { useSyncProgress } from "~/composables/useSyncProgress";
 
 const userStore = useUserStore();
 
 const { $i18n, $api } = useNuxtApp();
-
-const supportedStorefronts = useSyncSupportedStorefronts();
-const supportedStorefrontNames = computed<{[key: number]: string}>(() => {
-	const result: {[key: number]: string} = {};
-
-	supportedStorefronts.forEach(storefront => 
-		result[storefront.Id] = storefront.Name
-	);
-	
-	return result;
-})
 
 type Emits = {
 	(e: 'reloadList'): void
@@ -33,53 +31,96 @@ type Emits = {
 
 const emit = defineEmits<Emits>();
 
-const syncRunning = ref(false);
-
-async function syncGames(storefrontId: number) {
-	try {
-		syncRunning.value = true;
-		await $api(`/api/library/sync`, {method: "POST", body: {StorefrontId: storefrontId}});
-		emit('reloadList');
-	} catch (error) {
-		useGenericErrorHandler().handleError(error);
-	} finally {
-		syncRunning.value = false;
+function onFinish(status: SyncStatus.Done | SyncStatus.Failed) {
+	if (status === SyncStatus.Failed) {
+		toast.error($i18n.t("validation.error"), { description: $i18n.t("pages.library.sync_status.failed") });
+	} else {
+		toast.success($i18n.t("validation.success"), { description: $i18n.t("pages.library.sync_status.success") });
+		emit("reloadList");
 	}
 }
 
-const userConnectedStorefronts = computed(() => userStore.userSession!.ConnectedStorefronts);
+const jobId = ref<string | null>(null);
+const { totalProgress, storefrontProgress, storefrontId, error } = useSyncProgress(jobId, onFinish);
 
+async function syncGames(storefrontId: number) {
+	try {
+		const response = await $api<{ jobId: string }>(`/api/library/sync`, {
+			method: "POST",
+			body: { StorefrontId: storefrontId }
+		});
+
+		jobId.value = response.jobId;
+
+		toast.info($i18n.t("pages.library.sync_status.started"));
+	} catch (error) {
+		useGenericErrorHandler()
+			.handleError(error);
+	}
+}
+
+async function cancel() {
+	if (!jobId.value) return;
+	await $api(`/api/library/sync/${ jobId.value }`, { method: "DELETE" });
+	jobId.value = null;
+}
+
+watch(totalProgress, p => console.log("Total progress updated!", p));
+watch(storefrontProgress, p => console.log("Storefront progress updated!", p));
+
+watch(error, _ =>
+	toast.error($i18n.t("validation.error"), { description: $i18n.t("pages.library.sync_status.failed") })
+);
+
+const userConnectedStorefronts = computed(() => userStore.userSession!.ConnectedStorefronts);
 </script>
 
 <template>
-	
-	<SyncGameProgressDialog :open="syncRunning"/>
-	
-	
-	<DropdownMenu>
-		<DropdownMenuTrigger as-child>
-			<Button class="w-fit">
-				<RefreshCw/>
-				{{$i18n.t("pages.library.sync_games")}}
-			</Button>
-		</DropdownMenuTrigger>
-		<DropdownMenuContent>
-			
-			<DropdownMenuItem @click="() => syncGames(StorefrontEnum.All)">
-				<RefreshCw/>
-				{{$i18n.t("library_providers.all")}}
-			</DropdownMenuItem>
 
-			<DropdownMenuItem v-for="connectedStorefront in userConnectedStorefronts"
-			                  @click="syncGames(connectedStorefront.Id)">
+	<Toaster/>
 
-				<StorefrontIcon :StorefrontId="connectedStorefront.Id"/>
+	<div class="flex items-center gap-2">
+		<TooltipProvider v-if="storefrontId">
+			<Tooltip>
+				<TooltipTrigger as-child>
+					<Button>
+						<Spinner/>
+						<StorefrontIcon :StorefrontId="storefrontId"/>
+					</Button>
+				</TooltipTrigger>
+				<TooltipContent side="bottom">
+					<ul>
+						<li>Total progress: {{ totalProgress }}</li>
+						<li>Storefront progress: {{ storefrontProgress }}</li>
+					</ul>
+				</TooltipContent>
+			</Tooltip>
+		</TooltipProvider>
 
-				{{ connectedStorefront.Name }}
-			</DropdownMenuItem>
-		</DropdownMenuContent>
-	</DropdownMenu>
+		<DropdownMenu>
+			<DropdownMenuTrigger as-child>
+				<Button class="w-fit">
+					<RefreshCw/>
+					{{ $i18n.t("pages.library.sync_games") }}
+				</Button>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent>
 
+				<DropdownMenuItem @click="() => syncGames(StorefrontEnum.All)">
+					<RefreshCw/>
+					{{ $i18n.t("library_providers.all") }}
+				</DropdownMenuItem>
+
+				<DropdownMenuItem v-for="connectedStorefront in userConnectedStorefronts"
+				                  @click="syncGames(connectedStorefront.Id)">
+
+					<StorefrontIcon :StorefrontId="connectedStorefront.Id"/>
+
+					{{ connectedStorefront.Name }}
+				</DropdownMenuItem>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	</div>
 </template>
 
 <style scoped>

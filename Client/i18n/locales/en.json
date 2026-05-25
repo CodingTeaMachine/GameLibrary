@@ -74,8 +74,10 @@
 			"no_libraries_connected": "You don't have any of libraries connected yet!",
 			"connect_your_library": "Connect one of your libraries to browse your games!",
 			"sync_games": "Sync games",
-			"sync_games_dialog": {
-				"title": "Syncing games..."
+			"sync_status": {
+				"started": "Sync started!",
+				"failed": "Sync failed!",
+				"success": "Sync successful!"
 			},
 			"sort_fields": {
 				"name": "Title"
@@ -111,6 +113,7 @@
 	},
 	"validation": {
 		"error": "Error",
+		"success": "Success",
 		"password": {
 			"lowercase": "The Password must contain at least one lowercase letter",
 			"numeric": "The Password must contain at least one numeric digit",
@@ -119,7 +122,6 @@
 		},
 		"password_re_doesnt_match": "The two given passwords must match",
 		"required": "Required",
-		"success": "Success",
 		"too_big": "The {field} must be at most {max} characters long",
 		"too_small": "The {field} must be at least {min} characters long"
 	},

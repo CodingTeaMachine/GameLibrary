@@ -52,7 +52,7 @@ const reloadGameList = () => {
 
 <template>
 	<ClientOnly>
-		<div class="flex flex-col gap-4">
+		<div class="flex flex-col gap-4 mt-8">
 
 			<div class="grid grid-cols-3 gap-4">
 				<div id="sorting-and-filter" class="flex flex-row gap-2 justify-self-start">

@@ -42,6 +42,11 @@ const props = withDefaults(defineProps<Props>(), {
 		--normal-border: var(--constructive);
 	}
 
+	[data-type="info"] {
+		--normal-text: var(--info-foreground);
+		--normal-border: var(--info);
+	}
+
 	div[data-description] {
 		color: var(--foreground) !important;
 	}

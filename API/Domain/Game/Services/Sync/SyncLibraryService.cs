@@ -5,19 +5,20 @@ namespace API.Domain.Game.Services.Sync;
 public class SyncLibraryService(
 	ISyncPipelineRunner syncPipelineRunner,
 	ILogger<SyncLibraryService> logger
-	) : ISyncLibraryService
+) : ISyncLibraryService
 {
-
-	public async Task SyncAsync(long storefrontId)
+	public async Task SyncAsync(string userId, long storefrontId, Progress<int>? progress = null,
+		CancellationToken ct = default)
 	{
 		var context = new SyncContext
 		{
-			StorefrontId = storefrontId
+			StorefrontId = storefrontId,
+			UserId = userId
 		};
-		
+
 		try
 		{
-			await syncPipelineRunner.RunAsync(context);
+			await syncPipelineRunner.RunAsync(context, progress, ct);
 		}
 		catch (Exception e)
 		{

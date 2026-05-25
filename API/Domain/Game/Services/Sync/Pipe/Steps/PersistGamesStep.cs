@@ -7,6 +7,7 @@ public class PersistGamesStep(ISyncGamesToUserUnit syncGamesToUserUnit) : ISyncP
 	public async Task<SyncContext> ExecuteAsync(SyncContext context)
 	{
 		await syncGamesToUserUnit.SaveGamesToUserAsync(
+			context.UserId,
 			context.GamesToSave.Select(g => g.Game),
 			context.GamesFromStorefront.GameIds,
 			context.StorefrontId);

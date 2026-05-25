@@ -3,14 +3,12 @@ using API.Data.DataHandling;
 using API.Data.DataHandling.SortAndFilter;
 using API.Domain.Storefront;
 using API.Domain.User.OwnedGames.Models;
-using API.Domain.User.Session.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Domain.User.OwnedGames.Services;
 
 public class UserOwnedGameOnStorefrontService(
-	GameLibraryDbContext dbContext,
-	ISessionService sessionService
+	GameLibraryDbContext dbContext
 ) : IUserOwnedGameOnStorefrontService
 {
 	public async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId,
@@ -25,18 +23,17 @@ public class UserOwnedGameOnStorefrontService(
 			.ToListAsync();
 	}
 
-	public async Task SaveToCurrentUserAsync(IEnumerable<string> storefrontGameIdList, long storefrontId)
+	public async Task SaveToUserAsync(string userId, IEnumerable<string> storefrontGameIdList, long storefrontId)
 	{
-		ApplicationUser.Models.ApplicationUser currentUser = (await sessionService.GetCurrentUserAsync())!;
 		var savedGameIds = GetGameIdFromStorefrontGameId(storefrontGameIdList.ToList(), storefrontId);
 
-		var gameIdsNotYetSavedToUser = await FilterGamesSavedToUserAsync(savedGameIds, currentUser.Id, storefrontId);
+		var gameIdsNotYetSavedToUser = await FilterGamesSavedToUserAsync(savedGameIds, userId, storefrontId);
 		var gamesNotYetSavedToUser = savedGameIds.Where(gameIdsNotYetSavedToUser.Contains);
 
 		IEnumerable<UserOwnedGameOnStorefront> userOwnedGameOnStorefront = gamesNotYetSavedToUser.Select(savedGameId =>
 			new UserOwnedGameOnStorefront
 			{
-				UserId = currentUser.Id,
+				UserId = userId,
 				GameId = savedGameId,
 				StorefrontId = storefrontId
 			});

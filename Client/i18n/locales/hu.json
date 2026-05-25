@@ -74,8 +74,10 @@
 			"no_libraries_connected": "Még egyetlen könyvtár sincs csatlakoztatva!",
 			"connect_your_library": "Csatlakoztasd az egyik könyvtárad a játékaid böngészéséhez!",
 			"sync_games": "Játékok szinkronizálása",
-			"sync_games_dialog": {
-				"title": "Játékok szinkronizálása folyamatban..."
+			"sync_status": {
+				"started": "A szinkronizálás elkezdődött!",
+				"failed": "Ha a szinkronizálás során!",
+				"success": "Sikeres szinkronizálás!"
 			},
 			"sort_fields": {
 				"name": "Cím"
@@ -111,6 +113,7 @@
 	},
 	"validation": {
 		"error": "Hiba",
+		"success": "Siker",
 		"password": {
 			"lowercase": "A jelszónak tartalmaznia kell legalább egy kisbetűt",
 			"numeric": "A jelszónak tartalmaznia kell legalább egy számjegyet",
@@ -119,7 +122,6 @@
 		},
 		"password_re_doesnt_match": "A két megadott jelszónak egyeznie kell",
 		"required": "Kötelező",
-		"success": "Siker",
 		"too_big": "A(z) {field} legfeljebb {min} karakter hosszú lehet",
 		"too_small": "A(z) {field} legalább {min} karakter hosszúnak kell lennie"
 	},

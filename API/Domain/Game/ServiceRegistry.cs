@@ -1,8 +1,11 @@
 using API.Domain.Game.Mappers;
 using API.Domain.Game.Mappers.OutputMappers;
+using API.Domain.Game.Queues;
 using API.Domain.Game.Resolvers;
 using API.Domain.Game.Services;
 using API.Domain.Game.Services.Sync;
+using API.Domain.Game.Stores;
+using API.Domain.Game.Workers;
 using Common;
 using Common.Attributes;
 
@@ -24,6 +27,7 @@ public class ServiceRegistry : IServiceRegistry
 		registry.AddScoped<IgdbExternalGameToGameMapper>();
 		registry.AddScoped<ISyncGamesToUserUnit, SyncGamesToUserUnit>();
 
+
 		registry
 			.AddScoped<IUserOwnedGameOnStorefrontToGameListResultMapper,
 				UserOwnedGameOnStorefrontToGameListResultMapper>();
@@ -31,5 +35,9 @@ public class ServiceRegistry : IServiceRegistry
 		registry.AddScoped<GameToGameViewOutputDtoMapper>();
 
 		registry.AddScoped<ICoverImageUrlResolver, CoverImageUrlResolver>();
+
+		registry.AddSingleton<ISyncJobStore, SyncJobStore>();
+		registry.AddSingleton<ISyncJobQueue, SyncJobQueue>();
+		registry.AddHostedService<SyncWorker>();
 	}
 }

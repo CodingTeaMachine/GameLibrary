@@ -8,17 +8,18 @@ public class SyncGamesToUserUnit(
 	IGameService gameService,
 	IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
 	ILogger<SyncGamesToUserUnit> logger
-	) : ISyncGamesToUserUnit
+) : ISyncGamesToUserUnit
 {
-	public async Task SaveGamesToUserAsync(IEnumerable<Models.Game> games, List<string> gameIds, long storefrontId)
+	public async Task SaveGamesToUserAsync(string userId, IEnumerable<Models.Game> games, List<string> gameIds,
+		long storefrontId)
 	{
 		await using var transaction = await dbContext.Database.BeginTransactionAsync();
-		
+
 		try
 		{
 			await gameService.CreateManyAsync(games);
-			
-			await userOwnedGameOnStorefrontService.SaveToCurrentUserAsync(gameIds, storefrontId);
+
+			await userOwnedGameOnStorefrontService.SaveToUserAsync(userId, gameIds, storefrontId);
 
 			await transaction.CommitAsync();
 			logger.LogInformation("Done saving games and user owned games to database.");

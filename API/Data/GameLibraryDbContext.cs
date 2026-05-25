@@ -28,7 +28,7 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 	public DbSet<UserDetail> UserDetails { get; set; }
 	public DbSet<InvalidatedRefreshToken> InvalidatedRefreshTokens { get; set; }
 	public DbSet<Storefront> Storefronts { get; set; }
-	public DbSet<StorefrontConnection> StorefrontLogins { get; set; }
+	public DbSet<StorefrontConnection> StorefrontConnections { get; set; }
 	public DbSet<Game> Games { get; set; }
 	public DbSet<GameWebsite> GameWebsites { get; set; }
 	public DbSet<UserOwnedGameOnStorefront> UserOwnedGamesOnStorefronts { get; set; }

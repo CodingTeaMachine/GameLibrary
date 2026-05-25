@@ -6,10 +6,11 @@ public class FetchStorefrontGamesStep(ILogger<FetchStorefrontGamesStep> logger) 
 
 	public async Task<SyncContext> ExecuteAsync(SyncContext context)
 	{
-		context.GamesFromStorefront = await context.StorefrontHandler.GetGamesAsync();
-		
-		logger.LogInformation("Fetched {Count} games from StorefrontHandler", context.GamesFromStorefront.GameIds.Count);
-		
+		context.GamesFromStorefront = await context.StorefrontHandler.GetGamesAsync(context.UserId);
+
+		logger.LogInformation("Fetched {Count} games from StorefrontHandler",
+			context.GamesFromStorefront.GameIds.Count);
+
 		return context;
 	}
 }

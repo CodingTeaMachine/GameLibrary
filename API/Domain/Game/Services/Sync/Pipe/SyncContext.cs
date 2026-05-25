@@ -6,6 +6,7 @@ namespace API.Domain.Game.Services.Sync.Pipe;
 
 public class SyncContext
 {
+	public string UserId { get; set; }
 	public long StorefrontId { get; init; }
 	public ISyncStorefrontHandler StorefrontHandler { get; set; } = null!;
 	public StorefrontGameListOutput GamesFromStorefront { get; set; } = null!;

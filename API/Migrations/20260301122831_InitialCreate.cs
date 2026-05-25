@@ -258,7 +258,7 @@ namespace API.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "StorefrontLogins",
+                name: "StorefrontConnections",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -491,12 +491,12 @@ namespace API.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_StorefrontLogins_StorefrontId",
-                table: "StorefrontLogins",
+                table: "StorefrontConnections",
                 column: "StorefrontId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_StorefrontLogins_UserId",
-                table: "StorefrontLogins",
+                table: "StorefrontConnections",
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
@@ -547,7 +547,7 @@ namespace API.Migrations
                 name: "LanguageSupports");
 
             migrationBuilder.DropTable(
-                name: "StorefrontLogins");
+                name: "StorefrontConnections");
 
             migrationBuilder.DropTable(
                 name: "UserOwnedGamesOnStorefronts");

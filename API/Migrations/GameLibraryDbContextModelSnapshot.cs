@@ -806,7 +806,7 @@ namespace API.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("StorefrontLogins");
+                    b.ToTable("StorefrontConnections");
                 });
 
             modelBuilder.Entity("API.Domain.User.ApplicationUser.Models.ApplicationUser", b =>

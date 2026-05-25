@@ -8,7 +8,7 @@ public interface IUserOwnedGameOnStorefrontService
 	public Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId,
 		QueryableEntityInput queryInput);
 
-	public Task SaveToCurrentUserAsync(IEnumerable<string> storefrontGameIdList, long storefrontId);
+	public Task SaveToUserAsync(string userId, IEnumerable<string> storefrontGameIdList, long storefrontId);
 
 	public Task<List<UserOwnedGameOnStorefront>> ListByUserIdAndGameIdAsync(string userId, long gameId);
 }

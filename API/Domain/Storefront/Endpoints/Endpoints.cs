@@ -12,9 +12,11 @@ public class Endpoints : IEndpointProvider
 
 		group.MapAuthorizedGroup()
 			.MapEndpoint<GetList>();
-		
-				
+
+
 		group.MapAuthorizedGroup()
-			.MapEndpoint<PostSync>();
+			.MapEndpoint<GetSyncProgress>()
+			.MapEndpoint<PostSync>()
+			.MapEndpoint<DeleteCancelSync>();
 	}
 }

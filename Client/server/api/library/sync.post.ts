@@ -1,4 +1,4 @@
-import type {AxiosError} from 'axios'
+import type { AxiosError } from "axios";
 
 import { useGenericErrorHandler } from "~/server/utils/UseGenericErrorHandler";
 import { StorefrontParamSchema } from "~/server/utils/schemas/storefront/storefrontParam";
@@ -17,7 +17,9 @@ export default defineEventHandler(async (event) => {
 
 	try {
 		const http = createHttp(event);
-		await http.post(`/api/storefront/sync`, {StorefrontId: requestParams.data.StorefrontId});
+		const response = await http.post<string>(`/api/storefront/sync`, { StorefrontId: requestParams.data.StorefrontId });
+
+		return { jobId: response.data };
 	} catch (error) {
 		return sendError(event, useGenericErrorHandler(error as AxiosError<ApiError>));
 	}
