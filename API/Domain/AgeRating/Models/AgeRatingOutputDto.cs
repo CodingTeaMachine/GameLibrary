@@ -1,5 +1,5 @@
 using DbCommon.BaseModels;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.IgdbEntities;
 
 namespace API.Domain.AgeRating.Models;
 

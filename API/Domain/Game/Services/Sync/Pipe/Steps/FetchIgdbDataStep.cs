@@ -23,6 +23,6 @@ public partial class FetchIgdbDataStep(
 	}
 
 	[LoggerMessage(LogLevel.Information,
-		"Total requested from IGDB: {Total}, Found on IGDB: {Found}, Not found on IGDB: {NotFound}")]
+		"Total requested from IGDB.Client: {Total}, Found on IGDB.Client: {Found}, Not found on IGDB.Client: {NotFound}")]
 	partial void LogIgdbRequestResult(int total, int found, int notFound);
 }

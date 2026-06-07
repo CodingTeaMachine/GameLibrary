@@ -6,4 +6,5 @@ public enum ServiceRegistryRegisterOrder
 	BaseSystem = 1,
 	Service = 2,
 	Misc = 3,
+	Moc = 4, // Used in MOC projects
 }

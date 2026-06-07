@@ -1,6 +1,6 @@
 using DbCommon.BaseModels;
-using IGDB.Models.ConstantTables;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.ConstantTables;
+using IGDB.Client.Models.IgdbEntities;
 
 namespace API.Domain.LanguageSupport.Models;
 
@@ -13,6 +13,6 @@ public class LanguageSupport : BaseEntity
 
 	public long LanguageSupportTypeId { get; set; }
 
-	public IGDB.Models.IgdbEntities.LanguageSupportType LanguageSupportType =>
+	public IGDB.Client.Models.IgdbEntities.LanguageSupportType LanguageSupportType =>
 		LanguageSupportTypeConst.All.First(lts => lts.Id == LanguageSupportTypeId);
 }

@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using DbCommon.BaseModels;
-using IGDB.Models.ConstantTables;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.ConstantTables;
+using IGDB.Client.Models.IgdbEntities;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Domain.Game.Models;
@@ -52,7 +52,8 @@ public class Game : BaseEntity, IIGdbRelatedRecord
 	public long[] GenreIds { get; set; } = [];
 
 	[NotMapped]
-	public List<IGDB.Models.IgdbEntities.Genre> Genres => GenreConst.All.Where(g => GenreIds.Contains(g.Id)).ToList();
+	public List<IGDB.Client.Models.IgdbEntities.Genre> Genres =>
+		GenreConst.All.Where(g => GenreIds.Contains(g.Id)).ToList();
 
 	public long? GameTypeId { get; set; }
 
@@ -62,5 +63,6 @@ public class Game : BaseEntity, IIGdbRelatedRecord
 	public long[] ThemeIds { get; set; } = [];
 
 	[NotMapped]
-	public IEnumerable<IGDB.Models.IgdbEntities.Theme> Themes => ThemeConst.All.Where(t => ThemeIds.Contains(t.Id));
+	public IEnumerable<IGDB.Client.Models.IgdbEntities.Theme> Themes =>
+		ThemeConst.All.Where(t => ThemeIds.Contains(t.Id));
 }

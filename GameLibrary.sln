@@ -12,7 +12,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiCommon", "ApiCommon\ApiC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{875C76DC-69A6-42A4-BFBE-0F52A5AC3A53}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IGDB", "IGDB\IGDB.csproj", "{B8ADF31B-F516-4627-8BE2-D3C44E60D6A8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IGDB.Client", "IGDB.Client\IGDB.Client.csproj", "{B8ADF31B-F516-4627-8BE2-D3C44E60D6A8}"
 	ProjectSection(ProjectDependencies) = postProject
 		{3B611328-CB66-4AEE-B3DB-1EA801038391} = {3B611328-CB66-4AEE-B3DB-1EA801038391}
 	EndProjectSection
@@ -24,6 +24,17 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{A6726E7D-900A-4F63-9539-AE0A98CBAB13}"
 	ProjectSection(SolutionItems) = preProject
 		compose.yaml = compose.yaml
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IGDB.Client.Moc", "IGDB.Client.Moc\IGDB.Client.Moc.csproj", "{B62F226C-4E20-4FA9-B9C0-24B811A9AA16}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B8ADF31B-F516-4627-8BE2-D3C44E60D6A8} = {B8ADF31B-F516-4627-8BE2-D3C44E60D6A8}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IGDB.Client.Test", "IGDB.Client.Test\IGDB.Client.Test.csproj", "{5B44E626-6514-46C9-B480-CBFB667095A6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B62F226C-4E20-4FA9-B9C0-24B811A9AA16} = {B62F226C-4E20-4FA9-B9C0-24B811A9AA16}
+		{B8ADF31B-F516-4627-8BE2-D3C44E60D6A8} = {B8ADF31B-F516-4627-8BE2-D3C44E60D6A8}
 	EndProjectSection
 EndProject
 Global
@@ -56,5 +67,13 @@ Global
 		{60F46553-64A5-4952-9473-5E30E65A3AE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{60F46553-64A5-4952-9473-5E30E65A3AE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{60F46553-64A5-4952-9473-5E30E65A3AE1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B62F226C-4E20-4FA9-B9C0-24B811A9AA16}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B62F226C-4E20-4FA9-B9C0-24B811A9AA16}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B62F226C-4E20-4FA9-B9C0-24B811A9AA16}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B62F226C-4E20-4FA9-B9C0-24B811A9AA16}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B44E626-6514-46C9-B480-CBFB667095A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B44E626-6514-46C9-B480-CBFB667095A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B44E626-6514-46C9-B480-CBFB667095A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B44E626-6514-46C9-B480-CBFB667095A6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -12,4 +12,9 @@
         
         volumes:
             - ./IGDB:/workspace/IGDB
-            - ./Client:/workspace/Client
+            -   ./Client:/workspace/Client  igdb.moc:
+    image: igdb.moc
+    build:
+        context: .
+        dockerfile: IGDB.Moc/Dockerfile
+

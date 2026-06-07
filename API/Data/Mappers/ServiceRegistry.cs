@@ -2,7 +2,7 @@ using API.Data.Converters;
 using API.Data.Mappers.Igdb;
 using Common;
 using Common.Attributes;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.IgdbEntities;
 
 namespace API.Data.Mappers;
 

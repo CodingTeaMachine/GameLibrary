@@ -1,4 +1,4 @@
-using IGDB.Models.ConstantTables;
+using IGDB.Client.Models.ConstantTables;
 
 namespace API.Domain.Storefront.Mappers;
 

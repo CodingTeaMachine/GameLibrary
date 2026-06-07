@@ -77,6 +77,9 @@ public static class StorefrontSeeder
 		{
 			Id = Storefronts.GameJolt, UrlName = "game-jolt", Name = "GameJolt", LibraryType = StorefrontType.ManualOnly
 		},
-		new() { Id = Storefronts.Igdb, UrlName = "igdb", Name = "IGDB", LibraryType = StorefrontType.ManualOnly },
+		new()
+		{
+			Id = Storefronts.Igdb, UrlName = "igdb", Name = "IGDB.Client", LibraryType = StorefrontType.ManualOnly
+		},
 	];
 }

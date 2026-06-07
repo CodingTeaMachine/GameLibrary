@@ -8,16 +8,16 @@ public class FetchStorefrontFallbackGamesStep(ILogger<FetchStorefrontFallbackGam
 	{
 		if (context.IgdbNotFoundGameIds.Count == 0)
 		{
-			logger.LogInformation("All games were found on IGDB. Skipping fallback.");
+			logger.LogInformation("All games were found on IGDB.Client. Skipping fallback.");
 			return context;
 		}
-		
+
 		var enriched = await context.StorefrontHandler.EnrichGamesAsync(context.IgdbNotFoundGameIds);
 		var saved = await context.StorefrontHandler.SaveGameImagesAsync(enriched.ToList());
 		context.GamesToSave.AddRange(saved);
-		
+
 		logger.LogInformation("Fetched {Count} fallback games from StorefrontHandler", saved.Count);
-		
+
 		return context;
 	}
 }

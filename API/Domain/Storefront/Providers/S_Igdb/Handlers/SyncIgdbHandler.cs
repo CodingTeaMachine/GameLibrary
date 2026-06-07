@@ -2,7 +2,7 @@ using API.Domain.Game.Mappers;
 using API.Domain.Game.Models.Sync;
 using API.Domain.Game.Services.Sync;
 using API.Domain.Storefront.Mappers;
-using IGDB.Services.Games;
+using IGDB.Client.Services.Games;
 
 namespace API.Domain.Storefront.Providers.S_Igdb.Handlers;
 

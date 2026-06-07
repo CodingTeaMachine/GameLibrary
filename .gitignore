@@ -11,3 +11,5 @@ API/bin\\Debug/
 API/obj/*
 
 **/bin\\Debug/
+
+IGDB.Client.Test/appsettings.Test.json

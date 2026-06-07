@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using DbCommon.BaseModels;
-using IGDB.Models.ConstantTables;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.ConstantTables;
+using IGDB.Client.Models.IgdbEntities;
 
 namespace API.Domain.AgeRating.Models;
 

@@ -761,7 +761,7 @@ namespace API.Migrations
                             CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsDeleted = false,
                             LibraryType = 0,
-                            Name = "IGDB",
+                            Name = "IGDB.Client",
                             UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             UrlName = "igdb"
                         });

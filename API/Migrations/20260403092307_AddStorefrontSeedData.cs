@@ -38,7 +38,7 @@ namespace API.Migrations
                     { 19L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, false, 0, "Focus Entertainment", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "focus-entertainment" },
                     { 20L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, false, 0, "Xbox Game Pass Ultimate Cloud", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "xbox-game-pass-ultimate-cloud" },
                     { 21L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, false, 0, "GameJolt", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "game-jolt" },
-                    { 22L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, false, 0, "IGDB", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "igdb" }
+                    { 22L, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null, false, 0, "IGDB.Client", new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "igdb" }
                 });
         }
 

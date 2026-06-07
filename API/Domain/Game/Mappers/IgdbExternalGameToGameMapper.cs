@@ -6,8 +6,8 @@ using API.Domain.Franchise.Services;
 using API.Domain.Game.Models.Sync;
 using API.Domain.GameSource.Models;
 using API.Domain.Storefront.Mappers;
-using IGDB.Models.IgdbEntities;
-using IGDB.Models.Sync;
+using IGDB.Client.Models.IgdbEntities;
+using IGDB.Client.Models.Sync;
 
 namespace API.Domain.Game.Mappers;
 
@@ -17,9 +17,10 @@ public class IgdbExternalGameToGameMapper(
 	IAlreadySyncedFranchiseFilter franchiseFilter,
 	ICompanyService companyService,
 	IFranchiseService franchiseService,
-	IMapper<IGDB.Models.IgdbEntities.InvolvedCompany, InvolvedCompany.Models.InvolvedCompany> involvedCompanyMapper,
-	IMapper<IGDB.Models.IgdbEntities.Company, Company.Models.Company> companyMapper,
-	IMapper<IGDB.Models.IgdbEntities.Franchise, Franchise.Models.Franchise> franchiseMapper
+	IMapper<IGDB.Client.Models.IgdbEntities.InvolvedCompany, InvolvedCompany.Models.InvolvedCompany>
+		involvedCompanyMapper,
+	IMapper<IGDB.Client.Models.IgdbEntities.Company, Company.Models.Company> companyMapper,
+	IMapper<IGDB.Client.Models.IgdbEntities.Franchise, Franchise.Models.Franchise> franchiseMapper
 )
 {
 	private readonly Dictionary<long, long> _igdbCompanyIdToCompanyIdMap = new();
@@ -88,7 +89,7 @@ public class IgdbExternalGameToGameMapper(
 	}
 
 	private List<InvolvedCompany.Models.InvolvedCompany> GetInvolvedCompanies(
-		List<IGDB.Models.IgdbEntities.InvolvedCompany> involvedCompanies)
+		List<IGDB.Client.Models.IgdbEntities.InvolvedCompany> involvedCompanies)
 	{
 		return involvedCompanies.Select(x =>
 		{
@@ -153,7 +154,7 @@ public class IgdbExternalGameToGameMapper(
 		}
 	}
 
-	private async Task CreateMissingCompanies(List<IGDB.Models.IgdbEntities.InvolvedCompany> involvedCompanies)
+	private async Task CreateMissingCompanies(List<IGDB.Client.Models.IgdbEntities.InvolvedCompany> involvedCompanies)
 	{
 		var missingIgdbCompanies = await companyFilter
 			.Filler(involvedCompanies.Select(ic => ic.Company!)
@@ -164,7 +165,7 @@ public class IgdbExternalGameToGameMapper(
 		await companyService.CreateManyAsync(companiesToCreate);
 	}
 
-	private async Task CreateMissingFranchises(List<IGDB.Models.IgdbEntities.Franchise> franchises)
+	private async Task CreateMissingFranchises(List<IGDB.Client.Models.IgdbEntities.Franchise> franchises)
 	{
 		var missingIgdbFranchises = await franchiseFilter
 			.Filler(franchises.DistinctBy(x => x.Id).ToList());

@@ -23,4 +23,7 @@
   &lt;Assembly Path="/home/markd/Projects/GameLibrary/API/Plugins/LP_Steam.dll" /&gt;
   &lt;Assembly Path="/usr/lib/dotnet/shared/Microsoft.AspNetCore.App/9.0.5/Microsoft.AspNetCore.Http.Features.dll" /&gt;
 &lt;/AssemblyExplorer&gt;</s:String>
+	
+	
+	
 	<s:Boolean x:Key="/Default/UserDictionary/Words/=igdb/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>

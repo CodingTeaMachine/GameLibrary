@@ -5,8 +5,8 @@ namespace API.Domain.Company.Filters;
 
 public class AlreadySyncedCompanyFilter(GameLibraryDbContext dbContext) : IAlreadySyncedCompanyFilter
 {
-	public async Task<List<IGDB.Models.IgdbEntities.Company>> Filler(
-		List<IGDB.Models.IgdbEntities.Company> igdbCompanies)
+	public async Task<List<IGDB.Client.Models.IgdbEntities.Company>> Filler(
+		List<IGDB.Client.Models.IgdbEntities.Company> igdbCompanies)
 	{
 		var igdbIds = igdbCompanies.Select(ic => ic!.Id).ToList();
 

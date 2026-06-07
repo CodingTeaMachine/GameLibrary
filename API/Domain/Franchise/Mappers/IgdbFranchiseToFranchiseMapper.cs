@@ -2,9 +2,9 @@ using API.Data.Converters;
 
 namespace API.Domain.Franchise.Mappers;
 
-public class IgdbFranchiseToFranchiseMapper : IMapper<IGDB.Models.IgdbEntities.Franchise, Models.Franchise>
+public class IgdbFranchiseToFranchiseMapper : IMapper<IGDB.Client.Models.IgdbEntities.Franchise, Models.Franchise>
 {
-	public Models.Franchise Map(IGDB.Models.IgdbEntities.Franchise input)
+	public Models.Franchise Map(IGDB.Client.Models.IgdbEntities.Franchise input)
 	{
 		return new Models.Franchise()
 		{

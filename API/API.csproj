@@ -41,7 +41,7 @@
         <ProjectReference Include="..\ApiCommon\ApiCommon.csproj" />
         <ProjectReference Include="..\Common\Common.csproj" />
         <ProjectReference Include="..\DbCommon\DbCommon.csproj" />
-        <ProjectReference Include="..\IGDB\IGDB.csproj" />
+        <ProjectReference Include="..\IGDB.Client\IGDB.Client.csproj"/>
     </ItemGroup>
 
     <!--Registered library providers-->

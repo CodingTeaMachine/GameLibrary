@@ -1,5 +1,5 @@
 using API.Data.Converters;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.IgdbEntities;
 
 namespace API.Data.Mappers.Igdb;
 

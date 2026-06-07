@@ -1,6 +1,6 @@
 using API.Data.Converters;
-using IGDB.Models.ConstantTables;
-using IGDB.Models.IgdbEntities;
+using IGDB.Client.Models.ConstantTables;
+using IGDB.Client.Models.IgdbEntities;
 
 namespace API.Data.Mappers.Igdb;
 

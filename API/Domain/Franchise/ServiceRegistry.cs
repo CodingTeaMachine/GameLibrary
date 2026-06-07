@@ -14,7 +14,7 @@ public class ServiceRegistry : IServiceRegistry
 	{
 		registry.AddSingleton<FranchiseToFranchiseOutputDtoMapper>();
 		registry
-			.AddSingleton<IMapper<IGDB.Models.IgdbEntities.Franchise, Models.Franchise>,
+			.AddSingleton<IMapper<IGDB.Client.Models.IgdbEntities.Franchise, Models.Franchise>,
 				IgdbFranchiseToFranchiseMapper>();
 
 		registry.AddScoped<IFranchiseService, FranchiseService>();
