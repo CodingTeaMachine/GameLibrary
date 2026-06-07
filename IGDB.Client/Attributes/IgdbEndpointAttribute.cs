@@ -1,7 +1,7 @@
-namespace IGDB.Attributes;
+namespace IGDB.Client.Attributes;
 
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
-public class IgdbEndpoint(string endpointName) : Attribute
+public class IgdbEndpointAttribute(string endpointName) : Attribute
 {
 	public string EndpointName { get; } = endpointName;
 }
