@@ -1,4 +1,5 @@
 using Common;
+using Common.Attributes;
 using IGDB.Client.Services.Auth;
 using IGDB.Client.Services.Games;
 using IGDB.Client.TokenManager;
@@ -10,6 +11,7 @@ using IgdbGameService = IGDB.Moc.Services.Games.IgdbGameService;
 
 namespace IGDB.Moc.Services;
 
+[Autoloaded]
 public class ServiceRegistry(IConfiguration configuration) : IServiceRegistry
 {
 	public ServiceRegistryRegisterOrder Order => ServiceRegistryRegisterOrder.Moc;

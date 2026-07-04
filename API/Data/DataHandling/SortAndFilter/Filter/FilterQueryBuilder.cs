@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Globalization;
 using System.Linq.Dynamic.Core;
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
@@ -12,24 +14,29 @@ public static class FilterQueryBuilder
 		FilterValue value,
 		FilterOperator op)
 	{
+		// Resolve the real CLR type of the target property once. We use this to
+		// convert incoming string filter values to match it, since Dynamic LINQ
+		// needs exact type matches to resolve Contains/in via reflection.
+		var propertyType = GetPropertyType<T>(property);
+
 		return op switch
 		{
 			// ✅ Equality (handles IN automatically)
 			FilterOperator.Equal => value.IsArray
-				? query.Where($"{property} in @0", value.Values)
-				: query.Where($"{property} == @0", value.Single),
+				? query.Where($"{property} in @0", ConvertValues(value.Values, propertyType))
+				: query.Where($"{property} == @0", ConvertValue(value.Single, propertyType)),
 			FilterOperator.NotEqual => value.IsArray
-				? query.Where($"!({property} in @0)", value.Values)
-				: query.Where($"{property} != @0", value.Single),
+				? query.Where($"!({property} in @0)", ConvertValues(value.Values, propertyType))
+				: query.Where($"{property} != @0", ConvertValue(value.Single, propertyType)),
 			// ✅ Comparisons (single value only)
 			FilterOperator.GreaterThan =>
-				query.Where($"{property} > @0", value.Single),
+				query.Where($"{property} > @0", ConvertValue(value.Single, propertyType)),
 			FilterOperator.GreaterThanOrEqual =>
-				query.Where($"{property} >= @0", value.Single),
+				query.Where($"{property} >= @0", ConvertValue(value.Single, propertyType)),
 			FilterOperator.LessThan =>
-				query.Where($"{property} < @0", value.Single),
+				query.Where($"{property} < @0", ConvertValue(value.Single, propertyType)),
 			FilterOperator.LessThanOrEqual =>
-				query.Where($"{property} <= @0", value.Single),
+				query.Where($"{property} <= @0", ConvertValue(value.Single, propertyType)),
 			// ✅ String operations (case-sensitive)
 			FilterOperator.StartsWithSensitive =>
 				query.Where($"{property}.StartsWith(@0)", value.Single),
@@ -133,5 +140,42 @@ public static class FilterQueryBuilder
 		return property
 			.Split('.')
 			.Aggregate(param, Expression.PropertyOrField);
+	}
+
+	private static Type GetPropertyType<T>(string property)
+	{
+		var param = Expression.Parameter(typeof(T), "x");
+		return GetPropertyExpression(param, property).Type;
+	}
+
+	private static object? ConvertValue(string? raw, Type targetType)
+	{
+		if (raw is null)
+			return null;
+
+		var underlyingType = Nullable.GetUnderlyingType(targetType) ?? targetType;
+
+		if (underlyingType == typeof(string))
+			return raw;
+
+		if (underlyingType.IsEnum)
+			return Enum.Parse(underlyingType, raw, ignoreCase: true);
+
+		var converter = TypeDescriptor.GetConverter(underlyingType);
+		if (converter.CanConvertFrom(typeof(string)))
+			return converter.ConvertFromInvariantString(raw);
+
+		return Convert.ChangeType(raw, underlyingType, CultureInfo.InvariantCulture);
+	}
+
+	private static Array ConvertValues(IEnumerable<string> values, Type targetType)
+	{
+		var converted = values.Select(v => ConvertValue(v, targetType)).ToArray();
+		var typedArray = Array.CreateInstance(targetType, converted.Length);
+
+		for (var i = 0; i < converted.Length; i++)
+			typedArray.SetValue(converted[i], i);
+
+		return typedArray;
 	}
 }

@@ -71,8 +71,10 @@
 	},
 	"pages": {
 		"library": {
+			"connect_libraries": "Connect libraries",
 			"no_libraries_connected": "You don't have any of libraries connected yet!",
 			"connect_your_library": "Connect one of your libraries to browse your games!",
+			"all_libraries_connected": "You connected all the supported storefronts!",
 			"sync_games": "Sync games",
 			"sync_status": {
 				"started": "Sync started!",

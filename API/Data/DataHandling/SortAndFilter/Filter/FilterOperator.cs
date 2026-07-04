@@ -14,6 +14,7 @@ public enum FilterOperator
 	EndsWithInsensitive = 9,
 	ContainsSensitive = 11,
 	ContainsInsensitive = 12,
-	NotNull = 13,
-	Null = 14,
+	ContainsValue = 13,
+	NotNull = 14,
+	Null = 15,
 }

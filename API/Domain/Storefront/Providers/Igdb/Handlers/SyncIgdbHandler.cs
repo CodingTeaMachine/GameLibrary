@@ -4,7 +4,7 @@ using API.Domain.Game.Services.Sync;
 using API.Domain.Storefront.Mappers;
 using IGDB.Client.Services.Games;
 
-namespace API.Domain.Storefront.Providers.S_Igdb.Handlers;
+namespace API.Domain.Storefront.Providers.Igdb.Handlers;
 
 public class SyncIgdbHandler(
 	IIgdbGameService igdbGameService,

@@ -71,8 +71,10 @@
 	},
 	"pages": {
 		"library": {
+			"connect_libraries": "Csatlakoztass könyvtárakat",
 			"no_libraries_connected": "Még egyetlen könyvtár sincs csatlakoztatva!",
 			"connect_your_library": "Csatlakoztasd az egyik könyvtárad a játékaid böngészéséhez!",
+			"all_libraries_connected": "Csatlakoztattad az összes támogatott könyvtárat!",
 			"sync_games": "Játékok szinkronizálása",
 			"sync_status": {
 				"started": "A szinkronizálás elkezdődött!",

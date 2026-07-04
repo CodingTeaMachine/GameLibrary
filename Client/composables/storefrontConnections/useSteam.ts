@@ -1,10 +1,11 @@
 import type { SteamLoginResponse } from "~/lib/domain/storefront/steam/types/login";
+import type { StorefrontIntegration } from "~/lib/types/StorefrontIntegration";
 
-export const useSteam = () => {
+export const useSteam = (): StorefrontIntegration => {
 	
 	const {$api} = useNuxtApp();
-	
-	const linkSteamAccount = async () => {
+
+	const login = async () => {
 		try {
 			const response = await $api<SteamLoginResponse>(
 				"/api/storefront/steam/login", 
@@ -22,7 +23,7 @@ export const useSteam = () => {
 	}
 	
 	return {
-		linkSteamAccount,
+		login,
 	}
 	
 }

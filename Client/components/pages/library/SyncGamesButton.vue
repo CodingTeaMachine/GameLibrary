@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RefreshCw } from "lucide-vue-next";
+import { Plus, RefreshCw } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
 import {
@@ -20,6 +20,7 @@ import { Storefront as StorefrontEnum } from "~/lib/constants/Storefront";
 import { SyncStatus } from "~/lib/types/sync/Sync";
 
 import { useSyncProgress } from "~/composables/useSyncProgress";
+import ConnectStorefronts from "~/components/pages/library/ConnectStorefronts.vue";
 
 const userStore = useUserStore();
 
@@ -65,9 +66,6 @@ async function cancel() {
 	jobId.value = null;
 }
 
-watch(totalProgress, p => console.log("Total progress updated!", p));
-watch(storefrontProgress, p => console.log("Storefront progress updated!", p));
-
 watch(error, _ =>
 	toast.error($i18n.t("validation.error"), { description: $i18n.t("pages.library.sync_status.failed") })
 );
@@ -78,6 +76,7 @@ const userConnectedStorefronts = computed(() => userStore.userSession!.Connected
 <template>
 
 	<Toaster/>
+
 
 	<div class="flex items-center gap-2">
 		<TooltipProvider v-if="storefrontId">
@@ -96,6 +95,13 @@ const userConnectedStorefronts = computed(() => userStore.userSession!.Connected
 				</TooltipContent>
 			</Tooltip>
 		</TooltipProvider>
+
+		<ConnectStorefronts>
+			<Button>
+				<Plus color="black"/>
+			</Button>
+		</ConnectStorefronts>
+
 
 		<DropdownMenu>
 			<DropdownMenuTrigger as-child>

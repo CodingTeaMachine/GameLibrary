@@ -1,4 +1,4 @@
-using API.Domain.Storefront.Providers.S_Igdb.Handlers;
+using API.Domain.Storefront.Providers.Igdb.Handlers;
 
 namespace API.Domain.Game.Services.Sync.Pipe.Steps;
 

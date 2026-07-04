@@ -12,7 +12,14 @@ public sealed class PostConnect : IEndpoint
 		.MapPost("/connect", HandleAsync)
 		.WithSummary("Connects a storefront to the application");
 
-	private sealed record Input(long StorefrontId, string Token);
+	private sealed record Input(
+		long StorefrontId,
+		string Token,
+		string? RefreshToken = null,
+		DateTime? TokenExpiresAt = null,
+		DateTime? RefreshTokenExpiresAt = null,
+		string? ExternalAccountId = null
+	);
 
 	private static async Task<Ok> HandleAsync(
 		[FromBody] Input request,
@@ -27,10 +34,14 @@ public sealed class PostConnect : IEndpoint
 		{
 			UserId = user!.Id,
 			StorefrontId = request.StorefrontId,
-			Token = request.Token
+			Token = request.Token,
+			RefreshToken = request.RefreshToken,
+			TokenExpiresAt = request.TokenExpiresAt,
+			RefreshTokenExpiresAt = request.RefreshTokenExpiresAt,
+			ExternalAccountId = request.ExternalAccountId,
 		};
 
-		logger.LogInformation("Saving store front login");
+		logger.LogInformation("Saving storefront login");
 
 		await service.CreateAsync(login);
 

@@ -6,8 +6,7 @@ namespace API.Domain.StorefrontConnection.Services;
 public class StorefrontConnectionService(
 	GameLibraryDbContext context,
 	ILogger<StorefrontConnectionService> logger
-)
-	: IStorefrontConnectionService
+) : IStorefrontConnectionService
 {
 	public async Task CreateAsync(Models.StorefrontConnection storefrontConnection)
 	{
@@ -16,6 +15,22 @@ public class StorefrontConnectionService(
 		await context.SaveChangesAsync();
 		logger.LogInformation("Saved library provider login for user: {UserId} with id: {CreatedProviderLogin}",
 			storefrontConnection.UserId, result.Entity.Id);
+	}
+
+	public async Task UpdateAsync(long id, Models.StorefrontConnection storefrontConnection)
+	{
+		var entity = await context.StorefrontConnections.FindAsync(id);
+		if (entity == null)
+			throw new InvalidOperationException($"Storefront connection with id: {id} not found");
+
+		entity.Token = storefrontConnection.Token;
+		entity.RefreshToken = storefrontConnection.RefreshToken;
+		entity.TokenExpiresAt = storefrontConnection.TokenExpiresAt;
+		entity.RefreshTokenExpiresAt = storefrontConnection.RefreshTokenExpiresAt;
+
+		context.StorefrontConnections.Update(entity);
+
+		await context.SaveChangesAsync();
 	}
 
 	public async Task<Models.StorefrontConnection?> GetByUserAndStorefrontId(string userId, long storefrontId)
