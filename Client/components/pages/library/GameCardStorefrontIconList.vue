@@ -1,29 +1,27 @@
 <script setup lang="ts">
 import { getStorefront } from "~/lib/constants/Storefront";
-import { type Storefront } from "~/lib/domain/storefront/types/Storefront";
+import { CircleQuestionMark } from "lucide-vue-next";
 
 const props = defineProps<{
 	StorefrontIdList: number[]
 }>();
 
-const storefronts = computed<(Storefront | undefined)[]>(() => props.StorefrontIdList.slice(0, 4).map(id => getStorefront(id)));
+const visibleStorefronts = computed(() => props.StorefrontIdList.slice(0, 4).map(id => getStorefront(id)!));
+const overflowCount = computed(() => props.StorefrontIdList.length - 4);
+
 </script>
 
 <template>
 	<div
-		v-for="(storefront, index) in storefronts"
-		:key="index"
+		v-for="storefront in visibleStorefronts"
+		:key="storefront.Id"
 		class="bg-background/90 rounded-sm w-5 h-5 flex items-center justify-center"
 	>
-		<template v-if="storefront">
-			<Icon v-if="typeof storefront.Icon === 'string'" :name="storefront.Icon"/>
-			<Component v-else :is="storefront.Icon"/>
-		</template>
-		<span v-else class="cursor-default">?</span>
+		<Component :is="storefront.Icon" v-if="storefront.Icon !== undefined"/>
+		<CircleQuestionMark v-else/>
 	</div>
-
 	<div
-		v-if="StorefrontIdList.length > 4"
+		v-if="overflowCount > 0"
 		class="bg-background/90 rounded-sm w-5 h-5 flex items-center justify-center"
 	>
 		<Icon name="lucide-ellipsis"/>

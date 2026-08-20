@@ -1,7 +1,9 @@
 using System.Linq.Dynamic.Core;
+using System.Linq.Expressions;
 using API.Data.DataHandling.SortAndFilter;
 using API.Data.DataHandling.SortAndFilter.Filter;
 using API.Data.DataHandling.SortAndFilter.Sort;
+using Microsoft.EntityFrameworkCore;
 
 namespace API.Data.DataHandling;
 
@@ -36,18 +38,52 @@ public static class IQueryableExtensions
 	public static IQueryable<T> ApplySort<T>(
 		this IQueryable<T> query,
 		SortOptions sort,
-		AItemQueryOptions<T> options
-	)
+		AItemQueryOptions<T> options)
 	{
-		var property = options.SortableFields.FirstOrDefault(p => p == sort.Field)
-		               ?? throw new ArgumentException($"Sorting on '{sort.Field}' is not allowed.");
+		if (!options.SortableFields.TryGetValue(sort.Field, out var strategy))
+			throw new ArgumentException($"Sorting on '{sort.Field}' is not allowed.");
 
-		return sort.Direction switch
+		switch (strategy)
 		{
-			SortDirection.Ascending => query.OrderBy(property),
-			SortDirection.Descending => query.OrderBy($"{property} descending"),
-			_ => query
-		};
+			case SortStrategy.Default:
+				return sort.Direction == SortDirection.Ascending
+					? query.OrderBy(sort.Field)
+					: query.OrderBy($"{sort.Field} descending");
+
+			case SortStrategy.OrdinalCaseInsensitive:
+			{
+				var parameter = Expression.Parameter(typeof(T), "e");
+				Expression body = parameter;
+				foreach (var part in sort.Field.Split('.'))
+					body = Expression.PropertyOrField(body, part);
+
+				if (body.Type != typeof(string))
+					throw new NotSupportedException(
+						$"SortStrategy.OrdinalCaseInsensitive only supports string fields ('{sort.Field}').");
+
+				var toLowerMethod = typeof(string).GetMethod(nameof(string.ToLower), Type.EmptyTypes)!;
+				body = Expression.Call(body, toLowerMethod);
+
+				var collateMethod = typeof(RelationalDbFunctionsExtensions)
+					.GetMethod(nameof(RelationalDbFunctionsExtensions.Collate))!
+					.MakeGenericMethod(typeof(string));
+
+				body = Expression.Call(
+					collateMethod,
+					Expression.Property(null, typeof(EF), nameof(EF.Functions)),
+					body,
+					Expression.Constant("C"));
+
+				var keySelector = Expression.Lambda<Func<T, string>>(body, parameter);
+
+				return sort.Direction == SortDirection.Ascending
+					? query.OrderBy(keySelector)
+					: query.OrderByDescending(keySelector);
+			}
+
+			default:
+				return query;
+		}
 	}
 
 	public static IQueryable<T> If<T>(

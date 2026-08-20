@@ -14,13 +14,8 @@ const storefront = computed(() => getStorefront(props.StorefrontId));
 
 <template>
 
-	<template v-if="storefront !== undefined && storefront.Icon !== undefined">
-		<Icon v-if="typeof storefront.Icon === 'string'" :name="storefront.Icon as string"/>
-		<component v-else :is="storefront.Icon"/>
-	</template>
-	<template v-else>
-		<CircleQuestionMark/>
-	</template>
+	<Component :is="storefront.Icon" v-if="storefront !== undefined && storefront.Icon !== undefined"/>
+	<CircleQuestionMark v-else/>
 
 </template>
 

@@ -11,11 +11,11 @@ public class FilterAlreadySyncedStep(
 
 	public async Task<SyncContext> ExecuteAsync(SyncContext context)
 	{
-		context.UnsyncedGameIds = await gameOnStorefrontService
-			.FilterAlreadySyncedOutsiderGameIdsAsync(context.GamesFromStorefront.GameIds, context.StorefrontId);
+		context.UnsyncedGames = await gameOnStorefrontService
+			.FilterAlreadySyncedOutsiderGameIdsAsync(context.GamesFromStorefront.GamesFromStorefront);
 
 		logger.LogInformation("After filtering syncing {FilteredCount} games from the original {OriginalCount}.",
-			context.UnsyncedGameIds.Count, context.GamesFromStorefront.GameIds.Count);
+			context.UnsyncedGames.Count, context.GamesFromStorefront.GameCount);
 
 		return context;
 	}

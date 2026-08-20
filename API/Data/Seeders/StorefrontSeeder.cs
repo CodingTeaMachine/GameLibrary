@@ -43,7 +43,7 @@ public static class StorefrontSeeder
 		new()
 		{
 			Id = Storefronts.EpicGamesStore, UrlName = "epic-games-store", Name = "Epic Games Store",
-			LibraryType = StorefrontType.ManualOnly
+			LibraryType = StorefrontType.SyncSupported
 		},
 		new() { Id = Storefronts.Oculus, UrlName = "oculus", Name = "Oculus", LibraryType = StorefrontType.ManualOnly },
 		new() { Id = Storefronts.Utomik, UrlName = "utomik", Name = "Utomik", LibraryType = StorefrontType.ManualOnly },

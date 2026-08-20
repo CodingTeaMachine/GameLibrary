@@ -7,11 +7,11 @@ namespace API.Domain.StorefrontConnection.Models;
 
 public class StorefrontConnection : BaseEntity
 {
-	[MaxLength(1024)]
+	[Column(TypeName = "text")]
 	[Required]
 	public required string Token { get; set; }
 
-	[MaxLength(1024)]
+	[Column(TypeName = "text")]
 	public string? RefreshToken { get; set; }
 
 	public DateTime? TokenExpiresAt { get; set; }

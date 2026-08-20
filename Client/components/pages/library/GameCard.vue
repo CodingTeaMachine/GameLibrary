@@ -5,21 +5,32 @@ import type { GameListResult } from "~/lib/domain/game/types/GameListResult";
 import GameCardStorefrontIconList from "~/components/pages/library/GameCardStorefrontIconList.vue";
 
 type Props = {
-	game: GameListResult
+	game: GameListResult,
+	imageWidth: number,
+	imageHeight: number,
 }
 
 const props = defineProps<Props>();
 
+const imageStyle = computed(() => ({ width: `${ props.imageWidth }px`, height: `${ props.imageHeight }px` }));
+
 </script>
 
 <template>
-	<RouterLink :to="{name: 'game-id', params: {id: game.Id}}"
-	            class="flex flex-col items-center gap-2 rounded hover:bg-secondary duration-100 py-3">
-		<div class="relative w-[238px] h-[317px]">
+	<RouterLink
+		v-memo="[game.Id, imageWidth, imageHeight]"
+		:to="{name: 'game-id', params: {id: game.Id}}"
+		class="flex flex-col items-center gap-2 rounded hover:bg-secondary duration-100 py-3"
+	>
+		<div class="relative" :style="imageStyle">
 			<img
 				v-if="game.CoverUrl"
 				:src="game.CoverUrl"
 				:alt="game.Name"
+				:width="imageWidth"
+				:height="imageHeight"
+				loading="eager"
+				decoding="async"
 				class="w-full h-full object-contain bg-stone-800 rounded"
 			/>
 
@@ -40,14 +51,3 @@ const props = defineProps<Props>();
 		<div>{{ game.Name }}</div>
 	</RouterLink>
 </template>
-
-<style scoped>
-.cover-image-placeholder,
-.cover-image {
-	width: 264px;
-	height: 352px;
-	flex-shrink: 0;
-	object-fit: scale-down;
-}
-
-</style>

@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using DbCommon.BaseModels;
+using Microsoft.EntityFrameworkCore;
 
 namespace API.Domain.GameOnStorefront.Models;
 
+[Index(nameof(StorefrontGameId), nameof(StorefrontId))]
 public class GameOnStorefront : BaseEntity
 {
 	[MaxLength(255)]

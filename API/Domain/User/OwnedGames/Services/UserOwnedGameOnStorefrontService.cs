@@ -23,14 +23,13 @@ public class UserOwnedGameOnStorefrontService(
 			.ToListAsync();
 	}
 
-	public async Task SaveToUserAsync(string userId, IEnumerable<string> storefrontGameIdList, long storefrontId)
+	public async Task SaveToUserAsync(string userId, IEnumerable<long> gameIdList, long storefrontId)
 	{
-		var savedGameIds = GetGameIdFromStorefrontGameId(storefrontGameIdList.ToList(), storefrontId);
+		var gameIdArray = gameIdList as long[] ?? gameIdList.ToArray();
+		var gameIdsNotYetSavedToUser = await FilterGamesSavedToUserAsync(userId, gameIdArray, storefrontId);
+		var gamesNotYetSavedToUser = gameIdArray.Where(gameIdsNotYetSavedToUser.Contains);
 
-		var gameIdsNotYetSavedToUser = await FilterGamesSavedToUserAsync(savedGameIds, userId, storefrontId);
-		var gamesNotYetSavedToUser = savedGameIds.Where(gameIdsNotYetSavedToUser.Contains);
-
-		IEnumerable<UserOwnedGameOnStorefront> userOwnedGameOnStorefront = gamesNotYetSavedToUser.Select(savedGameId =>
+		var userOwnedGameOnStorefront = gamesNotYetSavedToUser.Select(savedGameId =>
 			new UserOwnedGameOnStorefront
 			{
 				UserId = userId,
@@ -54,21 +53,12 @@ public class UserOwnedGameOnStorefrontService(
 		await dbContext.SaveChangesAsync();
 	}
 
-	private async Task<IEnumerable<long>> FilterGamesSavedToUserAsync(IEnumerable<long> gameIds, string userId,
+	private async Task<IEnumerable<long>> FilterGamesSavedToUserAsync(string userId, IEnumerable<long> gameIds,
 		long storefrontId)
 	{
 		var gamesOwnedByUser = await ListByUserIdAsync(userId, storefrontId);
 
 		return gameIds.Except(gamesOwnedByUser.Select(ugos => ugos.GameId));
-	}
-
-	private List<long> GetGameIdFromStorefrontGameId(List<string> storefrontGameIdList, long storefrontId)
-	{
-		return dbContext.Games
-			.Where(g => g.GameOnStorefronts.Any(gos =>
-				gos.StorefrontId == storefrontId && storefrontGameIdList.Contains(gos.StorefrontGameId)))
-			.Select(g => g.Id)
-			.ToList();
 	}
 
 	private async Task<IEnumerable<UserOwnedGameOnStorefront>> ListByUserIdAsync(string userId, long storefrontId)

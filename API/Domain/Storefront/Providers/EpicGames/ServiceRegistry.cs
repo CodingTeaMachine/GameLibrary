@@ -14,5 +14,6 @@ public class ServiceRegistry : IServiceRegistry
 		registry.AddScoped<ISyncStorefrontHandler, SyncEpicGamesHandler>();
 
 		registry.AddScoped<IEpicGamesLibraryService, EpicGamesLibraryService>();
+		registry.AddScoped<IEpicGamesAuthService, EpicGamesAuthService>();
 	}
 }

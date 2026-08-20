@@ -14,33 +14,57 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 
 	private static string[] GameExternalGameSourceFields => new GameExternalGameSourceFields().Fields;
 
-	public async Task<GetGamesResult> GetGamesAsync(List<string> outsideGameIdList, long gameSrouceId)
+	public async Task<GetGamesResult> GetGamesAsync(List<GameFromStorefrontIdentifier> outsideGames, long gameSrouceId)
 	{
 		var queryBuilders = new List<IIgdbQueryBuilder>();
+		Dictionary<string, string> cleansedGameNames = new(StringComparer.OrdinalIgnoreCase);
 
-		foreach (var gameIdChunk in outsideGameIdList.Chunk(IgdbDefaults.IgdbMaxEntityLimit))
+		foreach (var gameIdChunk in outsideGames.Chunk(IgdbDefaults.IgdbMaxEntityLimit))
 		{
+			Dictionary<string, string> chunkCleansedNames =
+				CleanseGameNames(gameIdChunk.Select(g => g.GameName).ToList());
+			foreach (var kvp in chunkCleansedNames)
+			{
+				cleansedGameNames[kvp.Key] = kvp.Value;
+			}
+
+			var filterGroup = new FilterGroup(LogicalOperator.Or)
+				.Add(Filter<ExternalGame>.In(eg => eg.Uid, gameIdChunk.Select(g => g.GameId)))
+				.Add(Filter<ExternalGame>.In(eg => eg.Game!.Name, chunkCleansedNames.Values));
+
+
+			//		.Add(Filter<ExternalGame>.In(eg => eg.Name, chunkCleansedNames.Keys))
+			//			.Add(Filter<ExternalGame>.In("game.alternative_names.name", chunkCleansedNames.Values));
+
 			var igdbQueryBuilder = new IgdbQueryBuilder<ExternalGame>()
 				.SetFields(GameSyncFields)
-				.AddFilter(new ListFilter<ExternalGame, string>(eg => eg.Uid, QueryType.InOr, gameIdChunk))
-				.AddFilter(new ScalarFilter<ExternalGame, long>(eg => eg.ExternalGameSource, QueryType.Equal,
-					gameSrouceId))
+				.AddFilter(filterGroup)
+				.AddFilter(Filter<ExternalGame>.Equal(eg => eg.ExternalGameSource, gameSrouceId))
 				.SetLimit(gameIdChunk.Length);
-
-			queryBuilders.AddRange(igdbQueryBuilder);
+			queryBuilders.Add(igdbQueryBuilder);
 		}
 
 		List<ExternalGame> igdbResults = (await igdbClient.ChunkedQueryAsync<ExternalGame>(queryBuilders))
 			.DistinctBy(x => x.Game!.Id).ToList();
-		IEnumerable<string> foundGameIds = igdbResults.Select(g => g.Uid!);
-		IEnumerable<string> notFoundGameIds = outsideGameIdList.Where(gId => !foundGameIds.Contains(gId));
 
+		bool IsFound(GameFromStorefrontIdentifier g)
+		{
+			string cleansedName = cleansedGameNames.TryGetValue(g.GameName, out var cleansed) ? cleansed : g.GameName;
+			return igdbResults.Any(r =>
+				string.Equals(r.Uid, g.GameId, StringComparison.OrdinalIgnoreCase)
+				|| string.Equals(r.Game?.Name, cleansedName, StringComparison.OrdinalIgnoreCase));
+			//string.Equals(r.Name, g.GameName, StringComparison.OrdinalIgnoreCase) ||
+			//(r.Game?.AlternativeNames?.Any(an => string.Equals(an.Name, cleansedName, StringComparison.OrdinalIgnoreCase)) ?? false));
+		}
+
+		IEnumerable<GameFromStorefrontIdentifier> foundGameIdentifiers = outsideGames.Where(IsFound);
+		IEnumerable<GameFromStorefrontIdentifier> notFoundGameIdentifiers = outsideGames.Where(g => !IsFound(g));
 
 		return new GetGamesResult
 		{
 			FoundGames = igdbResults,
-			FoundGameIds = foundGameIds,
-			NotFoundGameIds = notFoundGameIds
+			FoundGameIdentifiers = foundGameIdentifiers,
+			NotFoundGamesIdentifiers = notFoundGameIdentifiers
 		};
 	}
 
@@ -57,8 +81,8 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 		{
 			var igdbQueryBuilder = new IgdbQueryBuilder<ExternalGame>()
 				.SetFields(GameExternalGameSourceFields)
-				.AddFilter(new ListFilter<ExternalGame, long>(eg => eg.Game, QueryType.InOr, gameIdChunk))
-				.SetOrderBy(new SortExpression("created_at", SortDirection.Descending))
+				.AddFilter(Filter<ExternalGame>.In(eg => eg.Game, gameIdChunk))
+				.SetSort(new SortExpression("created_at", SortDirection.Descending))
 				.SetLimit(IgdbDefaults.IgdbMaxEntityLimit);
 
 			queryBuilders.AddRange(igdbQueryBuilder);
@@ -78,5 +102,27 @@ public class IgdbGameService(IIgdbClient igdbClient) : IIgdbGameService
 					})
 					.ToList()
 			}).ToList();
+	}
+
+	private static Dictionary<string, string> CleanseGameNames(List<string> gameNames)
+	{
+		Dictionary<string, string> results = new(StringComparer.OrdinalIgnoreCase);
+
+		foreach (var gameName in gameNames)
+		{
+			if (!results.ContainsKey(gameName))
+				results.Add(gameName, CleanseGameName(gameName));
+		}
+
+		return results;
+	}
+
+	private static string CleanseGameName(string gameName)
+	{
+		return gameName
+			.Replace("™", "", StringComparison.Ordinal)
+			.Replace("®", "", StringComparison.Ordinal)
+			.Replace("©", "", StringComparison.Ordinal)
+			.Trim();
 	}
 }

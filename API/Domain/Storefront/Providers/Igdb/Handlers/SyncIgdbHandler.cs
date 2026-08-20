@@ -2,6 +2,7 @@ using API.Domain.Game.Mappers;
 using API.Domain.Game.Models.Sync;
 using API.Domain.Game.Services.Sync;
 using API.Domain.Storefront.Mappers;
+using IGDB.Client.Models.Sync;
 using IGDB.Client.Services.Games;
 
 namespace API.Domain.Storefront.Providers.Igdb.Handlers;
@@ -13,19 +14,36 @@ public class SyncIgdbHandler(
 	IgdbExternalGameToGameMapper igdbExternalGameToGameMapper
 ) : ISyncIgdbHandler
 {
-	public async Task<IgdbGetGamesOutput> GetGamesAsync(List<string> outsideGameIds, long storefrontId)
+	public async Task<IgdbGetGamesOutput> GetGamesAsync(List<GameFromStorefrontIdentifier> outsideGames,
+		long storefrontId)
 	{
 		var igdbStorefrontId = storefrontIdToIgdbStorefrontMapper.Map(storefrontId);
-		var igdbResults = await igdbGameService.GetGamesAsync(outsideGameIds, igdbStorefrontId);
-		var igdbExternalGames =
+		var igdbResults = await igdbGameService.GetGamesAsync(outsideGames, igdbStorefrontId);
+		var igdbExternalGamesSources =
 			await igdbGameService.GetGameSourcesAsync(igdbResults.FoundGames.Select(g => g.Game!.Id).ToList());
+
+		var igdbStorefrontIdForInputStorefrontId = storefrontIdToIgdbStorefrontMapper.Map(storefrontId);
+
+		foreach (var igdbExternalGamesSource in igdbExternalGamesSources.Where(igdbExternalGamesSource =>
+			         igdbExternalGamesSource.ExternalSourceList.All(s =>
+				         s.GameSourceId != igdbStorefrontIdForInputStorefrontId)))
+		{
+			igdbExternalGamesSource.ExternalSourceList.Add(new GameExternalGameSource
+			{
+				GameSourceId = igdbStorefrontIdForInputStorefrontId,
+				Uid = string.Empty
+			});
+		}
+
+		var igdbMapResult =
+			(await igdbExternalGameToGameMapper.MapListAsync(igdbResults.FoundGames, igdbExternalGamesSources))
+			.ToList();
 
 		return new IgdbGetGamesOutput
 		{
-			FoundGames = (await igdbExternalGameToGameMapper.MapListAsync(igdbResults.FoundGames, igdbExternalGames))
-				.ToList(),
-			FoundGameIds = igdbResults.FoundGameIds.ToList(),
-			NotFoundGameIds = igdbResults.NotFoundGameIds.ToList(),
+			FoundGames = igdbMapResult,
+			FoundGameIdentifiers = igdbResults.FoundGameIdentifiers.ToList(),
+			NotFoundGameIdentifiers = igdbResults.NotFoundGamesIdentifiers.ToList(),
 		};
 	}
 

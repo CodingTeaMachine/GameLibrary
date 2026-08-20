@@ -11,13 +11,13 @@ public partial class FetchIgdbDataStep(
 
 	public async Task<SyncContext> ExecuteAsync(SyncContext context)
 	{
-		var igdbResult = await syncIgdbHandler.GetGamesAsync(context.UnsyncedGameIds, context.StorefrontId);
+		var igdbResult = await syncIgdbHandler.GetGamesAsync(context.UnsyncedGames, context.StorefrontId);
 		var gamesWithCoverIdSet = await syncIgdbHandler.SaveGameImagesAsync(igdbResult.FoundGames.ToList());
 		context.GamesToSave.AddRange(gamesWithCoverIdSet);
-		context.IgdbNotFoundGameIds = igdbResult.NotFoundGameIds.ToList();
+		context.IgdbNotFoundGameIdentifiers = igdbResult.NotFoundGameIdentifiers.ToList();
 
-		LogIgdbRequestResult(context.UnsyncedGameIds.Count, igdbResult.FoundGameIds.Count(),
-			igdbResult.NotFoundGameIds.Count());
+		LogIgdbRequestResult(context.UnsyncedGames.Count, igdbResult.FoundGameIdentifiers.Count(),
+			igdbResult.NotFoundGameIdentifiers.Count());
 
 		return context;
 	}

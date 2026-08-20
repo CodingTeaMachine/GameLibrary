@@ -9,13 +9,23 @@ namespace IGDB.Client.Client;
 
 public sealed class IgdbQueryBuilder<T> : IIgdbQueryBuilder where T : BaseIgdbEntity
 {
+	public int DefaultLimit => 10;
+	public int DefaultOffset => 0;
+
+	public IgdbQueryBuilder()
+	{
+		_limit = DefaultLimit;
+		_offset = DefaultOffset;
+	}
+
 	private readonly List<string> _fields = [];
 	private readonly List<string> _exclude = [];
 	private readonly List<string> _filters = [];
-	private string _orderBy = "";
+	private string _sort = "";
 	private string _search = "";
-	private int _limit = 10;
-	private int _offset = 0;
+
+	private int _limit;
+	private int _offset;
 	private LogicalOperator _logicalOperator = LogicalOperator.And;
 
 
@@ -79,9 +89,9 @@ public sealed class IgdbQueryBuilder<T> : IIgdbQueryBuilder where T : BaseIgdbEn
 		return this;
 	}
 
-	public IgdbQueryBuilder<T> SetOrderBy(SortExpression sort)
+	public IgdbQueryBuilder<T> SetSort(SortExpression sort)
 	{
-		_orderBy = sort.Build();
+		_sort = sort.Build();
 
 		return this;
 	}
@@ -132,8 +142,8 @@ public sealed class IgdbQueryBuilder<T> : IIgdbQueryBuilder where T : BaseIgdbEn
 			sb.AppendLine("where " + string.Join($" {op} ", _filters) + ";");
 		}
 
-		if (!string.IsNullOrEmpty(_orderBy))
-			sb.AppendLine("sort " + _orderBy + ";");
+		if (!string.IsNullOrEmpty(_sort))
+			sb.AppendLine("sort " + _sort + ";");
 
 		if (!string.IsNullOrEmpty(_search))
 			sb.AppendLine("search \"" + _search + "\";");

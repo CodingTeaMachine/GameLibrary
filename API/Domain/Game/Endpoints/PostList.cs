@@ -14,12 +14,10 @@ public sealed class PostList : IEndpoint
 {
 	public static void Map(IEndpointRouteBuilder app) => app.MapPost("/list", Handle);
 
-	private sealed record Input : QueryableEntityInput;
-
 	private sealed record Output(IEnumerable<GameListResult> Games);
 
 	private static async Task<Ok<Output>> Handle(
-		[FromBody] Input request,
+		[FromBody] QueryableEntityInput request,
 		[FromServices] IUserOwnedGameOnStorefrontService userOwnedGameOnStorefrontService,
 		[FromServices] ISessionService sessionService,
 		[FromServices] IUserOwnedGameOnStorefrontToGameListResultMapper mapper)

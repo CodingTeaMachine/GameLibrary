@@ -6,5 +6,5 @@ public interface IEpicGamesAuthService
 {
 	public Task<EpicAuthTokenResponse> GetAccessTokenFromEpicGamesAsync(string authCode);
 	public Task<EpicAuthTokenResponse> RefreshFromEpicGamesAsync(string refreshCode);
-	public Task<EpicTokenInfo> GetAccessTokenInfoAsync();
+	public Task<EpicTokenInfo> GetAccessTokenInfoAsync(string userId);
 }

@@ -8,25 +8,25 @@ namespace IGDB.Moc.Services.Games;
 
 public class IgdbGameService : IIgdbGameService
 {
-	public Task<GetGamesResult> GetGamesAsync(List<string> outsideGameIdList, long gameSrouceId)
+	public Task<GetGamesResult> GetGamesAsync(List<GameFromStorefrontIdentifier> outsideGames, long gameSrouceId)
 	{
 		var rng = new Random();
 
-		var foundIds = outsideGameIdList
+		var foundGameIds = outsideGames
 			.Where(_ => rng.NextDouble() > 0.2) // 80% chance of finding each game
 			.ToList();
 
-		var notFoundIds = outsideGameIdList.Except(foundIds).ToList();
+		var notFoundIds = outsideGames.Except(foundGameIds).ToList();
 
-		var foundGames = foundIds
-			.Select(id => MocExternalGame.GetFakeGame(id, gameSrouceId))
+		var foundGames = foundGameIds
+			.Select(id => MocExternalGame.GetFakeGame(id.GameId, gameSrouceId))
 			.ToList();
 
 		var result = new GetGamesResult
 		{
 			FoundGames = foundGames,
-			FoundGameIds = foundIds,
-			NotFoundGameIds = notFoundIds
+			FoundGameIdentifiers = foundGameIds,
+			NotFoundGamesIdentifiers = notFoundIds
 		};
 
 		return Task.FromResult(result);

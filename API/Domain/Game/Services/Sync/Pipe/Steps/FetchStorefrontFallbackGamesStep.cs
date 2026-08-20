@@ -6,13 +6,13 @@ public class FetchStorefrontFallbackGamesStep(ILogger<FetchStorefrontFallbackGam
 
 	public async Task<SyncContext> ExecuteAsync(SyncContext context)
 	{
-		if (context.IgdbNotFoundGameIds.Count == 0)
+		if (context.IgdbNotFoundGameIdentifiers.Count == 0)
 		{
 			logger.LogInformation("All games were found on IGDB.Client. Skipping fallback.");
 			return context;
 		}
 
-		var enriched = await context.StorefrontHandler.EnrichGamesAsync(context.IgdbNotFoundGameIds);
+		var enriched = await context.StorefrontHandler.EnrichGamesAsync(context.IgdbNotFoundGameIdentifiers);
 		var saved = await context.StorefrontHandler.SaveGameImagesAsync(enriched.ToList());
 		context.GamesToSave.AddRange(saved);
 

@@ -35,13 +35,13 @@ public class IgdbExternalGameToGameMapper(
 		await SetFranchiseDict(externalGames);
 
 		var tasks = externalGames.Select(g =>
-			MapAsync(g, externalSourceList.First(es => es.GameId == g.Game!.Id))
+			MapAsync(g, externalSourceList.FirstOrDefault(es => es.GameId == g.Game!.Id))
 		);
 
 		return await Task.WhenAll(tasks);
 	}
 
-	private async Task<OutsideGameMapResult> MapAsync(ExternalGame igdbGame, GameWithExternalSources externalSources)
+	private async Task<OutsideGameMapResult> MapAsync(ExternalGame igdbGame, GameWithExternalSources? externalSources)
 	{
 		var game = new Models.Game()
 		{
@@ -53,7 +53,9 @@ public class IgdbExternalGameToGameMapper(
 			CoverId = igdbGame.Game.Cover?.ImageId,
 			IgdbId = igdbGame.Game.Id,
 			GameSource = new GameSource.Models.GameSource { SourceType = GameSourceType.IgdbSync },
-			GameOnStorefronts = GetGameOnStorefrontList(externalSources.ExternalSourceList, igdbGame.Uid!),
+			GameOnStorefronts = externalSources is not null
+				? GetGameOnStorefrontList(externalSources.ExternalSourceList, igdbGame.Uid!)
+				: [],
 			AgeRatings = GetAgeRatings(igdbGame),
 			Websites = GetWebsites(igdbGame),
 			InvolvedCompanies = igdbGame.Game.InvolvedCompanies != null

@@ -23,6 +23,7 @@ const localeDisplayProperties = computed<Record<string, LocaleDisplayProperty>>(
 }));
 
 const currentLanguage = computed(() => localeDisplayProperties.value[currentLocale.value]);
+
 </script>
 
 <template>

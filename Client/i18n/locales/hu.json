@@ -1,29 +1,7 @@
 {
 	"app_title": "Game Library",
 	"library_providers": {
-		"all": "Összes",
-		"steam": "Steam",
-		"giant_bomb": "GiantBomb",
-		"gog": "GOG",
-		"youtube": "Youtube",
-		"microsoft": "Microsoft Store",
-		"apple": "Apple",
-		"twitch": "Twitch",
-		"android": "Android",
-		"amazon": "Amazon",
-		"amazon_luna": "Amazon Luna",
-		"amazon_adg": "Amazon ADG",
-		"epic_games_store": "Epic Games Store",
-		"oculus": "Oculus",
-		"utomik": "Utomik",
-		"itchio": "Itchio",
-		"xbox_marketplace": "Xbox Marketplace",
-		"kartridge": "Kartridge",
-		"playstation_store": "Playstation Store",
-		"focus_entertainment": "Focus Entertainment",
-		"xbox_game_pass_ultimate_cloud": "Xbox Game Pass Ultimate Cloud",
-		"game_jolt": "GameJolt",
-		"igdb": "IGDB"
+		"all": "Összes"
 	},
 	"common": {
 		"error_messages": {

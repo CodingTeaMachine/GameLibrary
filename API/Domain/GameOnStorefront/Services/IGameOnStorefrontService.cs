@@ -1,3 +1,5 @@
+using IGDB.Client.Models.Sync;
+
 namespace API.Domain.GameOnStorefront.Services;
 
 public interface IGameOnStorefrontService
@@ -7,5 +9,6 @@ public interface IGameOnStorefrontService
 	Task<IEnumerable<Models.GameOnStorefront>> GetLocalGamesFromOutsideGameIdListAsync(
 		IEnumerable<string> outsideGameIds);
 
-	Task<List<string>> FilterAlreadySyncedOutsiderGameIdsAsync(List<string> outsideGameIds, long storefrontId);
+	Task<List<GameFromStorefrontIdentifier>> FilterAlreadySyncedOutsiderGameIdsAsync(
+		List<GameFromStorefrontIdentifier> gamesFromStorefront);
 }

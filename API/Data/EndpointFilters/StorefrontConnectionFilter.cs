@@ -4,23 +4,29 @@ using API.Domain.User.Session.Services;
 
 namespace API.Data.EndpointFilters;
 
-public class StorefrontConnectionFilter : IEndpointFilter
+public class StorefrontConnectionFilter(ILogger<StorefrontConnectionFilter> log) : IEndpointFilter
 {
 	public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
 	{
 		var sessionService = context.HttpContext.RequestServices.GetRequiredService<ISessionService>();
-		
+
 		var storefrontId = context.GetArgument<PostSync.Input>(0).StorefrontId;
-		
+
 		// TODO: i18n
-		if(!SupportedStorefronts.StorefrontIdList.Contains(storefrontId))
-			return TypedResults.Problem("The requested storefront is not yet supported.", statusCode: 401);
-		
+		if (!SupportedStorefronts.StorefrontIdList.Contains(storefrontId))
+		{
+			log.LogWarning($"{nameof(InvokeAsync)} >> Storefront {storefrontId} is not supported.");
+			return TypedResults.BadRequest("The requested storefront is not yet supported.");
+		}
+
 		var connection = await sessionService.GetStorefrontConnectionAsync(storefrontId);
-		
+
 		// TODO: i18n
 		if (connection == null)
-			return TypedResults.Problem("User is not logged into the storefront.", statusCode: 401);
+		{
+			log.LogWarning($"{nameof(InvokeAsync)} >> User is not logged into the storefront: {storefrontId}.");
+			return TypedResults.BadRequest("User is not logged into the storefront.");
+		}
 
 		return await next(context);
 	}

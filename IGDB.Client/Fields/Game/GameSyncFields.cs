@@ -6,6 +6,7 @@ public class GameSyncFields : IFieldDefinition
 	[
 		"uid",
 		"game.name", "game.first_release_date", "game.slug", "game.storyline", "game.summary",
+		"game.alternative_names.name",
 		"game.game_type.id",
 		"game.cover.image_id",
 		"game.genres.id",

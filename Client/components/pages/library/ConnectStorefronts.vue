@@ -5,8 +5,12 @@ import { useSteam } from "~/composables/storefrontConnections/useSteam";
 import StorefrontIcon from "~/components/custom/misc/StorefrontIcon.vue";
 import { useEpicGames } from "~/composables/storefrontConnections/useEpicGames";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "~/components/shadcn/ui/dialog";
+import EpicGamesLoginCodeDialog
+	from "~/components/pages/library/StorefrontConnectionSpecialDialogs/EpicGamesLoginCodeDialog.vue";
 
 const { $i18n } = useNuxtApp();
+
+const isDialogOpen = ref(false);
 
 const supportedStorefronts = useSyncSupportedStorefronts();
 const userStore = useUserStore();
@@ -16,10 +20,15 @@ const notConnectedStorefronts = supportedStorefronts.filter(storefront => !userS
 const connectStorefront = (storefront: Storefront) => {
 
 	switch (storefront) {
-		case Storefront.Steam:
-			return useSteam().login();
-		case Storefront.EpicGamesStore:
-			return useEpicGames().login();
+		case Storefront.Steam: {
+			useSteam().login();
+			break;
+		}
+		case Storefront.EpicGamesStore: {
+			isDialogOpen.value = false;
+			useEpicGames().login();
+			break;
+		}
 	}
 
 };
@@ -28,7 +37,10 @@ const connectStorefront = (storefront: Storefront) => {
 </script>
 
 <template>
-	<Dialog>
+
+	<EpicGamesLoginCodeDialog/>
+
+	<Dialog v-model:open="isDialogOpen">
 		<DialogTrigger as-child>
 			<slot/>
 		</DialogTrigger>

@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import { type Storefront as StorefrontType, StorefrontSyncType } from "~/lib/domain/storefront/types/Storefront";
+import IconSteam from "~icons/fa6-brands/steam-symbol";
+import IconEpicGames from "~icons/simple-icons/epicgames";
 
 
 export enum Storefront {
@@ -31,42 +33,52 @@ export enum Storefront {
 
 export const storefrontIdSchema = z.coerce.number().pipe(z.enum(Storefront));
 
-export const useStorefrontList = (): StorefrontType[] => {
-	const { $i18n } = useNuxtApp();
+export const storefrontList: StorefrontType[] = [
+	// Sync supported
+	{ Id: Storefront.Steam, Name: "Steam", LibraryType: StorefrontSyncType.SyncSupported, Icon: IconSteam },
+	{
+		Id: Storefront.EpicGamesStore,
+		Name: "Epic Games Store",
+		LibraryType: StorefrontSyncType.SyncSupported,
+		Icon: IconEpicGames
+	},
 
-	// @formatter:off
-	return [
-		// Sync supported
-		{ Id: Storefront.Steam, Name: $i18n.t("library_providers.steam"), LibraryType: StorefrontSyncType.SyncSupported, Icon: "fa6-brands-steam-symbol" },
-		{ Id: Storefront.EpicGamesStore, Name: $i18n.t("library_providers.epic_games_store"), LibraryType: StorefrontSyncType.SyncSupported, Icon: "simple-icons:epicgames" },
-		
-		// Manual
-		{ Id: Storefront.GiantBomb, Name: $i18n.t("library_providers.giant_bomb"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Gog, Name: $i18n.t("library_providers.gog"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Youtube, Name: $i18n.t("library_providers.youtube"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Microsoft, Name: $i18n.t("library_providers.microsoft"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Apple, Name: $i18n.t("library_providers.apple"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Twitch, Name: $i18n.t("library_providers.twitch"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Android, Name: $i18n.t("library_providers.android"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Amazon, Name: $i18n.t("library_providers.amazon"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.AmazonLuna, Name: $i18n.t("library_providers.amazon_luna"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.AmazonAdg, Name: $i18n.t("library_providers.amazon_adg"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Oculus, Name: $i18n.t("library_providers.oculus"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Utomik, Name: $i18n.t("library_providers.utomik"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Itchio, Name: $i18n.t("library_providers.itchio"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.XboxMarketplace, Name: $i18n.t("library_providers.xbox_marketplace"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Kartridge, Name: $i18n.t("library_providers.kartridge"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.PlaystationStore, Name: $i18n.t("library_providers.playstation_store"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.FocusEntertainment, Name: $i18n.t("library_providers.focus_entertainment"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.XboxGamePassUltimateCloud, Name: $i18n.t("library_providers.xbox_game_pass_ultimate_cloud"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.GameJolt, Name: $i18n.t("library_providers.game_jolt"), LibraryType: StorefrontSyncType.Manual },
-		{ Id: Storefront.Igdb, Name: $i18n.t("library_providers.igdb"), LibraryType: StorefrontSyncType.Manual },
-	];
-}
+	// Manual
+	{ Id: Storefront.GiantBomb, Name: "GiantBomb", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Gog, Name: "GOG", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Youtube, Name: "Youtube", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Microsoft, Name: "Microsoft Store", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Apple, Name: "Apple", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Twitch, Name: "Twitch", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Android, Name: "Android", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Amazon, Name: "Amazon", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.AmazonLuna, Name: "Amazon Luna", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.AmazonAdg, Name: "Amazon ADG", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Oculus, Name: "Oculus", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Utomik, Name: "Utomik", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Itchio, Name: "Itchio", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.XboxMarketplace, Name: "Xbox Marketplace", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Kartridge, Name: "Kartridge", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.PlaystationStore, Name: "Playstation Store", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.FocusEntertainment, Name: "Focus Entertainment", LibraryType: StorefrontSyncType.Manual },
+	{
+		Id: Storefront.XboxGamePassUltimateCloud,
+		Name: "Xbox Game Pass Ultimate Cloud",
+		LibraryType: StorefrontSyncType.Manual
+	},
+	{ Id: Storefront.GameJolt, Name: "GameJolt", LibraryType: StorefrontSyncType.Manual },
+	{ Id: Storefront.Igdb, Name: "IGDB", LibraryType: StorefrontSyncType.Manual },
+];
+
+
+let cachedStorefrontMap: Map<number, StorefrontType> | null = null;
 
 export const useSyncSupportedStorefronts = (): StorefrontType[] => {
-	return useStorefrontList().filter(storefront => storefront.LibraryType === StorefrontSyncType.SyncSupported);
+	return storefrontList.filter(storefront => storefront.LibraryType === StorefrontSyncType.SyncSupported);
 };
 
+export const getStorefront = (storefrontId: number): StorefrontType | undefined => {
+	cachedStorefrontMap ??= new Map(storefrontList.map(s => [s.Id, s]));
 
-export const getStorefront = (storefrontId: number): StorefrontType | undefined => useStorefrontList().find(x => x.Id === storefrontId);
+	return cachedStorefrontMap.get(storefrontId);
+};

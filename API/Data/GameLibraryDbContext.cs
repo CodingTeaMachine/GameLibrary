@@ -174,6 +174,8 @@ public class GameLibraryDbContext(DbContextOptions<GameLibraryDbContext> options
 			e.HasMany(g => g.AgeRatings).WithOne(ar => ar.Game).OnDelete(DeleteBehavior.Cascade);
 
 			e.HasMany(g => g.Websites).WithOne(w => w.Game).OnDelete(DeleteBehavior.Cascade);
+
+			e.Property(g => g.Name).UseCollation("C");
 		});
 	}
 }

@@ -1,4 +1,5 @@
 using API.Data.DataHandling.SortAndFilter;
+using API.Data.DataHandling.SortAndFilter.Sort;
 
 namespace API.Domain.User.OwnedGames.Models;
 
@@ -6,10 +7,10 @@ public class UserOwnedGameOnStorefrontQueryOptions : AItemQueryOptions<UserOwned
 {
 	public static readonly UserOwnedGameOnStorefrontQueryOptions Instance = new();
 
-	public override HashSet<string> SortableFields =>
-	[
-		F(x => x.Game.Name)
-	];
+	public override IReadOnlyDictionary<string, SortStrategy> SortableFields => new Dictionary<string, SortStrategy>
+	{
+		[F(x => x.Game.Name)] = SortStrategy.OrdinalCaseInsensitive
+	};
 
 	public override HashSet<string> FilterableFields =>
 	[

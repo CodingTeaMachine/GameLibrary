@@ -2,5 +2,5 @@ namespace IGDB.Client.Client;
 
 public static class IgdbDefaults
 {
-	public const int IgdbMaxEntityLimit = 500;
+	public const int IgdbMaxEntityLimit = 100;
 }

@@ -4,7 +4,7 @@ using Riok.Mapperly.Abstractions;
 namespace API.Domain.AgeRating.Mappers;
 
 [Mapper]
-public partial class AgeRatingToAgeRatingOutputDtoMapper()
+public partial class AgeRatingToAgeRatingOutputDtoMapper
 {
 	[MapperIgnoreSource(nameof(Models.AgeRating.GameId))]
 	[MapperIgnoreSource(nameof(Models.AgeRating.Game))]

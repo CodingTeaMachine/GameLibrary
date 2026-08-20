@@ -6,7 +6,7 @@ public class Endpoints : IEndpointProvider
 {
 	public void RegisterEndpoints(IEndpointRouteBuilder builder)
 	{
-		var group = builder.MapAuthorizedGroup("/storefront/epicgames");
+		var group = builder.MapAuthorizedGroup("/storefront/epic-games");
 
 		group.MapEndpoint<PostLogin>();
 	}

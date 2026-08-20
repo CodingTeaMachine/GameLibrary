@@ -1,7 +1,22 @@
+using System.Linq.Expressions;
+using IGDB.Client.Helpers;
+using IGDB.Client.Models;
+
 namespace IGDB.Client.Client.Sorting;
 
-public class SortExpression(string field, SortDirection direction) : ISortExpression
+public class SortExpression(string field, SortDirection direction = SortDirection.Ascending)
+	: ISortExpression
 {
+	public static SortExpression For<T>(Expression<Func<T, object?>> field,
+		SortDirection direction = SortDirection.Ascending) where T : BaseIgdbEntity
+	{
+		return new SortExpression
+		(
+			field: ExpressionToJsonFieldConverter.Convert(field),
+			direction: direction
+		);
+	}
+
 	public string Field { get; } = field;
 	public SortDirection Direction { get; } = direction;
 

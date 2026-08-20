@@ -7,6 +7,7 @@ using API.Domain.Game.Services.Sync;
 using API.Domain.Storefront.Providers.Steam.Models.SteamAPI;
 using API.Domain.Storefront.Providers.Steam.Services.SteamAPI;
 using API.Domain.StorefrontConnection.Services;
+using IGDB.Client.Models.Sync;
 
 namespace API.Domain.Storefront.Providers.Steam.Handlers;
 
@@ -53,21 +54,23 @@ public class SyncSteamHandler(
 		return new StorefrontGameListOutput
 		{
 			GameCount = steamGames.GameCount,
-			GameIds = steamGames.Games.Select(g => g.AppId.ToString()).ToList(),
+			GamesFromStorefront = steamGames.Games.Select(g => new GameFromStorefrontIdentifier
+			{
+				GameId = g.AppId.ToString(),
+				GameName = g.Name ?? string.Empty
+			}).ToList(),
 			StorefrontId = StorefrontId
 		};
 	}
 
-	public Task<IEnumerable<OutsideGameMapResult>> EnrichGamesAsync(IEnumerable<OutsideGameMapResult> game)
-	{
-		throw new NotImplementedException();
-	}
-
-	public Task<IEnumerable<OutsideGameMapResult>> EnrichGamesAsync(IEnumerable<string> originalGameIdList)
+	public Task<IEnumerable<OutsideGameMapResult>> EnrichGamesAsync(
+		IEnumerable<GameFromStorefrontIdentifier> originalGameIdentifiers)
 	{
 		IEnumerable<OutsideGameMapResult> gamesResult = [];
 
-		foreach (var gameId in originalGameIdList)
+		IEnumerable<string> originalGameIds = originalGameIdentifiers.Select(g => g.GameId);
+
+		foreach (var gameId in originalGameIds)
 		{
 			var game = _gamesFromSteam.Find(g => g.AppId.ToString() == gameId);
 

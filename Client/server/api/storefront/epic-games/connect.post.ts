@@ -1,26 +1,25 @@
 import { type AxiosError } from "axios";
 
-import { Storefront } from "~/lib/constants/Storefront";
-import { sendRedirect } from "#imports";
+import { readValidatedBody, sendRedirect } from "#imports";
 import { Routes } from "~/lib/Routes";
 import { useGenericErrorHandler } from "~/server/utils/UseGenericErrorHandler";
+import { StorefrontConnectSchema } from "~/server/utils/schemas/storefront/connect";
 
 export default defineEventHandler(async (event): Promise<void> => {
 
-	const epicGamesCode = getQuery(event).code ?? null;
+	const requestParams = await readValidatedBody(event, StorefrontConnectSchema.safeParse);
 
-	if (epicGamesCode == null) {
+	if (!requestParams.success) {
 		throw createError({
 			statusCode: 400,
-			statusMessage: "An error occured during login.", // TODO: i18n
+			statusMessage: "Invalid input schema", // TODO: i18n
 		});
 	}
 
 	try {
 		const http = createHttp(event);
-		await http.post<void>(`api/storefront/epicgames/login`, {
-			StorefrontId: Storefront.EpicGamesStore,
-			Token: epicGamesCode,
+		await http.post<void>(`api/storefront/epic-games/login`, {
+			Code: requestParams.data.code,
 		});
 
 		sendRedirect(event, Routes.Library);

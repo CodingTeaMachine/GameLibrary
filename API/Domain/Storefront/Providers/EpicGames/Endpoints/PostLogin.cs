@@ -31,7 +31,7 @@ public class PostLogin : IEndpoint
 			Token = epicGamesLogin.AccessToken,
 			RefreshToken = epicGamesLogin.RefreshToken,
 			TokenExpiresAt = DateTime.UtcNow.AddSeconds(epicGamesLogin.ExpiresIn),
-			RefreshTokenExpiresAt = DateTime.UtcNow.AddSeconds(epicGamesLogin.RefreshExpiresIn),
+			RefreshTokenExpiresAt = DateTime.UtcNow.AddSeconds(epicGamesLogin.RefreshExpires),
 			ExternalAccountId = epicGamesLogin.AccountId,
 		};
 

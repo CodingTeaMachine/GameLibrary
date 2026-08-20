@@ -9,7 +9,7 @@ public class FetchStorefrontGamesStep(ILogger<FetchStorefrontGamesStep> logger) 
 		context.GamesFromStorefront = await context.StorefrontHandler.GetGamesAsync(context.UserId);
 
 		logger.LogInformation("Fetched {Count} games from StorefrontHandler",
-			context.GamesFromStorefront.GameIds.Count);
+			context.GamesFromStorefront.GameCount);
 
 		return context;
 	}

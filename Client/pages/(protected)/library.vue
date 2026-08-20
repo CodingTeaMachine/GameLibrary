@@ -1,15 +1,16 @@
 <script setup lang="ts">
 
+
 import { type FilterAndSortInput, sortDirection } from "~/lib/domain/game/types/FilterAndSortInput";
 import { FilterOperator } from "~/lib/helpers/FilterOperator";
 import { useApi } from "~/composables/useApi";
 import type { ListGameResponse } from "~/lib/domain/game/types/ListGameResponse";
 import { Storefront } from "~/lib/constants/Storefront";
-import GameCard from "~/components/pages/library/GameCard.vue";
 import SyncGamesButton from "~/components/pages/library/SyncGamesButton.vue";
 import StorefrontFitlerButton from "~/components/pages/library/StorefrontFitlerButton.vue";
 import SearchBar from "~/components/pages/library/SearchBar.vue";
 import SortButton from "~/components/pages/library/SortButton.vue";
+import GameCardGrid from "~/components/pages/library/GameCardGrid.vue";
 
 
 definePageMeta({
@@ -46,41 +47,29 @@ const {
 
 const gameList = computed(() => (gamesFromApi.value as ListGameResponse)?.Games ?? []);
 
-
-const reloadGameList = () => {
-	refreshGameList();
-};
-
-
 </script>
 
 <template>
-	<ClientOnly>
-		<div class="flex flex-col gap-4 mt-8">
+	<div class="flex flex-col gap-4 mt-8">
 
-			<div class="grid grid-cols-3 gap-4">
-				<div id="sorting-and-filter" class="flex flex-row gap-2 justify-self-start">
-					<SortButton v-model="filterAndSort.Sort"/>
-					<StorefrontFitlerButton v-model="filterAndSort.Filters[0]!.Value as number[]"/>
-				</div>
-
-				<div id="search-bar" class="justify-self-center">
-					<SearchBar v-model="filterAndSort.Filters[1]!.Value as string"/>
-				</div>
-
-				<div id="sync-button" class="justify-self-end">
-					<SyncGamesButton @reloadList="reloadGameList"/>
-				</div>
+		<div class="grid grid-cols-3 gap-4">
+			<div id="sorting-and-filter" class="flex flex-row gap-2 justify-self-start">
+				<SortButton v-model="filterAndSort.Sort"/>
+				<StorefrontFitlerButton v-model="filterAndSort.Filters[0]!.Value as number[]"/>
 			</div>
 
+			<div id="search-bar" class="justify-self-center">
+				<SearchBar v-model="filterAndSort.Filters[1]!.Value as string"/>
+			</div>
 
-			<div>Total: {{ gameList.length }}</div>
-
-			<div class="grid gap-4 justify-center" style="grid-template-columns: repeat(auto-fill, 264px)">
-				<template v-for="game in gameList" :key="game.Id">
-					<GameCard :game/>
-				</template>
+			<div id="sync-button" class="justify-self-end">
+				<SyncGamesButton @reloadList="refreshGameList"/>
 			</div>
 		</div>
-	</ClientOnly>
+
+
+		<div>Total: {{ gameList.length }}</div>
+
+		<GameCardGrid :gameList="gameList"/>
+	</div>
 </template>
